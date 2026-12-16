@@ -14,6 +14,8 @@ Site: https://aaleixo.github.io/vale-o-play/
 
 A conta está em [`src/lib/nota.js`](src/lib/nota.js) e roda igual no build e no navegador.
 
+As decisões por trás da régua, a taxonomia completa e os pontos em aberto estão no [guia de decisões](docs/guia-de-decisoes.md).
+
 ## Estrutura
 
 ```text
@@ -23,6 +25,7 @@ guia/                       dados abertos do guia
   titulos/                  uma ficha por título: ano + slug
   schema/titulo.schema.json formato exigido das fichas
   FONTES.md                 de onde vêm os dados
+docs/guia-de-decisoes.md    princípios, taxonomia e decisões em aberto
 scripts/validar.mjs         confere fichas, perfis e taxonomia
 src/                        site estático em Astro
 .github/workflows/          publicação no GitHub Pages
