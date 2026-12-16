@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
-import { lerTaxonomia, lerPerfis } from '../lib/dados.js';
+import { lerTaxonomia, lerPerfis, usaTmdb } from '../lib/dados.js';
+import { AVISO_TMDB } from '../lib/tmdb.js';
 import { url } from '../lib/url.js';
 
 const tax = lerTaxonomia();
 const perfis = lerPerfis();
+const temTmdb = usaTmdb();
 const totalTags = Object.keys(tax.tags).length;
 const faixas = [...tax.veredictos].sort((a, b) => b.minimo - a.minimo);
 
@@ -138,6 +140,14 @@ const principios = [
         <li>As tags e as evidências vêm de quem assistiu. Texto de outros sites não é copiado.</li>
         <li>Cada ficha é um arquivo de texto aberto no <a href="https://github.com/aaleixo/vale-o-play">GitHub</a>, com histórico de alterações.</li>
         <li>Ficha em rascunho foi avaliada por uma pessoa. Ficha verificada teve as evidências conferidas por uma segunda.</li>
+        {
+          temTmdb && (
+            <li>
+              Os pôsteres servem só para identificar a obra e são carregados do TMDB (The Movie Database). Eles pertencem
+              aos respectivos estúdios. <span lang="en">{AVISO_TMDB}</span>
+            </li>
+          )
+        }
       </ul>
     </section>
   </article>

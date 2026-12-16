@@ -1,7 +1,11 @@
 ---
-// Cartaz abstrato gerado a partir do id do título.
-// O protótipo não usa pôsteres oficiais: são imagens protegidas.
-const { id } = Astro.props;
+// Cartaz do título.
+// Com `poster` (caminho do pôster no TMDB), a imagem é carregada direto dos servidores
+// do TMDB, sem cópia no repositório. O cartaz abstrato fica por baixo e aparece quando
+// a ficha não tem pôster ou a imagem falha.
+import { urlDoPoster } from '../lib/tmdb.js';
+
+const { id, poster = null, alt = '', sizes = '112px' } = Astro.props;
 
 function hash(texto) {
   let h = 2166136261;
@@ -56,49 +60,66 @@ const ondas = Array.from({ length: 6 }, (_, i) => {
 });
 ---
 
-<svg class="poster" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <rect width="200" height="280" fill={fundo}></rect>
-  {
-    variante === 0 && (
-      <>
-        <circle cx={sol.cx} cy={sol.cy} r={sol.raio} fill={cor1} />
-        {faixas.map((y, i) => (
-          <rect x="0" y={y} width="200" height={6 + i * 2} fill={cor2} opacity={0.95 - i * 0.12} />
-        ))}
-      </>
-    )
-  }
-  {
-    variante === 1 && (
-      <>
-        {arcos
-          .slice()
-          .reverse()
-          .map((raio, i) => (
-            <circle cx="0" cy="280" r={raio + 40} fill={i % 2 ? cor1 : cor2} opacity={i === 0 ? 0.35 : 1} />
+<span class="cartaz">
+  <svg class="poster" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="200" height="280" fill={fundo}></rect>
+    {
+      variante === 0 && (
+        <>
+          <circle cx={sol.cx} cy={sol.cy} r={sol.raio} fill={cor1} />
+          {faixas.map((y, i) => (
+            <rect x="0" y={y} width="200" height={6 + i * 2} fill={cor2} opacity={0.95 - i * 0.12} />
           ))}
-        <circle cx={sol.cx + 20} cy={sol.cy - 30} r="14" fill={cor1} />
-      </>
+        </>
+      )
+    }
+    {
+      variante === 1 && (
+        <>
+          {arcos
+            .slice()
+            .reverse()
+            .map((raio, i) => (
+              <circle cx="0" cy="280" r={raio + 40} fill={i % 2 ? cor1 : cor2} opacity={i === 0 ? 0.35 : 1} />
+            ))}
+          <circle cx={sol.cx + 20} cy={sol.cy - 30} r="14" fill={cor1} />
+        </>
+      )
+    }
+    {
+      variante === 2 &&
+        triangulos.map((t) => (
+          <path
+            d={`M0 0 L${t.t} ${t.t * 0.6} L0 ${t.t * 1.2} Z`}
+            fill={t.cor}
+            transform={`translate(${t.x} ${t.y}) rotate(${t.giro})`}
+          />
+        ))
+    }
+    {
+      variante === 3 && (
+        <>
+          <circle cx={sol.cx} cy="62" r="30" fill={cor2} />
+          {ondas.map((d, i) => (
+            <path d={d} fill={i % 2 ? cor1 : cor2} opacity={0.3 + i * 0.13} />
+          ))}
+        </>
+      )
+    }
+  </svg>
+  {
+    poster && (
+      <img
+        class="cartaz__img"
+        src={urlDoPoster(poster, 'w342')}
+        srcset={`${urlDoPoster(poster, 'w185')} 185w, ${urlDoPoster(poster, 'w342')} 342w, ${urlDoPoster(poster, 'w500')} 500w`}
+        sizes={sizes}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+        onerror="this.remove()"
+      />
     )
   }
-  {
-    variante === 2 &&
-      triangulos.map((t) => (
-        <path
-          d={`M0 0 L${t.t} ${t.t * 0.6} L0 ${t.t * 1.2} Z`}
-          fill={t.cor}
-          transform={`translate(${t.x} ${t.y}) rotate(${t.giro})`}
-        />
-      ))
-  }
-  {
-    variante === 3 && (
-      <>
-        <circle cx={sol.cx} cy="62" r="30" fill={cor2} />
-        {ondas.map((d, i) => (
-          <path d={d} fill={i % 2 ? cor1 : cor2} opacity={0.3 + i * 0.13} />
-        ))}
-      </>
-    )
-  }
-</svg>
+</span>

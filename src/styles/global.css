@@ -547,10 +547,28 @@ button {
   border-right: 2px dashed var(--tinta);
 }
 
+.cartaz {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
 .poster {
   display: block;
   width: 100%;
   height: 100%;
+}
+
+/* Pôster real por cima do cartaz gerado, que fica de reserva. */
+.cartaz__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
 }
 
 .bilhete__corpo {

@@ -46,9 +46,26 @@ npm run build      # valida e gera o site em dist/
 3. Use só tags que existem em `guia/taxonomia.yaml`. Toda tag precisa de ao menos uma evidência.
 4. Copie a classificação etária da consulta oficial do Ministério da Justiça.
 5. Apague a linha `exemplo: true` em fichas de títulos reais.
-6. Rode `npm run validate`.
+6. Opcional: para mostrar o pôster, preencha `tmdb_poster` (veja abaixo).
+7. Rode `npm run validate`.
 
 Ao enviar para a branch `main`, o GitHub valida as fichas e publica o site. Ficha inválida interrompe a publicação.
+
+## Pôsteres
+
+Sem `tmdb_poster`, a ficha mostra um cartaz abstrato gerado pelo site. Para mostrar o pôster real:
+
+1. Abra a página do título em https://www.themoviedb.org/ e copie o número da URL para `tmdb_id`.
+2. Abra o pôster em tamanho original. O fim do endereço da imagem, a partir da última barra, é o `tmdb_poster`.
+
+```yaml
+tmdb_id: 123456
+tmdb_poster: /abc123XYZ.jpg
+```
+
+A imagem é carregada direto dos servidores do TMDB. Não copie arquivos de pôster para o repositório. Se a imagem falhar, o cartaz gerado aparece no lugar. Quando alguma ficha tem pôster, o site passa a exibir sozinho o crédito exigido pelo TMDB.
+
+Antes de publicar a primeira ficha com pôster, leia `guia/FONTES.md`: faltam o logo do TMDB e a confirmação de uso não comercial.
 
 ## O que ainda é rascunho
 

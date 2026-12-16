@@ -53,6 +53,7 @@ for (const t of titulos) {
   }
   if (`${ficha.id}.yaml` !== _arquivo) erro(onde, `id "${ficha.id}" diferente do nome do arquivo`);
   if (!ficha.id.startsWith(`${ficha.ano}-`)) erro(onde, 'id precisa começar com o ano de estreia');
+  if (ficha.exemplo && ficha.tmdb_poster) erro(onde, 'ficha de exemplo (título fictício) não pode ter pôster de obra real');
   const usadas = new Set();
   for (const item of ficha.tags) {
     if (!tax.tags[item.tag]) erro(onde, `tag desconhecida "${item.tag}"`);

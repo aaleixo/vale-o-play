@@ -47,7 +47,7 @@ const estrelas = [1, 2, 3, 4, 5];
       <a class="voltar" href={url('/')}>Todas as fichas</a>
 
       <div class="ficha__cartaz">
-        <Poster id={titulo.id} />
+        <Poster id={titulo.id} poster={titulo.tmdb_poster} alt={`Pôster de ${titulo.titulo_br}`} sizes="(max-width: 820px) 124px, 190px" />
       </div>
 
       <div class="ficha__identidade">
@@ -166,6 +166,7 @@ const estrelas = [1, 2, 3, 4, 5];
               <dd>{titulo.status === 'verificado' ? 'Verificado por uma segunda pessoa' : 'Rascunho, ainda sem segunda conferência'}</dd>
             </div>
             <div><dt>Classificação oficial</dt><dd>{titulo.classind === 'L' ? 'Livre' : `${titulo.classind} anos`}</dd></div>
+            {titulo.tmdb_poster && <div><dt>Pôster</dt><dd>Imagem fornecida pelo TMDB</dd></div>}
           </dl>
         </section>
       </aside>

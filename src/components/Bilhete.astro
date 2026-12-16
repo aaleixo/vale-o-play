@@ -12,7 +12,7 @@ const chips = destaques(resultado, nomeDaTag);
 
 <article class="bilhete" data-titulo={titulo.id} data-tipo={titulo.tipo}>
   <a class="bilhete__canhoto" href={link} tabindex="-1" aria-hidden="true">
-    <Poster id={titulo.id} />
+    <Poster id={titulo.id} poster={titulo.tmdb_poster} />
   </a>
   <div class="bilhete__corpo">
     <p class="bilhete__meta">

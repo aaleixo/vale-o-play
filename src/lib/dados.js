@@ -49,6 +49,11 @@ export function lerTitulos() {
   return listarYaml(path.join(RAIZ, 'titulos')).map((t) => ({ ...t.dados, _arquivo: t.arquivo }));
 }
 
+// Verdadeiro quando alguma ficha mostra pôster do TMDB: liga o crédito obrigatório no site.
+export function usaTmdb() {
+  return lerTitulos().some((t) => Boolean(t.tmdb_poster));
+}
+
 export function lerSchema() {
   return JSON.parse(fs.readFileSync(path.join(RAIZ, 'schema', 'titulo.schema.json'), 'utf8'));
 }

@@ -26,6 +26,12 @@
     "tipo": { "enum": ["filme", "serie"] },
     "ano": { "type": "integer", "minimum": 1900, "maximum": 2100 },
     "wikidata_id": { "type": ["string", "null"], "pattern": "^Q[0-9]+$" },
+    "tmdb_id": { "type": "integer", "minimum": 1, "description": "Identificador do título no TMDB" },
+    "tmdb_poster": {
+      "type": "string",
+      "pattern": "^/[A-Za-z0-9_-]+\\.(jpg|png)$",
+      "description": "Caminho do pôster no TMDB (campo poster_path), por exemplo /abc123.jpg. A imagem não é copiada para o repositório."
+    },
     "classind": { "type": "string", "minLength": 1, "description": "Copiada da consulta oficial do Ministério da Justiça" },
     "escopo": { "type": "string", "minLength": 1 },
     "avaliado_por": { "type": "string", "minLength": 1 },
