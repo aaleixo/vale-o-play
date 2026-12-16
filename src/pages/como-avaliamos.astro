@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import { lerTaxonomia, lerPerfis } from '../lib/dados.js';
+import { url } from '../lib/url.js';
+
+const tax = lerTaxonomia();
+const perfis = lerPerfis();
+const totalTags = Object.keys(tax.tags).length;
+const faixas = [...tax.veredictos].sort((a, b) => b.minimo - a.minimo);
+
+function celula(perfil, tag) {
+  if ((perfil.bloqueios ?? []).includes(tag.id)) return { tipo: 'bloqueio', texto: 'bloqueio' };
+  const valor = tag.polaridade === 'positivo' ? (perfil.bonus?.[tag.id] ?? 0) : (perfil.pesos?.[tag.id] ?? 0);
+  return { tipo: `n${valor}`, texto: valor === 0 ? '0' : tag.polaridade === 'positivo' ? `+${valor}` : String(valor) };
+}
+
+const principios = [
+  ['Tag descreve, não opina.', 'A ficha diz "beijo entre personagens do mesmo sexo" ou "criança desobedece sem consequência". O julgamento fica com cada família.'],
+  ['Toda tag tem evidência.', 'Minuto do filme ou episódio da série, mais uma frase do que acontece. Nenhuma tag entra por ouvir dizer.'],
+  ['Uma escala só.', 'Toda tag é medida de 0 a 3, inclusive as positivas.'],
+  ['A nota não fica gravada.', 'Ela é calculada a partir das tags da ficha e dos pesos do perfil escolhido.'],
+  ['Qualidade é outra conversa.', 'As estrelas dizem se a obra é bem feita. Não entram na nota.'],
+  ['O que é bom também conta.', 'Família unida, honestidade e perdão somam pontos.'],
+];
+---
+
+<Base titulo="Como avaliamos" pagina="como" descricao="A régua do Vale o Play?: princípios, escala de intensidade, todas as tags e os pesos de cada perfil.">
+  <article class="pagina">
+    <header class="pagina__topo">
+      <p class="sobretitulo">A régua</p>
+      <h1>Como avaliamos</h1>
+      <p class="pagina__linha">
+        A ficha registra o que aparece na tela. O perfil diz quanto isso pesa. A nota é a conta entre os dois, e você pode
+        refazê-la à mão.
+      </p>
+    </header>
+
+    <section class="bloco" aria-labelledby="principios">
+      <h2 id="principios">Seis princípios</h2>
+      <ol class="principios">
+        {
+          principios.map(([titulo, texto], i) => (
+            <li>
+              <span class="principios__n">{i + 1}</span>
+              <h3>{titulo}</h3>
+              <p>{texto}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section class="bloco" aria-labelledby="escala">
+      <h2 id="escala">A escala de intensidade</h2>
+      <ul class="escala">
+        {
+          tax.escala.map((e) => (
+            <li>
+              <span class="pontos pontos--g" aria-hidden="true">
+                {[1, 2, 3].map((n) => <i class:list={{ on: n <= e.valor }} />)}
+              </span>
+              <strong>{e.valor} · {e.nome}</strong>
+              <p>{e.descricao}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="bloco" aria-labelledby="formula">
+      <h2 id="formula">A conta da nota</h2>
+      <p class="formula">nota = 100 − k × soma(peso × intensidade) + soma(bônus × intensidade)</p>
+      <ul class="lista">
+        <li>O resultado fica entre 0 e 100.</li>
+        <li><strong>k</strong> é a severidade do perfil. Nos quatro perfis de partida, k = 3.</li>
+        <li>Tag bloqueada com intensidade acima de 0 deixa o título fora do perfil, qualquer que seja a nota.</li>
+      </ul>
+      <div class="faixas">
+        {
+          faixas.map((f, i) => (
+            <p class={`faixa v-${f.id}`}>
+              <span class="faixa__num">{f.minimo}{i === 0 ? ' a 100' : ` a ${faixas[i - 1].minimo - 1}`}</span>
+              <span class="carimbo">{f.nome}</span>
+            </p>
+          ))
+        }
+        <p class="faixa v-fora">
+          <span class="faixa__num">bloqueio</span>
+          <span class="carimbo">Fora do perfil</span>
+        </p>
+      </div>
+      <p class="ressalva">
+        Pesos, bloqueios, k e as faixas acima são uma proposta inicial. Eles serão calibrados com fichas de títulos reais.
+      </p>
+    </section>
+
+    <section class="bloco" aria-labelledby="tags">
+      <h2 id="tags">As {totalTags} tags e os pesos por perfil</h2>
+      <p class="bloco__linha">
+        Tag de preocupação tira pontos; tag positiva soma. Os números são o peso de cada tag em cada perfil de partida.{' '}
+        <a href={url('/minha-regua/')}>Monte a sua régua</a> se a sua família pesa diferente.
+      </p>
+      {
+        tax.categorias.map((cat) => (
+          <div class="tabela-rolagem">
+            <table class="pesos">
+              <caption>{cat.nome}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Tag</th>
+                  {perfis.map((p) => <th scope="col" class="pesos__perfil">{p.nome}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {cat.tags.map((tag) => (
+                  <tr>
+                    <th scope="row">
+                      <span class={`pesos__nome pesos__nome--${tag.polaridade}`}>{tag.nome}</span>
+                      <small>{tag.definicao}</small>
+                    </th>
+                    {perfis.map((p) => {
+                      const c = celula(p, tag);
+                      return <td class={`peso peso--${c.tipo} peso--${tag.polaridade}`}>{c.texto}</td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))
+      }
+    </section>
+
+    <section class="bloco" aria-labelledby="dados">
+      <h2 id="dados">De onde vêm os dados</h2>
+      <ul class="lista">
+        <li>A classificação etária é a oficial, copiada da consulta do Ministério da Justiça.</li>
+        <li>As tags e as evidências vêm de quem assistiu. Texto de outros sites não é copiado.</li>
+        <li>Cada ficha é um arquivo de texto aberto no <a href="https://github.com/aaleixo/vale-o-play">GitHub</a>, com histórico de alterações.</li>
+        <li>Ficha em rascunho foi avaliada por uma pessoa. Ficha verificada teve as evidências conferidas por uma segunda.</li>
+      </ul>
+    </section>
+  </article>
+</Base>

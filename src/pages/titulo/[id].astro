@@ -1,0 +1,174 @@
+---
+import Base from '../../layouts/Base.astro';
+import Poster from '../../components/Poster.astro';
+import Mostrador from '../../components/Mostrador.astro';
+import SeletorPerfil from '../../components/SeletorPerfil.astro';
+import { lerTaxonomia, lerPerfis, lerTitulos } from '../../lib/dados.js';
+import { calcular, veredicto, linhasDaConta, PERFIL_PADRAO } from '../../lib/nota.js';
+import { url } from '../../lib/url.js';
+
+export function getStaticPaths() {
+  return lerTitulos().map((titulo) => ({ params: { id: titulo.id }, props: { titulo } }));
+}
+
+const { titulo } = Astro.props;
+const tax = lerTaxonomia();
+const perfis = lerPerfis();
+const padrao = perfis.find((p) => p.id === PERFIL_PADRAO);
+const nomeDaTag = (id) => tax.tags[id]?.nome ?? id;
+
+const resultado = calcular(titulo, padrao);
+const ver = veredicto(resultado, tax.veredictos);
+const conta = linhasDaConta(resultado, nomeDaTag);
+
+// Tags da ficha agrupadas pela ordem das categorias da taxonomia.
+const grupos = tax.categorias
+  .map((cat) => ({
+    ...cat,
+    itens: titulo.tags.filter((t) => tax.tags[t.tag]?.categoria === cat.id),
+  }))
+  .filter((g) => g.itens.length > 0);
+
+function etiquetaDePeso(tag) {
+  if ((padrao.bloqueios ?? []).includes(tag)) return { tipo: 'bloqueio', texto: 'bloqueio' };
+  if (padrao.pesos?.[tag]) return { tipo: 'preocupacao', texto: `peso ${padrao.pesos[tag]}` };
+  if (padrao.bonus?.[tag]) return { tipo: 'positivo', texto: `bônus ${padrao.bonus[tag]}` };
+  return { tipo: 'neutro', texto: 'não conta' };
+}
+
+const [ano, mes, dia] = titulo.avaliado_em.split('-');
+const dataBr = `${dia}/${mes}/${ano}`;
+const estrelas = [1, 2, 3, 4, 5];
+---
+
+<Base titulo={titulo.titulo_br} descricao={`${titulo.titulo_br}: o que aparece na tela, com cena e minuto, e a nota para cada perfil de família.`}>
+  <article class="ficha" data-ficha={titulo.id}>
+    <header class="ficha__topo">
+      <a class="voltar" href={url('/')}>Todas as fichas</a>
+
+      <div class="ficha__cartaz">
+        <Poster id={titulo.id} />
+      </div>
+
+      <div class="ficha__identidade">
+        <p class="ficha__meta">
+          <span>{titulo.tipo === 'serie' ? 'Série' : 'Filme'}</span>
+          <span>{titulo.ano}</span>
+          <span>ClassInd {titulo.classind}</span>
+          {titulo.exemplo && <span class="ficha__exemplo">Exemplo fictício</span>}
+        </p>
+        <h1 class="ficha__titulo">{titulo.titulo_br}</h1>
+        {titulo.titulo_original !== titulo.titulo_br && <p class="ficha__original">{titulo.titulo_original}</p>}
+
+        <div class="qualidade">
+          <p class="qualidade__estrelas" aria-label={`Qualidade: ${titulo.qualidade.nota} de 5`}>
+            {estrelas.map((n) => <span class:list={{ on: n <= titulo.qualidade.nota }} aria-hidden="true">★</span>)}
+          </p>
+          <p class="qualidade__resumo">{titulo.qualidade.resumo}</p>
+        </div>
+      </div>
+
+      <div class="ficha__veredicto">
+        <Mostrador id={titulo.id} resultado={resultado} veredicto={ver} grande />
+        <span class={`carimbo carimbo--g v-${ver.id}`} data-veredicto={titulo.id}>{ver.nome}</span>
+        <p class="ficha__perfil">para o perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
+      </div>
+    </header>
+
+    <div class="ficha__seletor">
+      <SeletorPerfil perfis={perfis} />
+    </div>
+
+    <div class="ficha__colunas">
+      <section class="ficha__tags" aria-labelledby="tags-titulo">
+        <h2 id="tags-titulo">O que aparece na tela</h2>
+        {
+          grupos.map((g) => (
+            <div class="grupo">
+              <h3 class="grupo__nome">{g.nome}</h3>
+              <ul class="grupo__lista">
+                {g.itens.map((item) => {
+                  const meta = tax.tags[item.tag];
+                  const etiqueta = etiquetaDePeso(item.tag);
+                  return (
+                    <li class={`tag tag--${meta.polaridade}`}>
+                      <div class="tag__cabeca">
+                        <h4 class="tag__nome">{meta.nome}</h4>
+                        <span class="pontos" aria-label={`Intensidade ${item.intensidade} de 3`}>
+                          {[1, 2, 3].map((n) => <i class:list={{ on: n <= item.intensidade }} />)}
+                        </span>
+                        <span class={`etiqueta etiqueta--${etiqueta.tipo}`} data-etiqueta={item.tag}>
+                          {etiqueta.texto}
+                        </span>
+                      </div>
+                      <p class="tag__definicao">{meta.definicao}</p>
+                      <ul class="evidencias">
+                        {item.evidencias.map((e) => (
+                          <li>
+                            <span class="evidencias__onde">{e.onde}</span>
+                            <span>{e.descricao}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))
+        }
+      </section>
+
+      <aside class="ficha__lateral">
+        <section class="conta" aria-labelledby="conta-titulo">
+          <h2 id="conta-titulo">A conta</h2>
+          <p class="conta__perfil">Perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
+          <div data-conta={titulo.id}>
+            <ol class="conta__linhas">
+              {
+                conta.linhas.map((l) => (
+                  <li class={`conta__linha conta__linha--${l.tipo}`}>
+                    <span class="conta__rotulo">
+                      {l.rotulo}
+                      {l.detalhe && <small>{l.detalhe}</small>}
+                    </span>
+                    <span class="conta__valor">{l.valor === 'stop' ? <i class="stop" aria-label="bloqueio" /> : l.valor}</span>
+                  </li>
+                ))
+              }
+            </ol>
+            <p class="conta__total">
+              <span>Nota</span>
+              <span>{resultado.bloqueado ? 'Fora do perfil' : resultado.nota}</span>
+            </p>
+            {conta.obs && <p class="conta__obs">{conta.obs}</p>}
+          </div>
+        </section>
+
+        {
+          titulo.conversa?.length > 0 && (
+            <section class="conversa" aria-labelledby="conversa-titulo">
+              <h2 id="conversa-titulo">Para conversar depois</h2>
+              <ul>
+                {titulo.conversa.map((pergunta) => <li>{pergunta}</li>)}
+              </ul>
+            </section>
+          )
+        }
+
+        <section class="origem" aria-labelledby="origem-titulo">
+          <h2 id="origem-titulo">Sobre esta ficha</h2>
+          <dl>
+            <div><dt>Assistido</dt><dd>{titulo.escopo}</dd></div>
+            <div><dt>Avaliação</dt><dd>{titulo.avaliado_por}, em {dataBr}</dd></div>
+            <div>
+              <dt>Status</dt>
+              <dd>{titulo.status === 'verificado' ? 'Verificado por uma segunda pessoa' : 'Rascunho, ainda sem segunda conferência'}</dd>
+            </div>
+            <div><dt>Classificação oficial</dt><dd>{titulo.classind === 'L' ? 'Livre' : `${titulo.classind} anos`}</dd></div>
+          </dl>
+        </section>
+      </aside>
+    </div>
+  </article>
+</Base>

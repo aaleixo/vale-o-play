@@ -1,0 +1,61 @@
+id: 2024-acampamento-estrela-cadente
+exemplo: true
+titulo_br: Acampamento Estrela Cadente
+titulo_original: Camp Shooting Star
+tipo: serie
+ano: 2024
+wikidata_id: null
+classind: "12"
+escopo: "5 episódios: T1E1, T1E4, T1E8, T2E2, T2E10"
+avaliado_por: exemplo
+avaliado_em: 2026-12-16
+status: rascunho
+qualidade:
+  nota: 3
+  resumo: Série adolescente de férias, com bons personagens e tramas previsíveis.
+tags:
+  - tag: beijo_romantico
+    intensidade: 2
+    evidencias:
+      - onde: T1E8
+        descricao: Primeiro beijo do casal principal, cena longa à beira do lago.
+      - onde: T2E10
+        descricao: Beijo no baile de encerramento.
+  - tag: insinuacao_sexual
+    intensidade: 1
+    evidencias:
+      - onde: T2E2
+        descricao: Piada de duplo sentido entre os monitores sobre "dividir a barraca".
+  - tag: bullying
+    intensidade: 2
+    evidencias:
+      - onde: T1E4
+        descricao: Grupo esconde as roupas de um colega e filma a reação.
+  - tag: palavroes
+    intensidade: 1
+    evidencias:
+      - onde: T1E4
+        descricao: Um palavrão leve na dublagem durante a briga.
+  - tag: alcool
+    intensidade: 1
+    evidencias:
+      - onde: T2E2
+        descricao: Monitores bebem cerveja escondidos depois do toque de recolher.
+  - tag: mentira_sem_consequencia
+    intensidade: 1
+    evidencias:
+      - onde: T1E1
+        descricao: A protagonista mente a idade para entrar na equipe e nunca é descoberta.
+  - tag: honestidade
+    intensidade: 2
+    evidencias:
+      - onde: T2E10
+        descricao: O autor do vídeo assume a culpa diante de todo o acampamento.
+  - tag: esforco_e_responsabilidade
+    intensidade: 1
+    evidencias:
+      - onde: T1E8
+        descricao: A equipe treina a semana inteira para a prova de canoagem.
+conversa:
+  - Por que o grupo achou graça em filmar o colega? O que mudou quando o vídeo se espalhou?
+fontes: []

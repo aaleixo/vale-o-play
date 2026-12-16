@@ -1,0 +1,24 @@
+# Perfil de partida. Pesos e bloqueios são proposta inicial, a calibrar.
+# Faltam tags próprias de conteúdo adulto (sexo explícito, violência gráfica).
+id: adulto
+nome: Adulto
+publico: 18 anos ou mais
+ordem: 4
+k: 3
+pesos:
+  violencia_fisica: 1
+  sangue_ferimentos: 1
+  palavroes: 1
+  nudez: 1
+  insinuacao_sexual: 1
+  drogas: 1
+  religiao_ridicularizada: 1
+  mensagem_politica_explicita: 1
+bonus:
+  familia_unida: 1
+  honestidade: 1
+  coragem_e_sacrificio: 1
+  perdao_e_reconciliacao: 1
+  esforco_e_responsabilidade: 1
+  fe_retratada_positivamente: 1
+bloqueios: []

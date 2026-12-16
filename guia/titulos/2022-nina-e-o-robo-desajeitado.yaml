@@ -1,0 +1,53 @@
+id: 2022-nina-e-o-robo-desajeitado
+exemplo: true
+titulo_br: Nina e o Robô Desajeitado
+titulo_original: Nina and the Clumsy Robot
+tipo: serie
+ano: 2022
+wikidata_id: null
+classind: L
+escopo: "5 episódios: T1E2, T1E9, T2E1, T2E8, T3E4"
+avaliado_por: exemplo
+avaliado_em: 2026-12-16
+status: rascunho
+qualidade:
+  nota: 3
+  resumo: Visual colorido e piadas rápidas; os episódios se repetem bastante.
+tags:
+  - tag: desobediencia_sem_consequencia
+    intensidade: 2
+    evidencias:
+      - onde: T1E2
+        descricao: Nina liga o robô dentro de casa depois de a mãe proibir; o episódio termina em festa.
+      - onde: T2E8
+        descricao: Nina falta à aula de natação para testar um invento e ninguém comenta.
+  - tag: desrespeito_a_adultos
+    intensidade: 2
+    evidencias:
+      - onde: T1E9
+        descricao: Nina imita a professora pelas costas e a turma ri.
+      - onde: T3E4
+        descricao: Nina responde "você não entende nada" para o pai.
+  - tag: pais_retratados_como_tolos
+    intensidade: 2
+    evidencias:
+      - onde: T2E1
+        descricao: O pai tropeça, erra e é enganado pelo robô em três cenas seguidas.
+  - tag: birra_recompensada
+    intensidade: 1
+    evidencias:
+      - onde: T2E1
+        descricao: Nina chora no mercado até ganhar a peça que queria.
+  - tag: ritmo_frenetico
+    intensidade: 2
+    evidencias:
+      - onde: T1E2
+        descricao: Cortes a cada dois ou três segundos e trilha alta do começo ao fim.
+  - tag: honestidade
+    intensidade: 1
+    evidencias:
+      - onde: T3E4
+        descricao: O robô confessa que quebrou a janela.
+conversa:
+  - A Nina podia ter ligado o robô dentro de casa? O que você faria no lugar dela?
+fontes: []

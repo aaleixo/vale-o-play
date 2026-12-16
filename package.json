@@ -1,0 +1,20 @@
+{
+  "name": "vale-o-play",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "validate": "node scripts/validar.mjs",
+    "build": "npm run validate && astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "@fontsource/dm-mono": "^5.3.1",
+    "ajv": "^8.20.0",
+    "astro": "^7.5.2",
+    "js-yaml": "^5.6.0"
+  }
+}

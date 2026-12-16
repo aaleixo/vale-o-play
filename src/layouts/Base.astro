@@ -1,0 +1,77 @@
+---
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
+import '@fontsource-variable/instrument-sans/index.css';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
+import '../styles/global.css';
+import { dadosParaCliente } from '../lib/dados.js';
+import { url } from '../lib/url.js';
+
+const { titulo, descricao = 'Veja o que aparece na tela antes de apertar o play. Fichas com cena e minuto, e uma nota que muda conforme quem vai assistir.', pagina = '' } = Astro.props;
+const tituloDaAba = titulo ? `${titulo} · Vale o Play?` : 'Vale o Play? Guia de filmes e séries para famílias';
+const dados = JSON.stringify(dadosParaCliente()).replace(/</g, '\\u003c');
+const nav = [
+  { id: 'fichas', nome: 'Fichas', href: url('/') },
+  { id: 'como', nome: 'Como avaliamos', href: url('/como-avaliamos/') },
+  { id: 'regua', nome: 'Minha régua', href: url('/minha-regua/') },
+];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloDaAba}</title>
+    <meta name="description" content={descricao} />
+    <meta name="theme-color" content="#1B1830" />
+    <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <meta property="og:title" content={tituloDaAba} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body data-pagina={pagina}>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <p class="aviso">
+      <strong>Protótipo</strong>
+      <span>As fichas são exemplos e os títulos são fictícios.</span>
+    </p>
+
+    <header class="topo">
+      <a class="marca" href={url('/')} aria-label="Vale o Play? Página inicial">
+        <svg class="marca__play" viewBox="0 0 40 40" aria-hidden="true">
+          <rect width="40" height="40" rx="11"></rect>
+          <path d="M15 11.5v17a1.5 1.5 0 0 0 2.3 1.3l13-8.5a1.5 1.5 0 0 0 0-2.6l-13-8.5A1.5 1.5 0 0 0 15 11.5Z"></path>
+        </svg>
+        <span class="marca__nome">Vale o Play<em>?</em></span>
+      </a>
+      <nav class="topo__nav" aria-label="Principal">
+        {nav.map((n) => <a href={n.href} aria-current={pagina === n.id ? 'page' : undefined}>{n.nome}</a>)}
+      </nav>
+    </header>
+
+    <main id="conteudo">
+      <slot />
+    </main>
+
+    <footer class="rodape">
+      <div class="rodape__regua" aria-hidden="true"></div>
+      <div class="rodape__miolo">
+        <p class="rodape__frase">A ficha mostra o que aparece na tela. <em>O peso é da sua família.</em></p>
+        <ul class="rodape__links">
+          <li><a href={url('/como-avaliamos/')}>Como avaliamos</a></li>
+          <li><a href={url('/minha-regua/')}>Ajustar minha régua</a></li>
+          <li><a href="https://github.com/aaleixo/vale-o-play">Fichas abertas no GitHub</a></li>
+        </ul>
+        <p class="rodape__nota">Protótipo. Fichas de exemplo com títulos fictícios, sem relação com obras reais.</p>
+      </div>
+    </footer>
+
+    <script is:inline type="application/json" id="vop-dados" set:html={dados} />
+    <script>
+      import '../scripts/app.js';
+    </script>
+  </body>
+</html>

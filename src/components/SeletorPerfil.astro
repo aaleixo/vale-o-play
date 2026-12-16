@@ -1,0 +1,25 @@
+---
+import { PERFIL_PADRAO } from '../lib/nota.js';
+import { url } from '../lib/url.js';
+
+const { perfis } = Astro.props;
+---
+
+<div class="seletor" data-seletor-perfil>
+  <p class="seletor__rotulo" id="seletor-rotulo">Quem vai assistir?</p>
+  <div class="seletor__opcoes" role="group" aria-labelledby="seletor-rotulo">
+    {
+      perfis.map((p) => (
+        <button type="button" class="seletor__botao" data-perfil={p.id} aria-pressed={p.id === PERFIL_PADRAO ? 'true' : 'false'}>
+          <span class="seletor__nome">{p.nome}</span>
+          <span class="seletor__publico">{p.publico}</span>
+        </button>
+      ))
+    }
+    <button type="button" class="seletor__botao" data-perfil="minha" aria-pressed="false" hidden>
+      <span class="seletor__nome">Minha régua</span>
+      <span class="seletor__publico">Seus pesos</span>
+    </button>
+  </div>
+  <a class="seletor__ajustar" href={url('/minha-regua/')}>Ajustar minha régua</a>
+</div>

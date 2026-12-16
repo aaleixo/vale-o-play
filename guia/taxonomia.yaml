@@ -1,0 +1,217 @@
+# Fonte única da régua do Vale o Play?
+# Tag nova só entra aqui, com definição escrita.
+# polaridade: preocupacao (entra em `pesos` do perfil) ou positivo (entra em `bonus`).
+
+escala:
+  - valor: 0
+    nome: Ausente
+    descricao: Não aparece.
+  - valor: 1
+    nome: Breve
+    descricao: Uma ocorrência rápida ou implícita, fácil de passar despercebida.
+  - valor: 2
+    nome: Presente
+    descricao: Aparece com clareza, uma ou poucas vezes.
+  - valor: 3
+    nome: Central
+    descricao: Faz parte da trama ou se repete ao longo da obra.
+
+# Faixas de nota. Proposta inicial, a calibrar com fichas reais.
+veredictos:
+  - id: vale
+    minimo: 80
+    nome: Vale o play
+  - id: ressalvas
+    minimo: 60
+    nome: Vale, com ressalvas
+  - id: pense
+    minimo: 40
+    nome: Pense duas vezes
+  - id: pular
+    minimo: 0
+    nome: Melhor pular
+
+categorias:
+  - id: violencia_medo
+    nome: Violência e medo
+    tags:
+      - id: violencia_fisica
+        nome: Violência física
+        polaridade: preocupacao
+        definicao: Personagens brigam, batem ou ferem alguém.
+      - id: armas
+        nome: Armas
+        polaridade: preocupacao
+        definicao: Armas aparecem ou são usadas.
+      - id: sangue_ferimentos
+        nome: Sangue e ferimentos
+        polaridade: preocupacao
+        definicao: Sangue ou ferimento visível.
+      - id: morte_personagem
+        nome: Morte de personagem
+        polaridade: preocupacao
+        definicao: Um personagem morre, em cena ou fora dela.
+      - id: cenas_assustadoras
+        nome: Cenas assustadoras
+        polaridade: preocupacao
+        definicao: Monstros, perseguição, escuro ou sustos.
+      - id: bullying
+        nome: Bullying
+        polaridade: preocupacao
+        definicao: Humilhação ou exclusão entre personagens.
+
+  - id: linguagem
+    nome: Linguagem
+    tags:
+      - id: palavroes
+        nome: Palavrões
+        polaridade: preocupacao
+        definicao: Palavrões na dublagem ou na legenda em português.
+      - id: insultos
+        nome: Insultos
+        polaridade: preocupacao
+        definicao: Xingamentos e apelidos ofensivos.
+      - id: humor_escatologico
+        nome: Humor escatológico
+        polaridade: preocupacao
+        definicao: Piadas com pum, arroto, vômito e semelhantes.
+
+  - id: sexualidade_romance
+    nome: Sexualidade e romance
+    tags:
+      - id: beijo_romantico
+        nome: Beijo romântico
+        polaridade: preocupacao
+        definicao: Beijo na boca entre homem e mulher.
+      - id: beijo_mesmo_sexo
+        nome: Beijo entre pessoas do mesmo sexo
+        polaridade: preocupacao
+        definicao: Beijo na boca entre personagens do mesmo sexo.
+      - id: casal_mesmo_sexo
+        nome: Casal do mesmo sexo
+        polaridade: preocupacao
+        definicao: Casal do mesmo sexo apresentado como tal, com ou sem beijo.
+      - id: identidade_genero
+        nome: Identidade de gênero
+        polaridade: preocupacao
+        definicao: Personagem apresentado como trans ou não binário, ou o tema é abordado.
+      - id: romance_entre_criancas
+        nome: Romance entre crianças
+        polaridade: preocupacao
+        definicao: Namoro ou paquera entre personagens crianças.
+      - id: nudez
+        nome: Nudez
+        polaridade: preocupacao
+        definicao: Nudez parcial ou total.
+      - id: insinuacao_sexual
+        nome: Insinuação sexual
+        polaridade: preocupacao
+        definicao: Piadas ou cenas de duplo sentido.
+
+  - id: comportamento_exemplo
+    nome: Comportamento e exemplo
+    tags:
+      - id: desobediencia_sem_consequencia
+        nome: Desobediência sem consequência
+        polaridade: preocupacao
+        definicao: Criança desobedece os pais e a história não mostra consequência.
+      - id: desrespeito_a_adultos
+        nome: Desrespeito a adultos
+        polaridade: preocupacao
+        definicao: Criança responde, zomba ou grita com adultos.
+      - id: mentira_sem_consequencia
+        nome: Mentira sem consequência
+        polaridade: preocupacao
+        definicao: Personagem mente e sai ganhando.
+      - id: pais_retratados_como_tolos
+        nome: Pais retratados como tolos
+        polaridade: preocupacao
+        definicao: Pai ou mãe é motivo de piada recorrente.
+      - id: birra_recompensada
+        nome: Birra recompensada
+        polaridade: preocupacao
+        definicao: Birra ou chantagem consegue o que queria.
+      - id: comportamento_perigoso_imitavel
+        nome: Comportamento perigoso imitável
+        polaridade: preocupacao
+        definicao: Ação arriscada que uma criança conseguiria copiar em casa.
+
+  - id: substancias
+    nome: Substâncias
+    tags:
+      - id: alcool
+        nome: Álcool
+        polaridade: preocupacao
+        definicao: Personagens bebem.
+      - id: fumo
+        nome: Fumo
+        polaridade: preocupacao
+        definicao: Personagens fumam.
+      - id: drogas
+        nome: Drogas
+        polaridade: preocupacao
+        definicao: Uso ou menção a drogas.
+
+  - id: religiao_espiritualidade
+    nome: Religião e espiritualidade
+    tags:
+      - id: magia_bruxaria
+        nome: Magia e bruxaria
+        polaridade: preocupacao
+        definicao: Feitiços, bruxas ou magia como parte da história.
+      - id: ocultismo_espiritos
+        nome: Ocultismo e espíritos
+        polaridade: preocupacao
+        definicao: Espíritos, invocações, possessão.
+      - id: religiao_ridicularizada
+        nome: Religião ridicularizada
+        polaridade: preocupacao
+        definicao: Fé ou pessoas religiosas tratadas com deboche.
+      - id: fe_retratada_positivamente
+        nome: Fé retratada com respeito
+        polaridade: positivo
+        definicao: Oração, fé ou religião mostradas com respeito.
+
+  - id: temas_ritmo
+    nome: Temas e ritmo
+    tags:
+      - id: mensagem_politica_explicita
+        nome: Mensagem política explícita
+        polaridade: preocupacao
+        definicao: A obra defende abertamente uma posição política ou ideológica.
+      - id: temas_dificeis
+        nome: Temas difíceis
+        polaridade: preocupacao
+        definicao: Luto, divórcio, doença grave ou abandono.
+      - id: ritmo_frenetico
+        nome: Ritmo frenético
+        polaridade: preocupacao
+        definicao: Cortes rápidos, barulho e estímulo constante.
+
+  - id: pontos_positivos
+    nome: Pontos positivos
+    tags:
+      - id: obediencia_e_respeito
+        nome: Obediência e respeito
+        polaridade: positivo
+        definicao: Personagens respeitam os pais e isso é valorizado.
+      - id: familia_unida
+        nome: Família unida
+        polaridade: positivo
+        definicao: Família presente, afetuosa e que resolve problemas junta.
+      - id: honestidade
+        nome: Honestidade
+        polaridade: positivo
+        definicao: Dizer a verdade é mostrado como o certo, mesmo custando caro.
+      - id: coragem_e_sacrificio
+        nome: Coragem e sacrifício
+        polaridade: positivo
+        definicao: Personagem abre mão de algo pelo bem de outro.
+      - id: perdao_e_reconciliacao
+        nome: Perdão e reconciliação
+        polaridade: positivo
+        definicao: Erro é reconhecido e perdoado.
+      - id: esforco_e_responsabilidade
+        nome: Esforço e responsabilidade
+        polaridade: positivo
+        definicao: Trabalho, disciplina e assumir consequências são valorizados.

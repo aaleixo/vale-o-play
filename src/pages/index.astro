@@ -1,0 +1,84 @@
+---
+import Base from '../layouts/Base.astro';
+import Bilhete from '../components/Bilhete.astro';
+import SeletorPerfil from '../components/SeletorPerfil.astro';
+import { lerTaxonomia, lerPerfis, lerTitulos } from '../lib/dados.js';
+import { calcular, veredicto, compararParaVitrine, PERFIL_PADRAO } from '../lib/nota.js';
+import { url } from '../lib/url.js';
+
+const tax = lerTaxonomia();
+const perfis = lerPerfis();
+const padrao = perfis.find((p) => p.id === PERFIL_PADRAO);
+const nomeDaTag = (id) => tax.tags[id]?.nome ?? id;
+
+const vitrine = lerTitulos()
+  .map((titulo) => {
+    const resultado = calcular(titulo, padrao);
+    return { titulo, resultado, veredicto: veredicto(resultado, tax.veredictos) };
+  })
+  .sort((a, b) => compararParaVitrine(a.resultado, b.resultado));
+---
+
+<Base pagina="fichas">
+  <section class="abertura">
+    <div class="abertura__texto">
+      <p class="sobretitulo">Guia de filmes e séries para famílias</p>
+      <h1 class="abertura__titulo">Antes do <em>play</em>, veja o que tem dentro.</h1>
+      <p class="abertura__linha">
+        Cada ficha lista o que aparece na tela, com cena e minuto. A nota muda conforme quem vai assistir.
+      </p>
+      <SeletorPerfil perfis={perfis} />
+    </div>
+    <div class="abertura__arte" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <path class="arte__play" d="M118 62v276c0 20 22 32 39 21l212-138c15-10 15-32 0-42L157 41c-17-11-39 1-39 21Z"></path>
+        <text class="arte__interrogacao" x="188" y="262">?</text>
+      </svg>
+    </div>
+    <div class="abertura__regua" aria-hidden="true">
+      {[0, 20, 40, 60, 80, 100].map((n) => <span style={`left:${n}%`}>{n}</span>)}
+    </div>
+  </section>
+
+  <section class="vitrine" aria-labelledby="vitrine-titulo">
+    <header class="vitrine__cabeca">
+      <div>
+        <h2 id="vitrine-titulo">Fichas</h2>
+        <p class="vitrine__sub">
+          Notas para o perfil <strong data-perfil-nome>{padrao.nome}</strong>, da maior para a menor.
+        </p>
+      </div>
+      <div class="filtro" role="group" aria-label="Filtrar por tipo" data-filtro-tipo>
+        <button type="button" data-tipo="todos" aria-pressed="true">Tudo</button>
+        <button type="button" data-tipo="filme" aria-pressed="false">Filmes</button>
+        <button type="button" data-tipo="serie" aria-pressed="false">Séries</button>
+      </div>
+    </header>
+
+    <div class="vitrine__grade" data-vitrine>
+      {vitrine.map((v) => <Bilhete titulo={v.titulo} resultado={v.resultado} veredicto={v.veredicto} nomeDaTag={nomeDaTag} />)}
+    </div>
+  </section>
+
+  <section class="passos" aria-labelledby="passos-titulo">
+    <h2 id="passos-titulo">Como a nota aparece</h2>
+    <ol class="passos__lista">
+      <li>
+        <span class="passos__n">1</span>
+        <h3>Alguém assiste</h3>
+        <p>O filme inteiro, ou cinco episódios espalhados pela série. Nenhuma tag entra por ouvir dizer.</p>
+      </li>
+      <li>
+        <span class="passos__n">2</span>
+        <h3>A ficha registra</h3>
+        <p>Cada ocorrência vira uma tag com intensidade de 1 a 3, o minuto e uma frase do que acontece.</p>
+      </li>
+      <li>
+        <span class="passos__n">3</span>
+        <h3>Sua régua pesa</h3>
+        <p>O perfil diz quanto cada tag conta. Mude os pesos e a nota de todos os títulos muda junto.</p>
+      </li>
+    </ol>
+    <a class="botao" href={url('/como-avaliamos/')}>Ver a régua completa</a>
+  </section>
+</Base>

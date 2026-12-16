@@ -1,0 +1,46 @@
+id: 2023-vovo-detetive-e-o-caso-do-bolo
+exemplo: true
+titulo_br: Vovó Detetive e o Caso do Bolo
+titulo_original: Vovó Detetive e o Caso do Bolo
+tipo: filme
+ano: 2023
+wikidata_id: null
+classind: L
+escopo: Filme inteiro (84 min)
+avaliado_por: exemplo
+avaliado_em: 2026-12-16
+status: rascunho
+qualidade:
+  nota: 5
+  resumo: Comédia de mistério delicada, engraçada para crianças e adultos.
+tags:
+  - tag: temas_dificeis
+    intensidade: 1
+    evidencias:
+      - onde: "00:19"
+        descricao: A avó fala com carinho do avô que já morreu, em uma cena curta.
+  - tag: honestidade
+    intensidade: 3
+    evidencias:
+      - onde: "00:58"
+        descricao: O neto admite que comeu o bolo, mesmo sabendo que perde o passeio.
+      - onde: "01:10"
+        descricao: A avó devolve o prêmio ao descobrir que a receita vencedora não era dela.
+  - tag: familia_unida
+    intensidade: 2
+    evidencias:
+      - onde: "01:15"
+        descricao: Três gerações cozinham juntas na cena final.
+  - tag: esforco_e_responsabilidade
+    intensidade: 2
+    evidencias:
+      - onde: "00:40"
+        descricao: O neto refaz o bolo três vezes até acertar e limpa a cozinha sozinho.
+  - tag: fe_retratada_positivamente
+    intensidade: 1
+    evidencias:
+      - onde: "00:06"
+        descricao: A família agradece antes da refeição.
+conversa:
+  - Por que o neto contou a verdade mesmo perdendo o passeio?
+fontes: []

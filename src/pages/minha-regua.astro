@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import { lerTaxonomia, lerPerfis } from '../lib/dados.js';
+import { PERFIL_PADRAO } from '../lib/nota.js';
+import { url } from '../lib/url.js';
+
+const tax = lerTaxonomia();
+const perfis = lerPerfis();
+---
+
+<Base titulo="Minha régua" pagina="regua" descricao="Ajuste o peso de cada tag e veja as notas de todos os títulos mudarem para a sua família.">
+  <article class="pagina" data-minha-regua>
+    <header class="pagina__topo">
+      <p class="sobretitulo">Seus pesos</p>
+      <h1>Minha régua</h1>
+      <p class="pagina__linha">
+        Diga quanto cada item pesa na sua casa. As notas de todas as fichas passam a usar os seus pesos. Fica salvo só neste
+        navegador.
+      </p>
+    </header>
+
+    <div class="regua-barra">
+      <label class="regua-barra__base">
+        <span>Começar a partir de</span>
+        <select data-regua-base>
+          {perfis.map((p) => <option value={p.id} selected={p.id === PERFIL_PADRAO}>{p.nome} ({p.publico})</option>)}
+        </select>
+      </label>
+      <label class="regua-barra__k">
+        <span>Severidade (k)</span>
+        <input type="range" min="1" max="6" step="1" value="3" data-regua-k />
+        <output data-regua-k-valor>3</output>
+      </label>
+      <p class="regua-barra__estado" data-regua-estado role="status">Usando um perfil de partida.</p>
+      <button type="button" class="botao botao--claro" data-regua-limpar>Apagar minha régua</button>
+    </div>
+
+    <p class="legenda">
+      <span><b>0</b> não conta</span>
+      <span><b>1 a 3</b> pesa pouco, médio, muito</span>
+      <span><i class="stop"></i> bloqueio: tira o título do perfil</span>
+    </p>
+
+    {
+      tax.categorias.map((cat) => (
+        <fieldset class="regua-grupo">
+          <legend>{cat.nome}</legend>
+          {cat.tags.map((tag) => (
+            <div class={`regua-linha regua-linha--${tag.polaridade}`} data-regua-tag={tag.id} data-polaridade={tag.polaridade}>
+              <div class="regua-linha__texto">
+                <p class="regua-linha__nome" id={`r-${tag.id}`}>{tag.nome}</p>
+                <p class="regua-linha__def">{tag.definicao}</p>
+              </div>
+              <div class="niveis" role="group" aria-labelledby={`r-${tag.id}`}>
+                {[0, 1, 2, 3].map((n) => (
+                  <button type="button" data-nivel={n} aria-pressed="false" aria-label={tag.polaridade === 'positivo' ? `Bônus ${n}` : `Peso ${n}`}>
+                    {tag.polaridade === 'positivo' && n > 0 ? `+${n}` : n}
+                  </button>
+                ))}
+                {tag.polaridade === 'preocupacao' && (
+                  <button type="button" class="niveis__stop" data-nivel="bloqueio" aria-pressed="false" aria-label="Bloquear">
+                    <i class="stop" />
+                  </button>
+                )}
+              </div>
+            </div>
+          ))}
+        </fieldset>
+      ))
+    }
+
+    <p class="regua-fim">
+      <a class="botao" href={url('/')}>Ver as fichas com a minha régua</a>
+    </p>
+  </article>
+</Base>

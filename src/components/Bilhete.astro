@@ -1,0 +1,33 @@
+---
+// Cartão de um título na vitrine, em formato de bilhete de cinema.
+import Poster from './Poster.astro';
+import Mostrador from './Mostrador.astro';
+import { destaques } from '../lib/nota.js';
+import { url } from '../lib/url.js';
+
+const { titulo, resultado, veredicto, nomeDaTag } = Astro.props;
+const link = url(`/titulo/${titulo.id}/`);
+const chips = destaques(resultado, nomeDaTag);
+---
+
+<article class="bilhete" data-titulo={titulo.id} data-tipo={titulo.tipo}>
+  <a class="bilhete__canhoto" href={link} tabindex="-1" aria-hidden="true">
+    <Poster id={titulo.id} />
+  </a>
+  <div class="bilhete__corpo">
+    <p class="bilhete__meta">
+      <span>{titulo.tipo === 'serie' ? 'Série' : 'Filme'}</span>
+      <span>{titulo.ano}</span>
+      <span>ClassInd {titulo.classind}</span>
+    </p>
+    <h3 class="bilhete__titulo"><a href={link}>{titulo.titulo_br}</a></h3>
+    <p class="bilhete__resumo">{titulo.qualidade.resumo}</p>
+    <ul class="chips" data-destaques={titulo.id} aria-label="O que mais pesa na nota">
+      {chips.map((c) => <li class={`chip chip--${c.tipo}`}>{c.texto}</li>)}
+    </ul>
+  </div>
+  <div class="bilhete__nota">
+    <Mostrador id={titulo.id} resultado={resultado} veredicto={veredicto} />
+    <span class={`carimbo v-${veredicto.id}`} data-veredicto={titulo.id}>{veredicto.nome}</span>
+  </div>
+</article>

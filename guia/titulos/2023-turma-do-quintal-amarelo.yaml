@@ -1,0 +1,46 @@
+id: 2023-turma-do-quintal-amarelo
+exemplo: true
+titulo_br: Turma do Quintal Amarelo
+titulo_original: Turma do Quintal Amarelo
+tipo: serie
+ano: 2023
+wikidata_id: null
+classind: L
+escopo: "5 episódios: T1E1, T1E7, T2E3, T2E12, T3E5"
+avaliado_por: exemplo
+avaliado_em: 2026-12-16
+status: rascunho
+qualidade:
+  nota: 4
+  resumo: Episódios curtos e calmos, com histórias do dia a dia de três irmãos.
+tags:
+  - tag: familia_unida
+    intensidade: 3
+    evidencias:
+      - onde: T1E1
+        descricao: Pais e avó jantam com as crianças e conversam sobre o dia em todos os episódios.
+      - onde: T2E12
+        descricao: A família reorganiza o fim de semana para ajudar o caçula a perder o medo de nadar.
+  - tag: obediencia_e_respeito
+    intensidade: 2
+    evidencias:
+      - onde: T1E7
+        descricao: Bia quer continuar brincando, mas guarda os brinquedos quando o pai pede e é elogiada.
+  - tag: honestidade
+    intensidade: 2
+    evidencias:
+      - onde: T2E3
+        descricao: Téo quebra o vaso, pensa em esconder e decide contar para a mãe.
+  - tag: esforco_e_responsabilidade
+    intensidade: 1
+    evidencias:
+      - onde: T3E5
+        descricao: As crianças cuidam da horta por uma semana para colher os tomates.
+  - tag: humor_escatologico
+    intensidade: 1
+    evidencias:
+      - onde: T1E7
+        descricao: Uma piada rápida de arroto do bebê.
+conversa:
+  - O que o Téo sentiu antes de contar a verdade? E depois?
+fontes: []

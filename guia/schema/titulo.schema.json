@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "titulo.schema.json",
+  "title": "Ficha de título do Vale o Play?",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "titulo_br",
+    "titulo_original",
+    "tipo",
+    "ano",
+    "classind",
+    "escopo",
+    "avaliado_por",
+    "avaliado_em",
+    "status",
+    "qualidade",
+    "tags"
+  ],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[0-9]{4}-[a-z0-9]+(-[a-z0-9]+)*$" },
+    "exemplo": { "type": "boolean", "description": "true para ficha fictícia de demonstração" },
+    "titulo_br": { "type": "string", "minLength": 1 },
+    "titulo_original": { "type": "string", "minLength": 1 },
+    "tipo": { "enum": ["filme", "serie"] },
+    "ano": { "type": "integer", "minimum": 1900, "maximum": 2100 },
+    "wikidata_id": { "type": ["string", "null"], "pattern": "^Q[0-9]+$" },
+    "classind": { "type": "string", "minLength": 1, "description": "Copiada da consulta oficial do Ministério da Justiça" },
+    "escopo": { "type": "string", "minLength": 1 },
+    "avaliado_por": { "type": "string", "minLength": 1 },
+    "avaliado_em": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "status": { "enum": ["rascunho", "verificado"] },
+    "qualidade": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["nota", "resumo"],
+      "properties": {
+        "nota": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "resumo": { "type": "string", "minLength": 1 }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tag", "intensidade", "evidencias"],
+        "properties": {
+          "tag": { "type": "string" },
+          "intensidade": { "type": "integer", "minimum": 1, "maximum": 3 },
+          "evidencias": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["onde", "descricao"],
+              "properties": {
+                "onde": { "type": "string", "minLength": 1 },
+                "descricao": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "conversa": { "type": "array", "items": { "type": "string" } },
+    "fontes": { "type": "array", "items": { "type": "string", "format": "uri" } }
+  }
+}

@@ -1,0 +1,56 @@
+id: 2025-capitao-faisca-e-a-cidade-submersa
+exemplo: true
+titulo_br: Capitão Faísca e a Cidade Submersa
+titulo_original: Captain Spark and the Sunken City
+tipo: filme
+ano: 2025
+wikidata_id: null
+classind: "10"
+escopo: Filme inteiro (104 min), dublado
+avaliado_por: exemplo
+avaliado_em: 2026-12-16
+status: rascunho
+qualidade:
+  nota: 3
+  resumo: Aventura movimentada, com vilão raso e um terceiro ato comprido.
+tags:
+  - tag: violencia_fisica
+    intensidade: 2
+    evidencias:
+      - onde: "00:33"
+        descricao: Luta corpo a corpo entre o capitão e os guardas, com socos e quedas.
+      - onde: "01:21"
+        descricao: Confronto final com o vilão, sem ferimentos visíveis.
+  - tag: armas
+    intensidade: 1
+    evidencias:
+      - onde: "00:33"
+        descricao: Guardas usam lanças elétricas de fantasia.
+  - tag: cenas_assustadoras
+    intensidade: 2
+    evidencias:
+      - onde: "00:52"
+        descricao: Enguia gigante ataca o submarino no escuro, com sustos seguidos.
+  - tag: insultos
+    intensidade: 1
+    evidencias:
+      - onde: "00:18"
+        descricao: O vilão chama o ajudante de "inútil" e "cabeça de alga".
+  - tag: morte_personagem
+    intensidade: 1
+    evidencias:
+      - onde: "01:27"
+        descricao: O vilão some no abismo; a morte fica subentendida.
+  - tag: coragem_e_sacrificio
+    intensidade: 3
+    evidencias:
+      - onde: "01:15"
+        descricao: O capitão fica para trás segurando a comporta para a tripulação escapar.
+  - tag: perdao_e_reconciliacao
+    intensidade: 1
+    evidencias:
+      - onde: "01:34"
+        descricao: O capitão perdoa o ajudante que o havia traído.
+conversa:
+  - Por que o capitão ficou para trás? Você faria o mesmo por um amigo?
+fontes: []

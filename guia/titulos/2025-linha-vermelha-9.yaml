@@ -1,0 +1,67 @@
+id: 2025-linha-vermelha-9
+exemplo: true
+titulo_br: Linha Vermelha 9
+titulo_original: Red Line 9
+tipo: filme
+ano: 2025
+wikidata_id: null
+classind: "16"
+escopo: Filme inteiro (118 min), legendado
+avaliado_por: exemplo
+avaliado_em: 2026-12-16
+status: rascunho
+qualidade:
+  nota: 4
+  resumo: Thriller policial tenso e bem filmado, sem alívio cômico.
+tags:
+  - tag: violencia_fisica
+    intensidade: 3
+    evidencias:
+      - onde: "00:14"
+        descricao: Espancamento em um vagão, mostrado de perto.
+      - onde: "01:38"
+        descricao: Tiroteio prolongado na estação.
+  - tag: armas
+    intensidade: 3
+    evidencias:
+      - onde: "00:09"
+        descricao: Armas de fogo aparecem e são usadas durante todo o filme.
+  - tag: sangue_ferimentos
+    intensidade: 3
+    evidencias:
+      - onde: "00:15"
+        descricao: Rosto ensanguentado em close.
+      - onde: "01:40"
+        descricao: Ferimentos a bala visíveis.
+  - tag: morte_personagem
+    intensidade: 2
+    evidencias:
+      - onde: "01:41"
+        descricao: Dois personagens morrem em cena.
+  - tag: cenas_assustadoras
+    intensidade: 2
+    evidencias:
+      - onde: "00:47"
+        descricao: Perseguição no túnel escuro.
+  - tag: palavroes
+    intensidade: 3
+    evidencias:
+      - onde: "00:03"
+        descricao: Palavrões pesados em quase todos os diálogos.
+  - tag: drogas
+    intensidade: 2
+    evidencias:
+      - onde: "00:26"
+        descricao: Personagem usa cocaína em um banheiro.
+  - tag: nudez
+    intensidade: 1
+    evidencias:
+      - onde: "00:55"
+        descricao: Nudez parcial de costas, por poucos segundos.
+  - tag: coragem_e_sacrificio
+    intensidade: 2
+    evidencias:
+      - onde: "01:44"
+        descricao: A investigadora se entrega para libertar os reféns.
+conversa: []
+fontes: []

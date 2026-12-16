@@ -1,0 +1,25 @@
+---
+// Mostrador da nota. O navegador atualiza o arco e o número ao trocar de perfil.
+import { CIRCUNFERENCIA, deslocamento } from '../lib/nota.js';
+
+const { id, resultado, veredicto, grande = false } = Astro.props;
+const leitura = resultado.bloqueado
+  ? 'Fora do perfil escolhido'
+  : `Nota ${resultado.nota} de 100: ${veredicto.nome}`;
+---
+
+<div class:list={['mostrador', `v-${veredicto.id}`, { 'mostrador--g': grande }]} data-nota={id}>
+  <svg class="mostrador__svg" viewBox="0 0 88 88" aria-hidden="true">
+    <circle class="mostrador__trilho" cx="44" cy="44" r="36"></circle>
+    <circle
+      class="mostrador__arco"
+      cx="44"
+      cy="44"
+      r="36"
+      stroke-dasharray={CIRCUNFERENCIA}
+      stroke-dashoffset={deslocamento(resultado.nota)}></circle>
+    <rect class="mostrador__stop" x="31" y="31" width="26" height="26" rx="5"></rect>
+  </svg>
+  <span class="mostrador__numero" data-numero aria-hidden="true">{resultado.nota}</span>
+  <span class="so-leitor" data-leitura>{leitura}</span>
+</div>

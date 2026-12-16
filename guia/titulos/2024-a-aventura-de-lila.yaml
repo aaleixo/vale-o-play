@@ -1,0 +1,45 @@
+id: 2024-a-aventura-de-lila
+exemplo: true
+titulo_br: A Aventura de Lila
+titulo_original: Lila's Adventure
+tipo: filme
+ano: 2024
+wikidata_id: null
+classind: L
+escopo: Filme inteiro (92 min), dublado
+avaliado_por: exemplo
+avaliado_em: 2026-12-16
+status: rascunho
+qualidade:
+  nota: 4
+  resumo: Animação bonita, história simples e bem contada.
+tags:
+  - tag: cenas_assustadoras
+    intensidade: 2
+    evidencias:
+      - onde: "00:41"
+        descricao: Perseguição na floresta à noite, com criatura de olhos brilhantes.
+  - tag: desobediencia_sem_consequencia
+    intensidade: 1
+    evidencias:
+      - onde: "00:12"
+        descricao: Lila sai de casa escondida depois de a mãe proibir; o assunto não volta.
+  - tag: humor_escatologico
+    intensidade: 2
+    evidencias:
+      - onde: "00:27"
+        descricao: Sequência de piadas de pum com o ajudante.
+  - tag: familia_unida
+    intensidade: 3
+    evidencias:
+      - onde: "01:18"
+        descricao: A família inteira se junta para resgatar o irmão mais novo.
+  - tag: perdao_e_reconciliacao
+    intensidade: 2
+    evidencias:
+      - onde: "01:24"
+        descricao: Lila pede desculpas ao pai e é perdoada.
+conversa:
+  - Por que a Lila saiu escondida? O que podia ter dado errado?
+  - O que a família fez de diferente para conseguir resgatar o irmão?
+fontes: []

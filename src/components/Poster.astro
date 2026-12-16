@@ -1,0 +1,104 @@
+---
+// Cartaz abstrato gerado a partir do id do título.
+// O protótipo não usa pôsteres oficiais: são imagens protegidas.
+const { id } = Astro.props;
+
+function hash(texto) {
+  let h = 2166136261;
+  for (const c of texto) {
+    h ^= c.charCodeAt(0);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function sorteador(semente) {
+  let a = semente;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const paletas = [
+  ['#1B1830', '#F2B631', '#E5432B'],
+  ['#E5432B', '#F7F0E2', '#1B1830'],
+  ['#1F6F78', '#F2B631', '#F7F0E2'],
+  ['#F2B631', '#1B1830', '#E5432B'],
+  ['#2B3A8C', '#F7F0E2', '#F2B631'],
+  ['#C9486B', '#F7F0E2', '#1B1830'],
+  ['#1F8A5B', '#F7F0E2', '#F2B631'],
+  ['#3A2A55', '#E5432B', '#F2B631'],
+];
+
+const h = hash(id);
+const r = sorteador(h);
+const [fundo, cor1, cor2] = paletas[h % paletas.length];
+const variante = (h >>> 8) % 4;
+const n = (min, max) => Math.round(min + r() * (max - min));
+
+const sol = { cx: n(60, 140), cy: n(80, 130), raio: n(42, 62) };
+const faixas = Array.from({ length: 5 }, (_, i) => 190 + i * 20);
+const arcos = Array.from({ length: 5 }, (_, i) => 40 + i * 38);
+const triangulos = Array.from({ length: 6 }, () => ({
+  x: n(10, 150),
+  y: n(20, 220),
+  t: n(22, 58),
+  giro: n(-25, 25),
+  cor: r() > 0.5 ? cor1 : cor2,
+}));
+const ondas = Array.from({ length: 6 }, (_, i) => {
+  const y = 60 + i * 38;
+  const a = n(10, 22);
+  return `M-10 ${y} Q 40 ${y - a} 90 ${y} T 210 ${y} V 300 H -10 Z`;
+});
+---
+
+<svg class="poster" viewBox="0 0 200 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="200" height="280" fill={fundo}></rect>
+  {
+    variante === 0 && (
+      <>
+        <circle cx={sol.cx} cy={sol.cy} r={sol.raio} fill={cor1} />
+        {faixas.map((y, i) => (
+          <rect x="0" y={y} width="200" height={6 + i * 2} fill={cor2} opacity={0.95 - i * 0.12} />
+        ))}
+      </>
+    )
+  }
+  {
+    variante === 1 && (
+      <>
+        {arcos
+          .slice()
+          .reverse()
+          .map((raio, i) => (
+            <circle cx="0" cy="280" r={raio + 40} fill={i % 2 ? cor1 : cor2} opacity={i === 0 ? 0.35 : 1} />
+          ))}
+        <circle cx={sol.cx + 20} cy={sol.cy - 30} r="14" fill={cor1} />
+      </>
+    )
+  }
+  {
+    variante === 2 &&
+      triangulos.map((t) => (
+        <path
+          d={`M0 0 L${t.t} ${t.t * 0.6} L0 ${t.t * 1.2} Z`}
+          fill={t.cor}
+          transform={`translate(${t.x} ${t.y}) rotate(${t.giro})`}
+        />
+      ))
+  }
+  {
+    variante === 3 && (
+      <>
+        <circle cx={sol.cx} cy="62" r="30" fill={cor2} />
+        {ondas.map((d, i) => (
+          <path d={d} fill={i % 2 ? cor1 : cor2} opacity={0.3 + i * 0.13} />
+        ))}
+      </>
+    )
+  }
+</svg>

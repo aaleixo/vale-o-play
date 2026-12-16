@@ -1,0 +1,47 @@
+# Perfil de partida. Pesos e bloqueios são proposta inicial, a calibrar.
+id: crianca
+nome: Criança
+publico: 7 a 11 anos
+ordem: 2
+k: 3
+pesos:
+  violencia_fisica: 2
+  armas: 2
+  sangue_ferimentos: 3
+  morte_personagem: 2
+  cenas_assustadoras: 2
+  bullying: 2
+  palavroes: 3
+  insultos: 2
+  humor_escatologico: 1
+  beijo_romantico: 1
+  casal_mesmo_sexo: 2
+  identidade_genero: 2
+  romance_entre_criancas: 2
+  insinuacao_sexual: 3
+  desobediencia_sem_consequencia: 3
+  desrespeito_a_adultos: 3
+  mentira_sem_consequencia: 2
+  pais_retratados_como_tolos: 2
+  birra_recompensada: 2
+  comportamento_perigoso_imitavel: 2
+  alcool: 2
+  fumo: 2
+  drogas: 3
+  magia_bruxaria: 1
+  ocultismo_espiritos: 2
+  religiao_ridicularizada: 2
+  mensagem_politica_explicita: 2
+  temas_dificeis: 1
+  ritmo_frenetico: 2
+bonus:
+  obediencia_e_respeito: 2
+  familia_unida: 2
+  honestidade: 2
+  coragem_e_sacrificio: 1
+  perdao_e_reconciliacao: 2
+  esforco_e_responsabilidade: 1
+  fe_retratada_positivamente: 1
+bloqueios:
+  - beijo_mesmo_sexo
+  - nudez

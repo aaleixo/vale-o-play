@@ -1,0 +1,61 @@
+id: 2025-o-reino-das-sete-mares
+exemplo: true
+titulo_br: O Reino das Sete Marés
+titulo_original: The Kingdom of Seven Tides
+tipo: filme
+ano: 2025
+wikidata_id: null
+classind: "10"
+escopo: Filme inteiro (110 min), dublado
+avaliado_por: exemplo
+avaliado_em: 2026-12-16
+status: rascunho
+qualidade:
+  nota: 4
+  resumo: Fantasia musical com direção de arte caprichada e boas canções.
+tags:
+  - tag: magia_bruxaria
+    intensidade: 3
+    evidencias:
+      - onde: "00:08"
+        descricao: A protagonista descobre que controla as marés; a magia move toda a trama.
+      - onde: "00:47"
+        descricao: A feiticeira prepara uma poção e lança um feitiço sobre o reino.
+  - tag: beijo_romantico
+    intensidade: 1
+    evidencias:
+      - onde: "01:41"
+        descricao: Beijo breve entre a princesa e o navegador no encerramento.
+  - tag: casal_mesmo_sexo
+    intensidade: 1
+    evidencias:
+      - onde: "00:22"
+        descricao: Duas rainhas de um reino vizinho são apresentadas como casal.
+  - tag: beijo_mesmo_sexo
+    intensidade: 1
+    evidencias:
+      - onde: "01:42"
+        descricao: As duas rainhas trocam um beijo rápido ao fundo, na cena do baile.
+  - tag: morte_personagem
+    intensidade: 1
+    evidencias:
+      - onde: "00:05"
+        descricao: A morte do rei é contada em narração, sem imagem.
+  - tag: cenas_assustadoras
+    intensidade: 1
+    evidencias:
+      - onde: "01:12"
+        descricao: Tempestade com ondas gigantes e a feiticeira em forma de sombra.
+  - tag: perdao_e_reconciliacao
+    intensidade: 2
+    evidencias:
+      - onde: "01:33"
+        descricao: A princesa perdoa a irmã que a havia entregado à feiticeira.
+  - tag: coragem_e_sacrificio
+    intensidade: 2
+    evidencias:
+      - onde: "01:25"
+        descricao: O navegador entrega o próprio barco para salvar a vila.
+conversa:
+  - Foi fácil para a princesa perdoar a irmã? Por quê?
+fontes: []
