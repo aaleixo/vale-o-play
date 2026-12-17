@@ -16,7 +16,7 @@ Site: https://aaleixo.github.io/vale-o-play/
 
 A conta está em [`src/lib/nota.js`](src/lib/nota.js) e roda igual no build e no navegador.
 
-Na primeira visita, um quiz de oito perguntas monta a régua da família: idade de quem vai assistir, seis ajustes por tema e os bloqueios. Dá para pular e ficar com a configuração padrão. As respostas ficam só no navegador; as regras estão em [`src/lib/quiz.js`](src/lib/quiz.js).
+Quem chega vê as fichas primeiro, com o perfil Criança. Um convite junto ao seletor de perfil leva a um quiz de oito perguntas que monta a régua da família: idade de quem vai assistir, seis ajustes por tema e os bloqueios. O quiz não abre sozinho, e o convite some com "Agora não". As respostas ficam só no navegador; as regras estão em [`src/lib/quiz.js`](src/lib/quiz.js).
 
 As decisões por trás da régua, a taxonomia completa e os pontos em aberto estão no [guia de decisões](docs/guia-de-decisoes.md). Na mesma pasta estão o [prompt para validar a UX](docs/prompt-validacao-ux.md) e as [instruções do projeto no Claude](docs/projeto-claude.md).
 

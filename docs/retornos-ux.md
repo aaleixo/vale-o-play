@@ -14,7 +14,7 @@ Feito por uma IA navegando no site em largura de computador (1280 px). Ela não 
 | "ClassInd" e "a confirmar" em quase todo cartão | Confirmado, com um erro de contagem: são 7 fichas, não 8 | O rótulo virou "Classificação 6 anos" ou "Classificação livre". Sem fonte, o cartão não mostra nada; a ficha continua dizendo que falta confirmar. |
 | Sem caminho de volta em Minha régua | Confirmado | A barra da página ganhou o botão "Ver as notas". |
 | Bloqueios pré-marcados na pergunta 8 | Decisão editorial, mantida | O quiz agora avisa que os itens marcados são o padrão da idade escolhida e podem ser desmarcados. Desligar os bloqueios por padrão depende de decisão. |
-| Quiz cobre o site na primeira visita | Decisão de produto, mantida | Nada mudou. É a primeira pergunta a levar a pais de verdade. |
+| Quiz cobre o site na primeira visita | Aceito | O quiz não abre mais sozinho. Quem chega vê as fichas, e um convite junto ao seletor de perfil abre o quiz. "Agora não" esconde o convite. |
 | "Compilada" não diz que ninguém assistiu | Suposição | Nada mudou. Trocar o rótulo mexe no vocabulário do site inteiro. |
 | Aviso de quais notas mudaram ao voltar de Minha régua | Suposição | Nada mudou. Fica para depois dos próximos retornos. |
 | Galinha Pintadinha e Bento e Totó sem nota | Confirmado | Sem mudança de tela. As duas são as primeiras da fila para serem assistidas. |
@@ -22,4 +22,4 @@ Feito por uma IA navegando no site em largura de computador (1280 px). Ela não 
 ## O que ainda falta validar
 
 - Tela de celular de verdade, em aparelho ou por capturas em 390 px.
-- As cinco perguntas para pais sugeridas no retorno 1, a começar pela do quiz na primeira tela.
+- As cinco perguntas para pais sugeridas no retorno 1. A primeira muda de foco: os pais notam o convite para o quiz e querem responder?

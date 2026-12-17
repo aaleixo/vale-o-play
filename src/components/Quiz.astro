@@ -1,6 +1,6 @@
 ---
-// Quiz de primeira visita. Abre sozinho quando o navegador ainda não tem resposta guardada
-// (src/scripts/quiz.js) e pode ser reaberto por qualquer botão com data-abrir-quiz.
+// Quiz que monta a régua da família. Não abre sozinho: quem chega vê as fichas primeiro
+// e um convite (SeletorPerfil). Qualquer botão com data-abrir-quiz abre o quiz.
 import { AJUSTES, NIVEIS, BLOQUEAVEIS } from '../lib/quiz.js';
 import { lerPerfis, lerTaxonomia } from '../lib/dados.js';
 import { url } from '../lib/url.js';
@@ -95,7 +95,7 @@ const total = AJUSTES.length + 2;
 
     <footer class="quiz__rodape">
       <button type="button" class="botao botao--claro" data-quiz-voltar hidden>Voltar</button>
-      <button type="button" class="quiz__pular" data-quiz-pular>Pular e usar a configuração padrão</button>
+      <button type="button" class="quiz__pular" data-quiz-pular>Fechar sem responder</button>
       <button type="submit" class="botao" data-quiz-avancar>Começar</button>
     </footer>
   </form>

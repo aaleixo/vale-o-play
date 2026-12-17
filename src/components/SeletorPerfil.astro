@@ -1,8 +1,10 @@
 ---
 import { PERFIL_PADRAO } from '../lib/nota.js';
 import { url } from '../lib/url.js';
+import { AJUSTES } from '../lib/quiz.js';
 
 const { perfis } = Astro.props;
+const perguntas = AJUSTES.length + 2;
 ---
 
 <div class="seletor" data-seletor-perfil>
@@ -20,6 +22,17 @@ const { perfis } = Astro.props;
       <span class="seletor__nome">Minha régua</span>
       <span class="seletor__publico">Seus pesos</span>
     </button>
+  </div>
+  {/* Convite para o quiz. Começa oculto: o navegador mostra só para quem ainda não respondeu nem dispensou. */}
+  <div class="convite" data-convite-quiz hidden>
+    <p class="convite__texto">
+      <strong>Quer a nota do jeito da sua casa?</strong>
+      Responda {perguntas} perguntas rápidas e as notas se ajustam.
+    </p>
+    <div class="convite__acoes">
+      <button type="button" class="convite__botao" data-abrir-quiz>Montar minha régua</button>
+      <button type="button" class="convite__dispensar" data-convite-dispensar>Agora não</button>
+    </div>
   </div>
   <a class="seletor__ajustar" href={url('/minha-regua/')}>Ajustar minha régua</a>
 </div>

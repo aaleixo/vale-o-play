@@ -1,5 +1,5 @@
-// Quiz de primeira visita: abre quando o navegador não tem resposta guardada,
-// grava a régua resultante e repinta as notas.
+// Quiz que monta a régua. Não abre sozinho: a primeira visita mostra as fichas e um convite.
+// Ao concluir, grava a régua resultante e repinta as notas.
 import { PERFIL_PADRAO } from '../lib/nota.js';
 import { AJUSTES, montarRegua, resumir } from '../lib/quiz.js';
 import { D, nomeDaTag, minhaRegua, marcarQuiz, quizRespondido, salvarMinhaRegua } from './estado.js';
@@ -21,6 +21,12 @@ export function iniciarQuiz(dialog) {
   let bloqueiosTocados = false;
 
   const premarcados = dialog.querySelector('[data-quiz-premarcados]');
+
+  // O convite aparece só para quem ainda não respondeu, não dispensou e não tem régua própria.
+  const ajustarConvite = () => {
+    const mostrar = !quizRespondido() && !minhaRegua();
+    for (const convite of document.querySelectorAll('[data-convite-quiz]')) convite.hidden = !mostrar;
+  };
 
   const passo = () => PASSOS[atual];
   const marcado = (nome) => form.querySelector(`input[name="${nome}"]:checked`);
@@ -77,6 +83,7 @@ export function iniciarQuiz(dialog) {
     const regua = montarRegua(dadas, D.perfis, D.tags, PERFIL_PADRAO);
     salvarMinhaRegua(regua);
     marcarQuiz('feito');
+    ajustarConvite();
     pintar();
     document.dispatchEvent(new CustomEvent('vop:regua-mudou'));
     const linhas = resumir(dadas, regua, D.perfis[regua.base].nome, nomeDaTag);
@@ -132,20 +139,22 @@ export function iniciarQuiz(dialog) {
     porPonteiro = false;
   });
 
-  const pularQuiz = () => {
-    if (!quizRespondido()) marcarQuiz('pulou');
-    dialog.close();
-  };
-  pular.addEventListener('click', pularQuiz);
-  // Esc fecha o diálogo: vale como pular, para o quiz não reabrir a cada página.
-  dialog.addEventListener('cancel', () => {
-    if (!quizRespondido()) marcarQuiz('pulou');
-  });
+  // Fechar o quiz no meio não dispensa o convite: só "Agora não" faz isso.
+  pular.addEventListener('click', () => dialog.close());
 
   document.addEventListener('click', (evento) => {
-    if (evento.target.closest('[data-abrir-quiz]')) abrir();
+    if (evento.target.closest('[data-abrir-quiz]')) {
+      abrir();
+      return;
+    }
+    const dispensar = evento.target.closest('[data-convite-dispensar]');
+    if (dispensar) {
+      const vizinho = dispensar.closest('[data-seletor-perfil]')?.querySelector('.seletor__ajustar');
+      marcarQuiz('pulou');
+      ajustarConvite();
+      vizinho?.focus(); // o botão sumiu: o foco vai para o link ao lado, não para o topo da página
+    }
   });
 
-  // Primeira visita: sem resposta guardada e sem régua própria, o quiz abre sozinho.
-  if (!quizRespondido() && !minhaRegua()) abrir();
+  ajustarConvite();
 }

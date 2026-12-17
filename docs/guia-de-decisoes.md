@@ -213,8 +213,8 @@ Em 5 dos 30 títulos, duas pessoas avaliam sem ver a ficha uma da outra. Onde as
 
 Quatro decisões de produto foram fechadas em 17/12/2026.
 
-- **Quiz na primeira visita.** Se o navegador não tem resposta guardada, o quiz abre sozinho. São oito perguntas: a idade de quem vai assistir, seis ajustes por tema e os bloqueios.
-- **Pular é permitido.** Quem pula fica com a configuração padrão, e o quiz não volta a abrir sozinho.
+- **Fichas primeiro, quiz por convite.** Quem chega vê as fichas com o perfil Criança. Um convite junto ao seletor de perfil abre o quiz de oito perguntas: a idade de quem vai assistir, seis ajustes por tema e os bloqueios. A primeira versão abria o quiz sozinho; isso mudou no mesmo dia, depois do primeiro retorno de UX, para quem não conhece o site não desistir antes de ver uma ficha.
+- **Dispensar é permitido.** "Agora não" esconde o convite e mantém a configuração padrão. O quiz continua no rodapé, em "Refazer o quiz".
 - **Cadastro opcional.** A conta serve só para guardar a régua entre aparelhos; o site funciona inteiro sem ela.
 - **Fichas compiladas.** Títulos reais podem entrar a partir de fontes públicas, com status próprio e as fontes linkadas, até alguém assistir e conferir.
 
