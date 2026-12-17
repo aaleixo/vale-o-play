@@ -85,5 +85,14 @@ export function iniciarMinhaRegua(pagina) {
     salvar();
   });
 
+  // O quiz pode gravar uma régua nova com esta página aberta.
+  document.addEventListener('vop:regua-mudou', () => {
+    const nova = minhaRegua();
+    if (!nova) return;
+    estado = copiar(nova, nova.base);
+    ativa = true;
+    mostrar();
+  });
+
   mostrar();
 }

@@ -1,6 +1,6 @@
 # Guia de filmes para pais: taxonomia de tags e estrutura de arquivos
 
-Atualizado em 16/12/2026.
+Atualizado em 17/12/2026.
 
 ## Princípios da régua
 
@@ -208,6 +208,17 @@ Processo por título:
 5. Publicar como `rascunho`; passa a `verificado` quando uma segunda pessoa confere as evidências.
 
 Em 5 dos 30 títulos, duas pessoas avaliam sem ver a ficha uma da outra. Onde as intensidades divergirem, a definição da tag está vaga e precisa ser reescrita antes de abrir para comentários de outros pais.
+
+## Decisões tomadas
+
+Quatro decisões de produto foram fechadas em 17/12/2026.
+
+- **Quiz na primeira visita.** Se o navegador não tem resposta guardada, o quiz abre sozinho. São oito perguntas: a idade de quem vai assistir, seis ajustes por tema e os bloqueios.
+- **Pular é permitido.** Quem pula fica com a configuração padrão, e o quiz não volta a abrir sozinho.
+- **Cadastro opcional.** A conta serve só para guardar a régua entre aparelhos; o site funciona inteiro sem ela.
+- **Fichas compiladas.** Títulos reais podem entrar a partir de fontes públicas, com status próprio e as fontes linkadas, até alguém assistir e conferir.
+
+Cada resposta do quiz desloca em um ponto os pesos de um tema inteiro, a partir do perfil da idade. O ajuste item por item continua na página Minha régua.
 
 ## Decisões em aberto
 

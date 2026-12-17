@@ -9,6 +9,7 @@ export const nomeDaTag = (id) => (Object.hasOwn(D.tags, id) ? D.tags[id].nome : 
 
 const CHAVE_PERFIL = 'vop:perfil';
 const CHAVE_REGUA = 'vop:minha-regua';
+const CHAVE_QUIZ = 'vop:quiz';
 
 // localStorage pode falhar (modo privado, bloqueio do navegador). A memória cobre a visita.
 const memoria = new Map();
@@ -47,6 +48,13 @@ export function minhaRegua() {
 export const idDoPerfilSalvo = () => guarda.ler(CHAVE_PERFIL);
 
 export const perfilAtual = () => resolverPerfil(idDoPerfilSalvo(), D.perfis, minhaRegua(), PERFIL_PADRAO);
+
+/** Verdadeiro se a pessoa já respondeu ou pulou o quiz neste navegador. */
+export const quizRespondido = () => ['feito', 'pulou'].includes(guarda.ler(CHAVE_QUIZ));
+
+export function marcarQuiz(situacao) {
+  guarda.gravar(CHAVE_QUIZ, situacao);
+}
 
 export function escolherPerfil(id) {
   guarda.gravar(CHAVE_PERFIL, id);

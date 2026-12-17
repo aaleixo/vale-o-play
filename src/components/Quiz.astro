@@ -1,0 +1,99 @@
+---
+// Quiz de primeira visita. Abre sozinho quando o navegador ainda não tem resposta guardada
+// (src/scripts/quiz.js) e pode ser reaberto por qualquer botão com data-abrir-quiz.
+import { AJUSTES, NIVEIS, BLOQUEAVEIS } from '../lib/quiz.js';
+import { lerPerfis, lerTaxonomia } from '../lib/dados.js';
+import { url } from '../lib/url.js';
+
+const perfis = lerPerfis();
+const tax = lerTaxonomia();
+const total = AJUSTES.length + 2;
+---
+
+<dialog class="quiz" data-quiz aria-labelledby="quiz-titulo">
+  <form class="quiz__miolo" data-quiz-form novalidate>
+    <header class="quiz__topo">
+      <p class="quiz__marca" id="quiz-titulo">Monte a sua régua</p>
+      <p class="quiz__progresso" data-quiz-progresso aria-live="polite"></p>
+    </header>
+
+    <div class="quiz__barra" aria-hidden="true"><span data-quiz-barra></span></div>
+
+    <section class="quiz__passo" data-passo="inicio">
+      <h2 class="quiz__pergunta">O que pesa na sua casa?</h2>
+      <p class="quiz__texto">
+        São {total} perguntas rápidas. Com as respostas, a nota de cada filme e série passa a refletir o que importa para a
+        sua família.
+      </p>
+      <p class="quiz__texto quiz__texto--menor">As respostas ficam só neste navegador. Você pode mudar tudo depois.</p>
+    </section>
+
+    <section class="quiz__passo" data-passo="base" hidden>
+      <fieldset>
+        <legend class="quiz__pergunta">Quem vai assistir?</legend>
+        <div class="quiz__opcoes">
+          {
+            perfis.map((p) => (
+              <label class="opcao">
+                <input type="radio" name="base" value={p.id} />
+                <span class="opcao__nome">{p.nome}</span>
+                <span class="opcao__ajuda">{p.publico}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+    </section>
+
+    {
+      AJUSTES.map((a) => (
+        <section class="quiz__passo" data-passo={a.id} hidden>
+          <fieldset>
+            <legend class="quiz__pergunta">{a.titulo}</legend>
+            <p class="quiz__texto">{a.ajuda}</p>
+            <div class="quiz__opcoes">
+              {NIVEIS.map((n) => (
+                <label class="opcao">
+                  <input type="radio" name={`ajuste-${a.id}`} value={n.valor} />
+                  <span class="opcao__nome">{n.rotulo}</span>
+                  <span class="opcao__ajuda">{n.ajuda}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </section>
+      ))
+    }
+
+    <section class="quiz__passo" data-passo="bloqueios" hidden>
+      <fieldset>
+        <legend class="quiz__pergunta">Algum destes tira o título da lista?</legend>
+        <p class="quiz__texto">Título com um item marcado aparece como "fora do perfil", qualquer que seja a nota.</p>
+        <div class="quiz__opcoes quiz__opcoes--marcar">
+          {
+            BLOQUEAVEIS.map((tag) => (
+              <label class="opcao opcao--marcar">
+                <input type="checkbox" name="bloqueio" value={tag} />
+                <span class="opcao__nome">{tax.tags[tag].nome}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+    </section>
+
+    <section class="quiz__passo" data-passo="fim" hidden>
+      <h2 class="quiz__pergunta" tabindex="-1" data-quiz-fim-titulo>Sua régua está pronta.</h2>
+      <ul class="quiz__resumo" data-quiz-resumo></ul>
+      <p class="quiz__texto quiz__texto--menor">
+        Para ajustar item por item, abra <a href={url('/minha-regua/')}>Minha régua</a>.
+      </p>
+    </section>
+
+    <footer class="quiz__rodape">
+      <button type="button" class="botao botao--claro" data-quiz-voltar hidden>Voltar</button>
+      <button type="button" class="quiz__pular" data-quiz-pular>Pular e usar a configuração padrão</button>
+      <button type="submit" class="botao" data-quiz-avancar>Começar</button>
+    </footer>
+  </form>
+</dialog>

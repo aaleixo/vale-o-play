@@ -1,0 +1,135 @@
+// Quiz de primeira visita: abre quando o navegador não tem resposta guardada,
+// grava a régua resultante e repinta as notas.
+import { PERFIL_PADRAO } from '../lib/nota.js';
+import { AJUSTES, montarRegua, resumir } from '../lib/quiz.js';
+import { D, nomeDaTag, minhaRegua, marcarQuiz, quizRespondido, salvarMinhaRegua } from './estado.js';
+import { pintar } from './pintar.js';
+
+const PASSOS = ['inicio', 'base', ...AJUSTES.map((a) => a.id), 'bloqueios', 'fim'];
+const PERGUNTAS = PASSOS.length - 2; // sem a abertura e o fim
+
+export function iniciarQuiz(dialog) {
+  const form = dialog.querySelector('[data-quiz-form]');
+  const progresso = dialog.querySelector('[data-quiz-progresso]');
+  const barra = dialog.querySelector('[data-quiz-barra]');
+  const voltar = dialog.querySelector('[data-quiz-voltar]');
+  const pular = dialog.querySelector('[data-quiz-pular]');
+  const avancar = dialog.querySelector('[data-quiz-avancar]');
+  const resumo = dialog.querySelector('[data-quiz-resumo]');
+
+  let atual = 0;
+  let bloqueiosTocados = false;
+
+  const passo = () => PASSOS[atual];
+  const marcado = (nome) => form.querySelector(`input[name="${nome}"]:checked`);
+
+  const baseEscolhida = () => {
+    const valor = marcado('base')?.value;
+    return valor && Object.hasOwn(D.perfis, valor) ? valor : PERFIL_PADRAO;
+  };
+
+  function respostas() {
+    const ajustes = {};
+    for (const a of AJUSTES) ajustes[a.id] = Number(marcado(`ajuste-${a.id}`)?.value ?? 0);
+    const bloqueios = [...form.querySelectorAll('input[name="bloqueio"]:checked')].map((c) => c.value);
+    return { base: baseEscolhida(), ajustes, bloqueios };
+  }
+
+  function mostrar() {
+    for (const secao of dialog.querySelectorAll('[data-passo]')) secao.hidden = secao.dataset.passo !== passo();
+
+    const noInicio = passo() === 'inicio';
+    const noFim = passo() === 'fim';
+    progresso.textContent = noInicio || noFim ? '' : `Pergunta ${atual} de ${PERGUNTAS}`;
+    barra.style.width = `${Math.round((Math.min(atual, PERGUNTAS) / PERGUNTAS) * 100)}%`;
+
+    voltar.hidden = noInicio || noFim;
+    pular.hidden = noFim;
+    avancar.textContent = noInicio ? 'Começar' : noFim ? 'Ver as notas' : passo() === 'bloqueios' ? 'Concluir' : 'Continuar';
+
+    // Os bloqueios começam como no perfil da idade escolhida, até a pessoa mexer neles.
+    if (passo() === 'bloqueios' && !bloqueiosTocados) {
+      const doPerfil = D.perfis[baseEscolhida()].bloqueios;
+      for (const caixa of form.querySelectorAll('input[name="bloqueio"]')) caixa.checked = doPerfil.includes(caixa.value);
+    }
+
+    if (noFim) dialog.querySelector('[data-quiz-fim-titulo]').focus();
+    else (dialog.querySelector(`[data-passo="${passo()}"] input:checked, [data-passo="${passo()}"] input`) ?? avancar).focus();
+  }
+
+  function concluir() {
+    const dadas = respostas();
+    const regua = montarRegua(dadas, D.perfis, D.tags, PERFIL_PADRAO);
+    salvarMinhaRegua(regua);
+    marcarQuiz('feito');
+    pintar();
+    document.dispatchEvent(new CustomEvent('vop:regua-mudou'));
+    const linhas = resumir(dadas, regua, D.perfis[regua.base].nome, nomeDaTag);
+    resumo.replaceChildren(
+      ...linhas.map((texto) => {
+        const item = document.createElement('li');
+        item.textContent = texto;
+        return item;
+      }),
+    );
+  }
+
+  function seguir() {
+    if (passo() === 'fim') {
+      dialog.close();
+      return;
+    }
+    if (passo() === 'bloqueios') concluir();
+    atual += 1;
+    mostrar();
+  }
+
+  function abrir() {
+    form.reset();
+    atual = 0;
+    bloqueiosTocados = false;
+    // Abre antes de mostrar: só com o diálogo aberto o foco vai para "Começar".
+    // Sem isso o navegador foca o primeiro botão, que é "Pular", e um Enter pularia o quiz.
+    if (!dialog.open) dialog.showModal();
+    mostrar();
+  }
+
+  form.addEventListener('submit', (evento) => {
+    evento.preventDefault();
+    seguir();
+  });
+
+  voltar.addEventListener('click', () => {
+    atual = Math.max(0, atual - 1);
+    mostrar();
+  });
+
+  // Escolher uma opção com clique ou toque já leva à próxima pergunta.
+  // Com o teclado não: as setas trocam de opção, e avançar sozinho tiraria o controle da pessoa.
+  let porPonteiro = false;
+  form.addEventListener('click', (evento) => {
+    porPonteiro = evento.detail > 0 && Boolean(evento.target.closest('.opcao'));
+  });
+  form.addEventListener('change', (evento) => {
+    if (evento.target.name === 'bloqueio') bloqueiosTocados = true;
+    else if (evento.target.type === 'radio' && porPonteiro) seguir();
+    porPonteiro = false;
+  });
+
+  const pularQuiz = () => {
+    if (!quizRespondido()) marcarQuiz('pulou');
+    dialog.close();
+  };
+  pular.addEventListener('click', pularQuiz);
+  // Esc fecha o diálogo: vale como pular, para o quiz não reabrir a cada página.
+  dialog.addEventListener('cancel', () => {
+    if (!quizRespondido()) marcarQuiz('pulou');
+  });
+
+  document.addEventListener('click', (evento) => {
+    if (evento.target.closest('[data-abrir-quiz]')) abrir();
+  });
+
+  // Primeira visita: sem resposta guardada e sem régua própria, o quiz abre sozinho.
+  if (!quizRespondido() && !minhaRegua()) abrir();
+}

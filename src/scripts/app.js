@@ -2,6 +2,7 @@
 import { escolherPerfil } from './estado.js';
 import { atualizar, comTransicao, pintar } from './pintar.js';
 import { iniciarMinhaRegua } from './minha-regua.js';
+import { iniciarQuiz } from './quiz.js';
 
 // Pôster que falha ao carregar sai da frente e deixa o cartaz gerado aparecer.
 // Feito aqui, e não com onerror no HTML, para a política de segurança barrar script embutido.
@@ -42,3 +43,6 @@ const paginaDaRegua = document.querySelector('[data-minha-regua]');
 if (paginaDaRegua) iniciarMinhaRegua(paginaDaRegua);
 
 pintar();
+
+const quiz = document.querySelector('[data-quiz]');
+if (quiz) iniciarQuiz(quiz);

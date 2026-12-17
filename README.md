@@ -14,6 +14,8 @@ Site: https://aaleixo.github.io/vale-o-play/
 
 A conta está em [`src/lib/nota.js`](src/lib/nota.js) e roda igual no build e no navegador.
 
+Na primeira visita, um quiz de oito perguntas monta a régua da família: idade de quem vai assistir, seis ajustes por tema e os bloqueios. Dá para pular e ficar com a configuração padrão. As respostas ficam só no navegador; as regras estão em [`src/lib/quiz.js`](src/lib/quiz.js).
+
 As decisões por trás da régua, a taxonomia completa e os pontos em aberto estão no [guia de decisões](docs/guia-de-decisoes.md).
 
 ## Estrutura
@@ -94,5 +96,5 @@ Antes de publicar a primeira ficha com pôster, leia `guia/FONTES.md`: faltam o 
 
 - Pesos, bloqueios, `k` e as faixas de nota são uma proposta inicial, a calibrar com fichas de títulos reais.
 - O perfil Adulto ainda não tem tags próprias de conteúdo adulto.
-- Não há comentários de pais nem cadastro.
+- Não há comentários de pais nem cadastro. O cadastro será opcional, só para guardar a régua entre aparelhos.
 - "Minha régua" fica salva só no navegador de quem a criou.
