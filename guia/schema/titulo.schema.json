@@ -32,6 +32,19 @@
       "pattern": "^/[A-Za-z0-9_-]+\\.(jpg|png)$",
       "description": "Caminho do pôster no TMDB (campo poster_path), por exemplo /abc123.jpg. A imagem não é copiada para o repositório."
     },
+    "sinopse": {
+      "type": "string",
+      "minLength": 20,
+      "maxLength": 500,
+      "description": "Do que trata a obra, em uma a três frases, com palavras próprias e sem revelar o final. Não copiar sinopse de outros sites."
+    },
+    "direcao": { "type": "array", "items": { "type": "string", "minLength": 1 }, "maxItems": 4 },
+    "criacao": { "type": "array", "items": { "type": "string", "minLength": 1 }, "maxItems": 4, "description": "Criadores, para séries" },
+    "elenco": { "type": "array", "items": { "type": "string", "minLength": 1 }, "maxItems": 8, "description": "Elenco principal ou vozes originais" },
+    "generos": { "type": "array", "items": { "type": "string", "minLength": 1 }, "maxItems": 4 },
+    "pais": { "type": "array", "items": { "type": "string", "minLength": 1 }, "maxItems": 4, "description": "País ou países de origem" },
+    "duracao_min": { "type": "integer", "minimum": 1, "maximum": 600, "description": "Duração do filme, ou de um episódio típico da série, em minutos" },
+    "temporadas": { "type": "integer", "minimum": 1, "description": "Número de temporadas, para séries" },
     "classind": { "type": "string", "minLength": 1, "description": "Copiada da consulta oficial do Ministério da Justiça" },
     "escopo": { "type": "string", "minLength": 1 },
     "avaliado_por": { "type": "string", "minLength": 1 },

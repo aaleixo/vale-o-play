@@ -67,8 +67,10 @@ Pendências conhecidas:
 3. Use só tags que existem em `guia/taxonomia.yaml`. Toda tag precisa de ao menos uma evidência.
 4. Copie a classificação etária da consulta oficial do Ministério da Justiça.
 5. Apague a linha `exemplo: true` em fichas de títulos reais.
-6. Opcional: para mostrar o pôster, preencha `tmdb_poster` (veja abaixo).
-7. Rode `npm run validate`.
+6. Escreva a `sinopse` com as suas palavras, em uma a três frases e sem revelar o final. Não copie a sinopse de outro site.
+7. Opcional: preencha a ficha técnica (`direcao` ou `criacao`, `elenco`, `generos`, `pais`, `duracao_min`, `temporadas`).
+8. Opcional: para mostrar o pôster, preencha `tmdb_poster` (veja abaixo).
+9. Rode `npm run validate`.
 
 Ao enviar para a branch `main`, o GitHub valida as fichas e publica o site. Ficha inválida interrompe a publicação.
 

@@ -36,6 +36,19 @@ function etiquetaDePeso(tag) {
   return { tipo: 'neutro', texto: 'não conta' };
 }
 
+// Ficha técnica: só as linhas que a ficha preencheu.
+const lista = (itens) => (itens?.length ? itens.join(', ') : null);
+const ehSerie = titulo.tipo === 'serie';
+const fichaTecnica = [
+  ['Direção', lista(titulo.direcao)],
+  ['Criação', lista(titulo.criacao)],
+  ['Elenco', lista(titulo.elenco)],
+  ['Gênero', lista(titulo.generos)],
+  ['Duração', titulo.duracao_min ? `${titulo.duracao_min} min${ehSerie ? ' por episódio' : ''}` : null],
+  ['Temporadas', titulo.temporadas ? String(titulo.temporadas) : null],
+  ['País', lista(titulo.pais)],
+].filter(([, valor]) => valor);
+
 const [ano, mes, dia] = titulo.avaliado_em.split('-');
 const dataBr = `${dia}/${mes}/${ano}`;
 const estrelas = [1, 2, 3, 4, 5];
@@ -51,6 +64,7 @@ const estrelas = [1, 2, 3, 4, 5];
       </div>
 
       <div class="ficha__identidade">
+        <div class="ficha__cabeca">
         <p class="ficha__meta">
           <span>{titulo.tipo === 'serie' ? 'Série' : 'Filme'}</span>
           <span>{titulo.ano}</span>
@@ -59,12 +73,16 @@ const estrelas = [1, 2, 3, 4, 5];
         </p>
         <h1 class="ficha__titulo">{titulo.titulo_br}</h1>
         {titulo.titulo_original !== titulo.titulo_br && <p class="ficha__original">{titulo.titulo_original}</p>}
+        </div>
+        <div class="ficha__sobre">
+        {titulo.sinopse && <p class="ficha__sinopse">{titulo.sinopse}</p>}
 
         <div class="qualidade">
           <p class="qualidade__estrelas" role="img" aria-label={`Qualidade: ${titulo.qualidade.nota} de 5`}>
             {estrelas.map((n) => <span class:list={{ on: n <= titulo.qualidade.nota }} aria-hidden="true">★</span>)}
           </p>
           <p class="qualidade__resumo">{titulo.qualidade.resumo}</p>
+        </div>
         </div>
       </div>
 
@@ -74,6 +92,22 @@ const estrelas = [1, 2, 3, 4, 5];
         <p class="ficha__perfil">para o perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
       </div>
     </header>
+
+    {
+      fichaTecnica.length > 0 && (
+        <section class="tecnica" aria-labelledby="tecnica-titulo">
+          <h2 id="tecnica-titulo" class="so-leitor">Ficha técnica</h2>
+          <dl class="tecnica__lista">
+            {fichaTecnica.map(([rotulo, valor]) => (
+              <div>
+                <dt>{rotulo}</dt>
+                <dd>{valor}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
 
     <div class="ficha__seletor">
       <SeletorPerfil perfis={perfis} />

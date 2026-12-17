@@ -207,6 +207,7 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 11px;
+  min-height: 44px;
   text-decoration: none;
 }
 
@@ -253,6 +254,9 @@ button {
 }
 
 .topo__nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   padding: 7px 13px;
   border-radius: 999px;
   text-decoration: none;
@@ -361,7 +365,7 @@ button {
   top: 0;
   padding-left: 5px;
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
 }
 
 .abertura__regua span:nth-child(2) {
@@ -413,6 +417,7 @@ button {
 
 .seletor__botao {
   display: grid;
+  align-content: center;
   gap: 1px;
   min-height: 52px;
   padding: 8px 16px;
@@ -446,13 +451,15 @@ button {
 
 .seletor__publico {
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   opacity: 0.78;
 }
 
 .seletor__ajustar {
-  display: inline-block;
-  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 6px;
   font-size: 0.92rem;
   color: var(--s-suave);
 }
@@ -514,7 +521,7 @@ button {
 }
 
 .filtro button {
-  min-height: 38px;
+  min-height: 44px;
   padding: 6px 16px;
   border: 0;
   border-radius: 999px;
@@ -598,7 +605,7 @@ button {
   flex-wrap: wrap;
   gap: 2px 0;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--tinta-3);
@@ -655,7 +662,7 @@ button {
   border: 1px solid var(--linha);
   border-radius: 10px;
   font-family: var(--mono);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   line-height: 1.5;
   color: var(--tinta-2);
   background: var(--papel);
@@ -786,7 +793,7 @@ button {
   border-radius: 6px;
   color: var(--v);
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.09em;
   line-height: 1.25;
@@ -930,13 +937,16 @@ button {
 
 /* ---------- Página do título ---------- */
 .ficha {
-  padding-top: 26px;
+  padding-top: 14px;
   padding-bottom: 40px;
 }
 
 .voltar {
   grid-column: 1 / -1;
   justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.92rem;
   font-weight: 500;
   color: var(--tinta-2);
@@ -983,9 +993,46 @@ button {
   color: var(--tinta-3);
 }
 
+.ficha__sinopse {
+  margin-top: 16px;
+  max-width: 36em;
+  font-size: 1.08rem;
+  color: var(--tinta-2);
+}
+
 .qualidade {
   margin-top: 20px;
   max-width: 32em;
+}
+
+/* Ficha técnica: direção, elenco, gênero, duração, país. */
+.tecnica {
+  margin-top: 36px;
+  padding: 20px 22px;
+  background: var(--papel-claro);
+  border: 1.5px solid var(--tinta);
+  border-radius: 14px;
+}
+
+.tecnica__lista {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px 28px;
+}
+
+.tecnica dt,
+.origem dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tinta-3);
+}
+
+.tecnica dd {
+  margin-top: 2px;
+  font-weight: 500;
+  line-height: 1.4;
 }
 
 .qualidade__estrelas {
@@ -1025,7 +1072,7 @@ button {
 }
 
 .ficha__seletor {
-  margin: 38px 0 44px;
+  margin: 30px 0 44px;
   padding: 20px 0 22px;
   border-block: 1.5px solid var(--tinta);
 }
@@ -1128,7 +1175,7 @@ button {
   border-radius: 999px;
   border: 1px solid var(--linha);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
   color: var(--tinta-3);
 }
@@ -1217,7 +1264,7 @@ button {
 
 .conta__rotulo small {
   display: block;
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   color: var(--tinta-3);
 }
 
@@ -1292,14 +1339,6 @@ button {
   gap: 10px;
   margin-top: 12px;
   font-size: 0.93rem;
-}
-
-.origem dt {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--tinta-3);
 }
 
 /* ---------- Páginas de texto ---------- */
@@ -1460,6 +1499,12 @@ button {
 .tabela-rolagem {
   margin-top: 30px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  /* Sombra na borda direita enquanto houver tabela escondida para o lado. */
+  background:
+    linear-gradient(to right, var(--papel) 30%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--papel) 30%, transparent) right / 40px 100% no-repeat local,
+    linear-gradient(to left, rgba(27, 24, 48, 0.22), transparent) right / 14px 100% no-repeat scroll;
 }
 
 .pesos {
@@ -1481,7 +1526,7 @@ button {
   padding: 8px 10px;
   border-bottom: 1.5px solid var(--tinta);
   font-family: var(--mono);
-  font-size: 0.68rem;
+  font-size: 0.72rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-align: left;
@@ -1554,7 +1599,7 @@ button {
 .peso--bloqueio {
   background: var(--tinta);
   color: var(--papel);
-  font-size: 0.7rem;
+  font-size: 0.74rem;
   letter-spacing: 0.04em;
 }
 
@@ -1582,14 +1627,14 @@ button {
 
 .regua-barra label > span {
   font-family: var(--mono);
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--tinta-3);
 }
 
 .regua-barra select {
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 10px;
   border: 1.5px solid var(--tinta);
   border-radius: 9px;
@@ -1607,7 +1652,8 @@ button {
 }
 
 .regua-barra__k input {
-  width: 130px;
+  width: 150px;
+  height: 44px;
   accent-color: var(--play);
 }
 
@@ -1628,7 +1674,7 @@ button {
 }
 
 .regua-barra .botao {
-  min-height: 40px;
+  min-height: 44px;
   padding: 6px 16px;
   font-size: 0.9rem;
 }
@@ -1693,8 +1739,8 @@ button {
 .niveis button {
   display: grid;
   place-items: center;
-  width: 42px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border: 0;
   border-radius: 999px;
   background: transparent;
@@ -1835,8 +1881,62 @@ button {
   }
 
   .ficha__topo {
-    grid-template-columns: 124px minmax(0, 1fr);
-    align-items: start;
+    grid-template-columns: 104px minmax(0, 1fr);
+    align-items: center;
+    gap: 16px 18px;
+  }
+
+  /* No celular: cartaz ao lado do título; sinopse e qualidade ocupam a largura toda. */
+  .ficha__identidade {
+    display: contents;
+  }
+
+  .ficha__sobre,
+  .voltar {
+    grid-column: 1 / -1;
+  }
+
+  .ficha__titulo {
+    margin-top: 6px;
+    font-size: clamp(1.7rem, 7.6vw, 2.6rem);
+    line-height: 1.02;
+    overflow-wrap: break-word;
+  }
+
+  .ficha__sinopse {
+    margin-top: 0;
+  }
+
+  .ficha__cartaz {
+    box-shadow: 5px 5px 0 var(--tinta);
+  }
+
+  .tecnica {
+    margin-top: 26px;
+    padding: 18px;
+  }
+
+  .tecnica__lista {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+  }
+
+  .regua-barra label,
+  .regua-barra select,
+  .regua-barra__k input {
+    width: 100%;
+  }
+
+  .regua-barra__k {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .pesos {
+    min-width: 540px;
+  }
+
+  .pesos thead .pesos__perfil {
+    width: 82px;
   }
 
   .ficha__veredicto {
@@ -1881,6 +1981,34 @@ button {
 @media (max-width: 560px) {
   body {
     font-size: 1rem;
+  }
+
+  .topo {
+    padding-block: 12px;
+  }
+
+  .topo__nav {
+    gap: 0 2px;
+    margin-inline: -8px;
+    font-size: 0.9rem;
+  }
+
+  .topo__nav a {
+    padding: 7px 9px;
+  }
+
+  .tecnica__lista {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Minha régua: os níveis ocupam a linha inteira, com botões de mesmo tamanho. */
+  .niveis {
+    display: flex;
+  }
+
+  .niveis button {
+    flex: 1;
+    width: auto;
   }
 
   .bilhete {

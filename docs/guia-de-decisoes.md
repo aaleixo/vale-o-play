@@ -93,6 +93,11 @@ guia/
 | `tipo` | `filme` ou `serie` |  |
 | `ano` | número | Ano de estreia |
 | `wikidata_id` | texto | Chave estável para cruzar com catálogos externos |
+| `sinopse` | texto | Opcional: de uma a três frases, com palavras próprias e sem revelar o final. Nunca copiada de outro site |
+| `direcao`, `criacao` | lista | Opcional: direção do filme ou criadores da série |
+| `elenco` | lista | Opcional: elenco principal ou vozes originais, até 8 nomes |
+| `generos`, `pais` | lista | Opcional: gêneros e país de origem |
+| `duracao_min`, `temporadas` | número | Opcional: duração do filme ou de um episódio, e temporadas da série |
 | `tmdb_id` | número | Opcional: identificador do título no TMDB |
 | `tmdb_poster` | texto | Opcional: caminho do pôster no TMDB. A imagem é carregada de lá, sem cópia no repositório; sem o campo, o site mostra um cartaz gerado |
 | `classind` | texto | Copiada da consulta oficial do Ministério da Justiça |

@@ -7,6 +7,8 @@
 | Tags, intensidade e evidências | Quem assistiu ao título | Texto próprio. Nada é copiado de outros sites. |
 | Classificação etária (`classind`) | Consulta de Classificação Indicativa do Ministério da Justiça | Dado público. Copiar o valor exato da consulta. |
 | Título, ano e tipo | Digitados na ficha | No protótipo, todos os títulos são fictícios. |
+| Sinopse | Escrita por quem avaliou | Texto próprio, de uma a três frases. Sinopse de outro site é texto protegido e não pode ser copiada. |
+| Direção, elenco, gênero, país e duração | Digitados na ficha a partir de fonte pública | São fatos, sem restrição de uso. Wikidata é a fonte preferida. |
 | Cartazes | Gerados pelo site a partir do `id` | Usados nas fichas sem `tmdb_poster` e como reserva quando a imagem falha. |
 | Pôsteres (`tmdb_poster`) | TMDB, carregados direto dos servidores deles | Só para identificar a obra. Nenhum arquivo é copiado para o repositório. |
 
