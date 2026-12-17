@@ -17,8 +17,8 @@ const avisoDoTopo = situacao.soExemplos
   : 'Fichas compiladas de fontes públicas. Ainda não assistimos aos títulos.';
 const notaDoRodape = situacao.soExemplos
   ? 'Protótipo. Fichas de exemplo com títulos fictícios, sem relação com obras reais.'
-  : 'Protótipo. As fichas com o selo "Ainda não assistimos" reúnem o que guias públicos relatam, com link para cada fonte. A nota delas é provisória até alguém do Vale o Play? assistir.';
-const tituloDaAba = titulo ? `${titulo} · Vale o Play?` : 'Vale o Play? Guia de filmes e séries para famílias';
+  : 'Protótipo. As fichas com o selo "Ainda não assistimos" reúnem o que guias públicos relatam, com link para cada fonte. A nota delas é provisória até alguém da nossa equipe assistir.';
+const tituloDaAba = titulo ? `${titulo} · Será que vale o play?` : 'Será que vale o play? Guia de filmes e séries para famílias';
 const dados = JSON.stringify(dadosParaCliente()).replace(/</g, '\\u003c');
 const temTmdb = usaTmdb();
 // Endereços completos: WhatsApp e redes sociais não aceitam caminho relativo na prévia.
@@ -58,7 +58,7 @@ const nav = [
     <meta name="theme-color" content="#1B1830" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
     <link rel="canonical" href={enderecoDaPagina} />
-    <meta property="og:site_name" content="Vale o Play?" />
+    <meta property="og:site_name" content="Será que vale o play?" />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={enderecoDaPagina} />
@@ -68,7 +68,7 @@ const nav = [
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Vale o Play? Antes do play, veja o que tem dentro. Guia de filmes e séries para famílias." />
+    <meta property="og:image:alt" content="Será que vale o play? Antes do play, veja o que tem dentro. Guia de filmes e séries para famílias." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={imagemDePrevia} />
   </head>
@@ -81,12 +81,12 @@ const nav = [
     </aside>
 
     <header class="topo">
-      <a class="marca" href={url('/')} aria-label="Vale o Play? Página inicial">
+      <a class="marca" href={url('/')} aria-label="Será que vale o play? Página inicial">
         <svg class="marca__play" viewBox="0 0 40 40" aria-hidden="true">
           <rect width="40" height="40" rx="11"></rect>
           <path d="M15 11.5v17a1.5 1.5 0 0 0 2.3 1.3l13-8.5a1.5 1.5 0 0 0 0-2.6l-13-8.5A1.5 1.5 0 0 0 15 11.5Z"></path>
         </svg>
-        <span class="marca__nome">Vale o Play<em>?</em></span>
+        <span class="marca__nome"><span class="marca__antes">Será que</span><span>vale o play<em>?</em></span></span>
       </a>
       <nav class="topo__nav" aria-label="Principal">
         {nav.map((n) => <a href={n.href} aria-current={pagina === n.id ? 'page' : undefined}>{n.nome}</a>)}

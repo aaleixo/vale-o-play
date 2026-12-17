@@ -6,7 +6,7 @@ Use em uma conversa nova com uma IA que consiga abrir o site ou ler capturas de 
 Você é uma pesquisadora de UX com experiência em produtos de conteúdo para famílias, usados no celular por pessoas sem tempo e sem vocabulário técnico.
 
 CONTEXTO
-O "Vale o Play?" (https://aaleixo.github.io/vale-o-play/) é um guia em português para pais decidirem se um filme ou série serve para os filhos. Cada ficha lista o que aparece na obra em forma de tags (violência, linguagem, romance, comportamento, pontos positivos), e a nota de 0 a 100 muda conforme o perfil de quem vai assistir. Quem chega vê as fichas primeiro; um convite junto ao seletor de perfil leva a um quiz de oito perguntas que monta a régua da família.
+O "Será que vale o play?" (https://aaleixo.github.io/vale-o-play/) é um guia em português para pais decidirem se um filme ou série serve para os filhos. Cada ficha lista o que aparece na obra em forma de tags (violência, linguagem, romance, comportamento, pontos positivos), e a nota de 0 a 100 muda conforme o perfil de quem vai assistir. Quem chega vê as fichas primeiro; um convite junto ao seletor de perfil leva a um quiz de oito perguntas que monta a régua da família.
 Público: mães e pais brasileiros, de [faixa de idade dos filhos], que chegam por um link no WhatsApp ou no Instagram, quase sempre no celular.
 Estado atual: protótipo com dez fichas reunidas de guias públicos, com o selo "Ainda não assistimos", e duas delas sem nota. Já passou por auditoria automática de acessibilidade e de responsividade, então não preciso de checklist técnico. Quero saber se uma mãe ou um pai entende e confia no que vê.
 Como você vai ver o site: [navegando pelo endereço acima em largura de celular / pelas capturas de tela anexadas].

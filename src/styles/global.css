@@ -1,4 +1,4 @@
-/* Vale o Play? · cartaz de cinema de bairro: papel creme, tinta índigo, vermelho de play. */
+/* Será que vale o play? · cartaz de cinema de bairro: papel creme, tinta índigo, vermelho de play. */
 
 :root {
   --papel: #f4ecdd;
@@ -2682,4 +2682,21 @@ body:has(.regua-pe) .rodape {
     background: none;
     font-weight: 500;
   }
+}
+
+/* ---------- Marca: "Será que" pequeno em cima, "vale o play?" grande embaixo ---------- */
+.marca__nome {
+  display: grid;
+  gap: 3px;
+}
+
+.marca__antes {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  font-variation-settings: normal;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.78;
 }

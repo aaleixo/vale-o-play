@@ -1,4 +1,4 @@
-# Vale o Play?
+# Será que vale o play?
 
 Guia em português para famílias decidirem se um filme ou série vale o play. Cada ficha lista o que aparece na tela, com evidência e fonte, e a nota muda conforme o perfil de quem vai assistir.
 

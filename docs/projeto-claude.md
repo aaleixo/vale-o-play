@@ -1,10 +1,10 @@
-# Projeto "Vale o Play?" no Claude
+# Projeto "Será que vale o play?" no Claude
 
-Um projeto no Claude guarda as instruções e os arquivos do Vale o Play? para que toda conversa nova já comece sabendo das regras.
+Um projeto no Claude guarda as instruções e os arquivos do Será que vale o play? para que toda conversa nova já comece sabendo das regras.
 
 ## Passo a passo
 
-1. Abra https://claude.ai/projects e crie um projeto novo. Nome: `Vale o Play?`. A descrição é só para você; o Claude não a lê.
+1. Abra https://claude.ai/projects e crie um projeto novo. Nome: `Será que vale o play?`. A descrição é só para você; o Claude não a lê.
 2. Em instruções do projeto, cole o texto da seção "Instruções" abaixo e salve.
 3. Em conhecimento do projeto, adicione os arquivos da seção "Arquivos".
 4. Abra uma conversa dentro do projeto e teste com: "Qual é o status de uma ficha que ninguém assistiu e o que ela precisa ter?"
@@ -14,7 +14,7 @@ A tela pode variar conforme a versão de projetos da sua conta. O passo a passo 
 ## Instruções
 
 ```
-Você trabalha comigo no "Vale o Play?", um guia em português para famílias decidirem se um filme ou série vale o play. Sou a criadora e a responsável editorial do projeto, com formação em tecnologia. Responda em português do Brasil, de forma direta e prática, e mostre o raciocínio quando houver uma decisão a tomar.
+Você trabalha comigo no "Será que vale o play?", um guia em português para famílias decidirem se um filme ou série vale o play. Sou a criadora e a responsável editorial do projeto, com formação em tecnologia. Responda em português do Brasil, de forma direta e prática, e mostre o raciocínio quando houver uma decisão a tomar.
 
 O QUE É O PROJETO
 - Cada ficha lista o que aparece na obra em forma de tags, com intensidade de 1 a 3 e evidência.

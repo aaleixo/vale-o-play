@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "titulo.schema.json",
-  "title": "Ficha de título do Vale o Play?",
+  "title": "Ficha de título do Será que vale o play?",
   "type": "object",
   "additionalProperties": false,
   "required": [

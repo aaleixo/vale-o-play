@@ -238,9 +238,9 @@ Depois dos dois primeiros retornos de UX, ainda em 17/12/2026, mais quatro decis
 - **Nomes de tags em linguagem comum.** “Piadas de pum e cocô”, “Birra que dá certo”, “Mentira que dá certo”, “Pais feitos de bobos” e “Perigo fácil de imitar”. Os ids não mudaram.
 - **Duas tags novas.** `piadas_duplo_sentido` saiu de dentro de `insinuacao_sexual`, que passou a se chamar “Cenas sugestivas”: piada que passa despercebida e cena sensual pesam diferente. `apelo_comercial` cobre marcas em cena e obras feitas em torno de brinquedos.
 
-O nome escolhido é “Vale o Play?”. Dez pontos seguem em aberto.
+O nome é “Será que vale o play?”. A primeira escolha, “Vale o Play?”, já tinha domínio registrado e perfis de filmes e séries no Instagram com o mesmo nome; o novo está livre em `seraquevaleoplay.com.br`, no Instagram e no LinkedIn. “Vale o play” continua como o veredito de aprovação das fichas. Dez pontos seguem em aberto.
 
-- [ ] Registrar o domínio de “Vale o Play?” e checar a marca no INPI
+- [ ] Registrar `seraquevaleoplay.com.br`, criar o Instagram `seraquevaleoplay` e buscar “Será que vale o play” e “Vale o play” no INPI
 - [ ] Fonte do catálogo: Wikidata e TVmaze desde o início, ou TMDB depois de confirmar com eles o uso com doações
 - [ ] Publicar ou não uma idade sugerida editorial, além da classificação oficial
 - [ ] Calibrar os pesos, os bloqueios e as faixas de cada perfil usando os 30 títulos avaliados
