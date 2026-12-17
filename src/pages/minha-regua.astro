@@ -27,11 +27,12 @@ const perfis = lerPerfis();
         </select>
       </label>
       <label class="regua-barra__k">
-        <span>Severidade (k)</span>
+        <span>Rigor geral (k)</span>
         <input type="range" min="1" max="6" step="1" value="3" data-regua-k />
         <output data-regua-k-valor>3</output>
       </label>
       <p class="regua-barra__estado" data-regua-estado role="status">Usando um perfil de partida.</p>
+      <a class="botao" href={url('/')}>Ver as notas</a>
       <button type="button" class="botao botao--claro" data-abrir-quiz>Refazer o quiz</button>
       <button type="button" class="botao botao--claro" data-regua-limpar>Apagar minha régua</button>
     </div>

@@ -21,7 +21,7 @@ const resumo = titulo.qualidade?.resumo ?? titulo.sinopse;
     <p class="bilhete__meta">
       <span>{titulo.tipo === 'serie' ? 'Série' : 'Filme'}</span>
       <span>{titulo.ano}</span>
-      <span>{classindCurta(titulo.classind)}</span>
+      {classindCurta(titulo.classind) && <span>{classindCurta(titulo.classind)}</span>}
       {ehCompilada(titulo) && <span class="selo">{STATUS.compilado.curto}</span>}
     </p>
     <h3 class="bilhete__titulo"><a href={link}>{titulo.titulo_br}</a></h3>

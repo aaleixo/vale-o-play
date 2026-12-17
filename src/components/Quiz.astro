@@ -69,6 +69,9 @@ const total = AJUSTES.length + 2;
       <fieldset>
         <legend class="quiz__pergunta">Algum destes tira o título da lista?</legend>
         <p class="quiz__texto">Título com um item marcado aparece como "fora do perfil", qualquer que seja a nota.</p>
+        <p class="quiz__texto quiz__texto--menor" data-quiz-premarcados hidden>
+          Os itens já marcados são o padrão para a idade que você escolheu. Desmarque o que não vale para a sua casa.
+        </p>
         <div class="quiz__opcoes quiz__opcoes--marcar">
           {
             BLOQUEAVEIS.map((tag) => (

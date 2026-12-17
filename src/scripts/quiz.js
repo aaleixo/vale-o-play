@@ -20,8 +20,18 @@ export function iniciarQuiz(dialog) {
   let atual = 0;
   let bloqueiosTocados = false;
 
+  const premarcados = dialog.querySelector('[data-quiz-premarcados]');
+
   const passo = () => PASSOS[atual];
   const marcado = (nome) => form.querySelector(`input[name="${nome}"]:checked`);
+
+  // Nas perguntas de uma escolha só, o botão de avançar fica desligado até haver resposta.
+  // Como o toque numa opção já avança, um segundo toque por reflexo não pula a pergunta seguinte.
+  const campoDoPasso = () => (passo() === 'base' ? 'base' : AJUSTES.some((a) => a.id === passo()) ? `ajuste-${passo()}` : null);
+  const ajustarBotao = () => {
+    const campo = campoDoPasso();
+    avancar.disabled = Boolean(campo) && !marcado(campo);
+  };
 
   const baseEscolhida = () => {
     const valor = marcado('base')?.value;
@@ -47,10 +57,15 @@ export function iniciarQuiz(dialog) {
     pular.hidden = noFim;
     avancar.textContent = noInicio ? 'Começar' : noFim ? 'Ver as notas' : passo() === 'bloqueios' ? 'Concluir' : 'Continuar';
 
+    ajustarBotao();
+
     // Os bloqueios começam como no perfil da idade escolhida, até a pessoa mexer neles.
-    if (passo() === 'bloqueios' && !bloqueiosTocados) {
+    if (passo() === 'bloqueios') {
       const doPerfil = D.perfis[baseEscolhida()].bloqueios;
-      for (const caixa of form.querySelectorAll('input[name="bloqueio"]')) caixa.checked = doPerfil.includes(caixa.value);
+      premarcados.hidden = doPerfil.length === 0;
+      if (!bloqueiosTocados) {
+        for (const caixa of form.querySelectorAll('input[name="bloqueio"]')) caixa.checked = doPerfil.includes(caixa.value);
+      }
     }
 
     if (noFim) dialog.querySelector('[data-quiz-fim-titulo]').focus();
@@ -96,7 +111,7 @@ export function iniciarQuiz(dialog) {
 
   form.addEventListener('submit', (evento) => {
     evento.preventDefault();
-    seguir();
+    if (!avancar.disabled) seguir();
   });
 
   voltar.addEventListener('click', () => {
@@ -113,6 +128,7 @@ export function iniciarQuiz(dialog) {
   form.addEventListener('change', (evento) => {
     if (evento.target.name === 'bloqueio') bloqueiosTocados = true;
     else if (evento.target.type === 'radio' && porPonteiro) seguir();
+    else ajustarBotao();
     porPonteiro = false;
   });
 

@@ -11,8 +11,11 @@ export const STATUS = {
 
 export const ehCompilada = (ficha) => ficha.status === 'compilado';
 
+// Na linha de dados do cartão e da ficha. Sem fonte confirmada, não mostra nada:
+// "a confirmar" repetido em quase todo cartão só passava ideia de site inacabado.
 export function classindCurta(valor) {
-  return valor === 'a confirmar' ? 'ClassInd a confirmar' : `ClassInd ${valor}`;
+  if (valor === 'a confirmar') return null;
+  return valor === 'L' ? 'Classificação livre' : `Classificação ${valor} anos`;
 }
 
 export function classindLonga(valor) {

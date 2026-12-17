@@ -61,13 +61,30 @@ export function formatarValor(valor) {
 
 // O que mais pesa na nota, para os cartões da vitrine.
 export function destaques(resultado, nomeDaTag, limite = 3) {
-  const lista = resultado.bloqueadas.map((tag) => ({ tipo: 'bloqueio', texto: nomeDaTag(tag) }));
+  const lista = resultado.bloqueadas.map((tag) => ({ tipo: 'bloqueio', texto: `Bloqueio: ${nomeDaTag(tag)}` }));
   const resto = [...resultado.itens].sort((a, b) => Math.abs(b.valor) - Math.abs(a.valor));
   for (const item of resto) {
     if (lista.length >= limite) break;
     lista.push({ tipo: item.tipo, texto: nomeDaTag(item.tag) });
   }
   return lista;
+}
+
+const juntar = (nomes) => (nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}` : (nomes[0] ?? ''));
+
+// A nota em uma frase, para quem não vai ler a conta inteira.
+export function resumoDaConta(resultado, nomeDaTag) {
+  if (resultado.bloqueado) {
+    return `Fora do perfil porque a régua escolhida bloqueia: ${juntar(resultado.bloqueadas.map(nomeDaTag))}.`;
+  }
+  const perdas = resultado.itens.filter((i) => i.valor < 0).slice(0, 2);
+  if (perdas.length === 0) return 'Nada nesta ficha tira pontos neste perfil.';
+  return `O que mais tirou pontos: ${juntar(perdas.map((i) => `${nomeDaTag(i.tag)} (${formatarValor(i.valor)})`))}.`;
+}
+
+// Motivo do bloqueio, para o aviso ao lado da nota.
+export function motivoDoBloqueio(resultado, nomeDaTag) {
+  return resultado.bloqueado ? `Bloqueado pela régua: ${juntar(resultado.bloqueadas.map(nomeDaTag))}.` : '';
 }
 
 // Linhas do "recibo" da nota na página do título.
@@ -79,7 +96,7 @@ export function linhasDaConta(resultado, nomeDaTag) {
       rotulo: nomeDaTag(item.tag),
       detalhe:
         item.tipo === 'preocupacao'
-          ? `intensidade ${item.intensidade} × peso ${item.peso} × k ${resultado.k}`
+          ? `intensidade ${item.intensidade} × peso ${item.peso} × rigor ${resultado.k}`
           : `intensidade ${item.intensidade} × bônus ${item.peso}`,
       valor: formatarValor(item.valor),
     });

@@ -1,6 +1,6 @@
 // Atualiza na página tudo o que depende do perfil escolhido.
 // Só usa textContent e createElement: nenhum texto vira HTML.
-import { calcular, veredicto, compararParaVitrine, destaques, linhasDaConta, deslocamento } from '../lib/nota.js';
+import { calcular, veredicto, compararParaVitrine, destaques, linhasDaConta, resumoDaConta, motivoDoBloqueio, deslocamento } from '../lib/nota.js';
 import { D, nomeDaTag, minhaRegua, perfilAtual } from './estado.js';
 
 const el = (tag, classe, texto) => {
@@ -90,6 +90,19 @@ function pintarConta(resultados) {
   }
 }
 
+function pintarResumos(resultados) {
+  for (const no of document.querySelectorAll('[data-conta-resumo]')) {
+    const { r } = resultados[no.dataset.contaResumo] ?? {};
+    if (r) no.textContent = resumoDaConta(r, nomeDaTag);
+  }
+  for (const no of document.querySelectorAll('[data-bloqueio]')) {
+    const { r } = resultados[no.dataset.bloqueio] ?? {};
+    if (!r) continue;
+    no.hidden = !r.bloqueado;
+    no.querySelector('[data-bloqueio-texto]').textContent = motivoDoBloqueio(r, nomeDaTag);
+  }
+}
+
 function pintarEtiquetas(perfil) {
   for (const no of document.querySelectorAll('[data-etiqueta]')) {
     const tag = no.dataset.etiqueta;
@@ -119,6 +132,7 @@ export function pintar() {
   pintarMostradores(resultados);
   pintarDestaques(resultados);
   pintarConta(resultados);
+  pintarResumos(resultados);
   pintarEtiquetas(perfil);
   ordenarVitrine(resultados);
 }

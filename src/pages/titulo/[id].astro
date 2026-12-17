@@ -5,7 +5,7 @@ import Mostrador from '../../components/Mostrador.astro';
 import SeletorPerfil from '../../components/SeletorPerfil.astro';
 import { lerTaxonomia, lerPerfis, lerTitulosDoSite } from '../../lib/dados.js';
 import { STATUS, ehCompilada, classindCurta, classindLonga, nomeDaFonte, linkSeguro } from '../../lib/ficha.js';
-import { calcular, veredicto, linhasDaConta, PERFIL_PADRAO } from '../../lib/nota.js';
+import { calcular, veredicto, linhasDaConta, resumoDaConta, motivoDoBloqueio, PERFIL_PADRAO } from '../../lib/nota.js';
 import { url } from '../../lib/url.js';
 
 export function getStaticPaths() {
@@ -75,7 +75,7 @@ const descricaoDaPagina = compilada
         <p class="ficha__meta">
           <span>{titulo.tipo === 'serie' ? 'Série' : 'Filme'}</span>
           <span>{titulo.ano}</span>
-          <span>{classindCurta(titulo.classind)}</span>
+          {classindCurta(titulo.classind) && <span>{classindCurta(titulo.classind)}</span>}
           {compilada && <span class="selo">{STATUS.compilado.curto}</span>}
           {titulo.exemplo && <span class="ficha__exemplo">Exemplo fictício</span>}
         </p>
@@ -110,6 +110,10 @@ const descricaoDaPagina = compilada
             <>
               <span class={`carimbo carimbo--g v-${ver.id}`} data-veredicto={titulo.id}>{ver.nome}</span>
               <p class="ficha__perfil">para o perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
+              <p class="ficha__bloqueio" data-bloqueio={titulo.id} hidden={!resultado.bloqueado}>
+                <span data-bloqueio-texto>{motivoDoBloqueio(resultado, nomeDaTag)}</span>{' '}
+                <a href={url('/minha-regua/')}>Mudar os bloqueios</a>
+              </p>
             </>
           )
         }
@@ -223,6 +227,7 @@ const descricaoDaPagina = compilada
           <h2 id="conta-titulo">A conta</h2>
           <p class="conta__perfil">Perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
           {pendente && <p class="conta__obs">Sem tags não há conta. A nota aparece quando a ficha tiver evidências.</p>}
+          {!pendente && <p class="conta__resumo" data-conta-resumo={titulo.id}>{resumoDaConta(resultado, nomeDaTag)}</p>}
           <div data-conta={pendente ? undefined : titulo.id} hidden={pendente}>
             <ol class="conta__linhas">
               {
@@ -243,6 +248,13 @@ const descricaoDaPagina = compilada
             </p>
             {conta.obs && <p class="conta__obs">{conta.obs}</p>}
           </div>
+          {
+            !pendente && (
+              <p class="conta__legenda">
+                Cada item tira intensidade × peso × rigor do perfil. <a href={url('/como-avaliamos/')}>Como a conta funciona</a>
+              </p>
+            )
+          }
         </section>
 
         {

@@ -68,7 +68,9 @@ test('rótulos de fonte e de classificação', () => {
   assert.equal(nomeDaFonte('nada'), '');
   assert.equal(linkSeguro('javascript:alert(1)'), null);
   assert.equal(linkSeguro('http://sem-https.org'), null);
-  assert.equal(classindCurta('a confirmar'), 'ClassInd a confirmar');
+  assert.equal(classindCurta('a confirmar'), null);
+  assert.equal(classindCurta('L'), 'Classificação livre');
+  assert.equal(classindCurta('6'), 'Classificação 6 anos');
   assert.equal(classindLonga('L'), 'Livre');
   assert.equal(classindLonga('10'), 'Não recomendado para menores de 10 anos');
 });

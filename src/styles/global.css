@@ -611,8 +611,14 @@ button {
   color: var(--tinta-3);
 }
 
-.bilhete__meta span + span::before,
-.ficha__meta span + span::before {
+/* O ponto fica no fim do item, para uma quebra de linha nunca começar por ele. */
+.bilhete__meta span,
+.ficha__meta span {
+  white-space: nowrap;
+}
+
+.bilhete__meta span:not(.selo):not(:last-child):not(:has(+ .selo))::after,
+.ficha__meta span:not(.selo):not(:last-child):not(:has(+ .selo))::after {
   content: '·';
   margin: 0 0.6em;
 }
@@ -2346,11 +2352,6 @@ button {
   font-weight: 500;
 }
 
-.bilhete__meta .selo::before,
-.ficha__meta .selo::before {
-  content: none;
-}
-
 .bilhete__resumo {
   display: -webkit-box;
   -webkit-box-orient: vertical;
@@ -2445,4 +2446,36 @@ button {
 
 .passos__nota strong {
   color: var(--tinta);
+}
+
+/* ---------- Ajustes do primeiro retorno de UX ---------- */
+.botao:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.conta__resumo {
+  margin: 12px 0 4px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.conta__legenda {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  color: var(--tinta-2);
+}
+
+.conta__legenda a,
+.ficha__bloqueio a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ficha__bloqueio {
+  max-width: 17em;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  text-align: center;
 }

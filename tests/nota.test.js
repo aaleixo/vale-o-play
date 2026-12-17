@@ -91,7 +91,7 @@ test('destaques mostram bloqueios primeiro e depois o que mais pesa', () => {
     perfil({ pesos: { palavroes: 3, insultos: 1, alcool: 1 }, bonus: { honestidade: 2 }, bloqueios: ['nudez'] }),
   );
   const chips = destaques(r, (id) => id, 3);
-  assert.deepEqual(chips.map((c) => [c.tipo, c.texto]), [['bloqueio', 'nudez'], ['preocupacao', 'palavroes'], ['positivo', 'honestidade']]);
+  assert.deepEqual(chips.map((c) => [c.tipo, c.texto]), [['bloqueio', 'Bloqueio: nudez'], ['preocupacao', 'palavroes'], ['positivo', 'honestidade']]);
 });
 
 test('a conta explica bloqueio e teto de 100', () => {
@@ -107,4 +107,23 @@ test('a conta explica bloqueio e teto de 100', () => {
 test('mostrador: arco cheio em 100 e vazio em 0', () => {
   assert.equal(deslocamento(100), 0);
   assert.equal(deslocamento(0), 226.19);
+});
+
+test('a conta fala em rigor, não em k solto', () => {
+  const r = calcular(titulo(['palavroes', 2]), perfil({ pesos: { palavroes: 2 } }));
+  const detalhe = linhasDaConta(r, (id) => id).linhas[1].detalhe;
+  assert.equal(detalhe, 'intensidade 2 × peso 2 × rigor 3');
+});
+
+test('resumo da conta: o que mais tirou pontos, ou o motivo do bloqueio', async () => {
+  const { resumoDaConta, motivoDoBloqueio } = await import('../src/lib/nota.js');
+  const nome = (id) => id;
+  const r = calcular(titulo(['palavroes', 2], ['insultos', 1], ['alcool', 1]), perfil({ pesos: { palavroes: 2, insultos: 1, alcool: 3 } }));
+  assert.equal(resumoDaConta(r, nome), 'O que mais tirou pontos: palavroes (−12) e alcool (−9).');
+  assert.equal(motivoDoBloqueio(r, nome), '');
+  const limpo = calcular(titulo(['honestidade', 2]), perfil({ bonus: { honestidade: 1 } }));
+  assert.equal(resumoDaConta(limpo, nome), 'Nada nesta ficha tira pontos neste perfil.');
+  const fora = calcular(titulo(['nudez', 1], ['drogas', 1]), perfil({ bloqueios: ['nudez', 'drogas'] }));
+  assert.equal(resumoDaConta(fora, nome), 'Fora do perfil porque a régua escolhida bloqueia: nudez e drogas.');
+  assert.equal(motivoDoBloqueio(fora, nome), 'Bloqueado pela régua: nudez e drogas.');
 });
