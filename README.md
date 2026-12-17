@@ -27,6 +27,9 @@ guia/                       dados abertos do guia
   FONTES.md                 de onde vêm os dados
 docs/guia-de-decisoes.md    princípios, taxonomia e decisões em aberto
 scripts/validar.mjs         confere fichas, perfis e taxonomia
+tests/                      testes automatizados (node:test)
+src/lib/                    regras puras: leitura dos dados, conta da nota, régua
+src/scripts/                código do navegador: estado, pintura da página, Minha régua
 src/                        site estático em Astro
 .github/workflows/          publicação no GitHub Pages
 ```
@@ -39,8 +42,23 @@ Precisa de Node.js 22.23.4 ou mais novo.
 npm install
 npm run dev        # site em http://localhost:4321/vale-o-play/
 npm run validate   # confere a pasta guia/
-npm run build      # valida e gera o site em dist/
+npm test           # testes da conta da nota e da régua personalizada
+npm run build      # valida, testa e gera o site em dist/
 ```
+
+## Qualidade e segurança
+
+- **Testes:** `tests/` cobre a conta da nota, as faixas de veredicto e a limpeza da régua salva no navegador. Ficha inválida ou teste falhando interrompe a publicação.
+- **Política de segurança de conteúdo (CSP):** o site publicado só executa scripts e estilos dos próprios arquivos, sem código embutido. Imagens externas só do TMDB.
+- **Dados do navegador:** a régua personalizada fica no `localStorage` e é validada antes de entrar na conta (`src/lib/regua.js`).
+- **Sem HTML montado por texto:** o navegador atualiza a página só com `textContent` e `createElement`.
+- **Acessibilidade:** contraste, rótulos e marcos conferidos com axe-core nas páginas principais.
+
+Pendências conhecidas:
+
+- `npm audit` aponta `css-what` (moderado), usado pelo Astro só na geração do site. Não chega ao navegador; a correção depende de uma atualização do Astro.
+- As ações do GitHub Actions estão fixadas por versão principal (`@v7`), não por hash de commit.
+- Ainda não há licença definida para o código e para as fichas.
 
 ## Adicionar uma ficha
 

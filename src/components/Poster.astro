@@ -2,7 +2,7 @@
 // Cartaz do título.
 // Com `poster` (caminho do pôster no TMDB), a imagem é carregada direto dos servidores
 // do TMDB, sem cópia no repositório. O cartaz abstrato fica por baixo e aparece quando
-// a ficha não tem pôster ou a imagem falha.
+// a ficha não tem pôster ou a imagem falha (src/scripts/app.js remove a imagem quebrada).
 import { urlDoPoster } from '../lib/tmdb.js';
 
 const { id, poster = null, alt = '', sizes = '112px' } = Astro.props;
@@ -118,7 +118,6 @@ const ondas = Array.from({ length: 6 }, (_, i) => {
         loading="lazy"
         decoding="async"
         referrerpolicy="no-referrer"
-        onerror="this.remove()"
       />
     )
   }

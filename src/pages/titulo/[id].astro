@@ -61,7 +61,7 @@ const estrelas = [1, 2, 3, 4, 5];
         {titulo.titulo_original !== titulo.titulo_br && <p class="ficha__original">{titulo.titulo_original}</p>}
 
         <div class="qualidade">
-          <p class="qualidade__estrelas" aria-label={`Qualidade: ${titulo.qualidade.nota} de 5`}>
+          <p class="qualidade__estrelas" role="img" aria-label={`Qualidade: ${titulo.qualidade.nota} de 5`}>
             {estrelas.map((n) => <span class:list={{ on: n <= titulo.qualidade.nota }} aria-hidden="true">★</span>)}
           </p>
           <p class="qualidade__resumo">{titulo.qualidade.resumo}</p>
@@ -94,7 +94,7 @@ const estrelas = [1, 2, 3, 4, 5];
                     <li class={`tag tag--${meta.polaridade}`}>
                       <div class="tag__cabeca">
                         <h4 class="tag__nome">{meta.nome}</h4>
-                        <span class="pontos" aria-label={`Intensidade ${item.intensidade} de 3`}>
+                        <span class="pontos" role="img" aria-label={`Intensidade ${item.intensidade} de 3`}>
                           {[1, 2, 3].map((n) => <i class:list={{ on: n <= item.intensidade }} />)}
                         </span>
                         <span class={`etiqueta etiqueta--${etiqueta.tipo}`} data-etiqueta={item.tag}>
@@ -132,7 +132,7 @@ const estrelas = [1, 2, 3, 4, 5];
                       {l.rotulo}
                       {l.detalhe && <small>{l.detalhe}</small>}
                     </span>
-                    <span class="conta__valor">{l.valor === 'stop' ? <i class="stop" aria-label="bloqueio" /> : l.valor}</span>
+                    <span class="conta__valor">{l.valor === 'stop' ? <i class="stop" role="img" aria-label="bloqueio" /> : l.valor}</span>
                   </li>
                 ))
               }

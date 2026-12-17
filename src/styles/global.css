@@ -6,13 +6,13 @@
   --papel-escuro: #e9ddc7;
   --tinta: #1b1830;
   --tinta-2: #4b4662;
-  --tinta-3: #736d88;
+  --tinta-3: #5f5975;
   --play: #e5432b;
   --marquise: #f2b631;
   --verde: #19784f;
-  --ambar: #a87200;
-  --laranja: #c4561a;
-  --vermelho: #c42f1a;
+  --ambar: #855a00;
+  --laranja: #a5440d;
+  --vermelho: #b52a17;
   --linha: rgba(27, 24, 48, 0.16);
 
   --display: 'Fraunces Variable', Georgia, 'Times New Roman', serif;
@@ -362,6 +362,22 @@ button {
   padding-left: 5px;
   font-family: var(--mono);
   font-size: 0.68rem;
+}
+
+.abertura__regua span:nth-child(2) {
+  left: 20%;
+}
+.abertura__regua span:nth-child(3) {
+  left: 40%;
+}
+.abertura__regua span:nth-child(4) {
+  left: 60%;
+}
+.abertura__regua span:nth-child(5) {
+  left: 80%;
+}
+.abertura__regua span:nth-child(6) {
+  left: 100%;
 }
 
 .abertura__regua span:last-child {
@@ -1118,7 +1134,7 @@ button {
 }
 
 .etiqueta--preocupacao {
-  border-color: rgba(196, 47, 26, 0.4);
+  border-color: rgba(181, 42, 23, 0.4);
   color: var(--vermelho);
 }
 
