@@ -1,6 +1,19 @@
 // Atualiza na página tudo o que depende do perfil escolhido.
 // Só usa textContent e createElement: nenhum texto vira HTML.
-import { calcular, veredicto, compararParaVitrine, destaques, linhasDaConta, resumoDaConta, motivoDoBloqueio, deslocamento } from '../lib/nota.js';
+import {
+  calcular,
+  veredicto,
+  compararParaVitrine,
+  destaques,
+  linhasDaConta,
+  resumoDaConta,
+  motivoDaNota,
+  motivoDoBloqueio,
+  rotuloDaNota,
+  mudancas,
+  deslocamento,
+} from '../lib/nota.js';
+import { ID_MINHA_REGUA } from '../lib/regua.js';
 import { D, nomeDaTag, minhaRegua, perfilAtual } from './estado.js';
 
 const el = (tag, classe, texto) => {
@@ -48,7 +61,7 @@ function pintarMostradores(resultados) {
     no.querySelector('.mostrador__arco').setAttribute('stroke-dashoffset', deslocamento(r.nota));
     no.querySelector('[data-numero]').textContent = r.nota;
     no.querySelector('[data-leitura]').textContent = r.bloqueado
-      ? 'Fora do perfil escolhido'
+      ? 'Fora do perfil'
       : `Nota ${r.nota} de 100: ${v.nome}`;
   }
   for (const no of document.querySelectorAll('[data-veredicto]')) {
@@ -90,16 +103,88 @@ function pintarConta(resultados) {
   }
 }
 
-function pintarResumos(resultados) {
+function pintarResumos(resultados, perfil) {
   for (const no of document.querySelectorAll('[data-conta-resumo]')) {
     const { r } = resultados[no.dataset.contaResumo] ?? {};
-    if (r) no.textContent = resumoDaConta(r, nomeDaTag);
+    if (r) no.textContent = resumoDaConta(r, nomeDaTag, perfil);
+  }
+  for (const no of document.querySelectorAll('[data-motivo]')) {
+    const { r } = resultados[no.dataset.motivo] ?? {};
+    if (!r) continue;
+    no.hidden = r.bloqueado;
+    no.textContent = motivoDaNota(r, nomeDaTag);
   }
   for (const no of document.querySelectorAll('[data-bloqueio]')) {
-    const { r } = resultados[no.dataset.bloqueio] ?? {};
+    const id = no.dataset.bloqueio;
+    const { r } = resultados[id] ?? {};
     if (!r) continue;
+    const ondeDaTag = (tag) => D.titulos[id].tags.find((t) => t.tag === tag)?.onde ?? '';
     no.hidden = !r.bloqueado;
-    no.querySelector('[data-bloqueio-texto]').textContent = motivoDoBloqueio(r, nomeDaTag);
+    no.querySelector('[data-bloqueio-texto]').textContent = motivoDoBloqueio(r, nomeDaTag, perfil, ondeDaTag);
+  }
+}
+
+// ---- O que mudou
+// A promessa do site é "a nota muda conforme quem assiste". Sem isto, a mudança acontece fora da vista.
+const CHAVE_VISTAS = 'vop:notas-vistas';
+let anteriores = null; // rótulos da última pintura nesta página
+
+function lerVistas() {
+  try {
+    const guardado = JSON.parse(sessionStorage.getItem(CHAVE_VISTAS));
+    return guardado && typeof guardado === 'object' && !Array.isArray(guardado) ? guardado : null;
+  } catch {
+    return null;
+  }
+}
+
+function pintarMudancas(resultados, perfil) {
+  const agora = Object.fromEntries(Object.entries(resultados).map(([id, { r }]) => [id, rotuloDaNota(r)]));
+  const naLista = Boolean(document.querySelector('[data-vitrine]'));
+  const porAcao = anteriores !== null; // troca de perfil ou quiz nesta página, e não a carga dela
+  // Na carga da lista, compara com a última vez em que a lista foi vista: é assim que a volta de Minha régua mostra efeito.
+  const antes = anteriores ?? (naLista ? lerVistas() : null);
+  const mudou = mudancas(antes, agora);
+  anteriores = agora;
+  if (naLista) {
+    try {
+      sessionStorage.setItem(CHAVE_VISTAS, JSON.stringify(agora));
+    } catch {}
+  }
+
+  for (const no of document.querySelectorAll('[data-obs]')) {
+    const { r } = resultados[no.dataset.obs] ?? {};
+    if (!r) continue;
+    const partes = [];
+    if (mudou[no.dataset.obs]) partes.push(`era ${mudou[no.dataset.obs]}`);
+    if (r.bloqueado) partes.push(`sem o bloqueio: ${r.nota}`);
+    no.textContent = partes.join(' · ');
+    no.hidden = partes.length === 0;
+    no.classList.toggle('bilhete__obs--mudou', Boolean(mudou[no.dataset.obs]));
+  }
+
+  const comQue = perfil.id === ID_MINHA_REGUA ? 'a sua régua' : `o perfil ${perfil.nome}`;
+  const ficha = document.querySelector('[data-ficha]')?.dataset.ficha;
+  for (const no of document.querySelectorAll('[data-efeito]')) {
+    const texto = no.querySelector('[data-efeito-texto]');
+    const link = no.querySelector('[data-efeito-link]');
+    let frase = '';
+    let mostrarLink = false;
+    if (naLista) {
+      const quantas = Object.keys(mudou).length;
+      if (quantas > 0) {
+        // Na carga da página a causa pode ser a régua ou um perfil trocado em outra tela: diz só o que é certo.
+        frase = `${quantas === 1 ? '1 nota mudou' : `${quantas} notas mudaram`} ${porAcao ? `com ${comQue}` : 'desde a última vez que você viu a lista'}.`;
+        mostrarLink = true;
+      } else if (porAcao) frase = `Nenhuma nota mudou com ${comQue}.`;
+    } else if (ficha && resultados[ficha] && porAcao) {
+      const { r, v } = resultados[ficha];
+      const atual = r.bloqueado ? 'fora do perfil' : `${r.nota}, ${v.nome.toLowerCase()}`;
+      frase = mudou[ficha] ? `Com ${comQue}: ${atual} (era ${mudou[ficha]}).` : `Com ${comQue} a nota continua: ${atual}.`;
+    }
+    texto.textContent = frase;
+    link.hidden = !mostrarLink;
+    no.hidden = frase === '';
   }
 }
 
@@ -132,9 +217,10 @@ export function pintar() {
   pintarMostradores(resultados);
   pintarDestaques(resultados);
   pintarConta(resultados);
-  pintarResumos(resultados);
+  pintarResumos(resultados, perfil);
   pintarEtiquetas(perfil);
   ordenarVitrine(resultados);
+  pintarMudancas(resultados, perfil);
 }
 
 /** Roda uma mudança de tela com transição quando o navegador oferece e a pessoa aceita movimento. */

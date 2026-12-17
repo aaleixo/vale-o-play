@@ -5,6 +5,8 @@
 // Tag bloqueada com intensidade acima de 0 marca o título como "fora do perfil",
 // qualquer que seja a nota.
 
+import { ID_MINHA_REGUA } from './regua.js';
+
 export const PERFIL_PADRAO = 'crianca';
 
 export function calcular(titulo, perfil) {
@@ -72,19 +74,50 @@ export function destaques(resultado, nomeDaTag, limite = 3) {
 
 const juntar = (nomes) => (nomes.length > 1 ? `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}` : (nomes[0] ?? ''));
 
+// De quem é a regra que tirou o título: do padrão do site para a idade, ou da régua da própria pessoa.
+const donoDaRegra = (perfil) =>
+  perfil?.id === ID_MINHA_REGUA ? 'Sua régua bloqueia' : `O padrão do perfil ${perfil?.nome ?? 'escolhido'} bloqueia`;
+
+const bloqueadasPorExtenso = (resultado, nomeDaTag, ondeDaTag) =>
+  juntar(
+    resultado.bloqueadas.map((tag) => {
+      const onde = ondeDaTag(tag);
+      return onde ? `${nomeDaTag(tag)} (${onde})` : nomeDaTag(tag);
+    }),
+  );
+
 // A nota em uma frase, para quem não vai ler a conta inteira.
-export function resumoDaConta(resultado, nomeDaTag) {
+export function resumoDaConta(resultado, nomeDaTag, perfil) {
   if (resultado.bloqueado) {
-    return `Fora do perfil porque a régua escolhida bloqueia: ${juntar(resultado.bloqueadas.map(nomeDaTag))}.`;
+    return `Fora do perfil. ${donoDaRegra(perfil)}: ${juntar(resultado.bloqueadas.map(nomeDaTag))}.`;
   }
   const perdas = resultado.itens.filter((i) => i.valor < 0).slice(0, 2);
   if (perdas.length === 0) return 'Nada nesta ficha tira pontos neste perfil.';
   return `O que mais tirou pontos: ${juntar(perdas.map((i) => `${nomeDaTag(i.tag)} (${formatarValor(i.valor)})`))}.`;
 }
 
-// Motivo do bloqueio, para o aviso ao lado da nota.
-export function motivoDoBloqueio(resultado, nomeDaTag) {
-  return resultado.bloqueado ? `Bloqueado pela régua: ${juntar(resultado.bloqueadas.map(nomeDaTag))}.` : '';
+// O motivo, para ficar colado na nota no topo da ficha. Título bloqueado usa motivoDoBloqueio.
+export function motivoDaNota(resultado, nomeDaTag) {
+  return resultado.bloqueado ? '' : resumoDaConta(resultado, nomeDaTag);
+}
+
+// Motivo do bloqueio: de quem é a regra, qual tag, em que trecho, e quanto daria sem ela.
+export function motivoDoBloqueio(resultado, nomeDaTag, perfil, ondeDaTag = () => '') {
+  if (!resultado.bloqueado) return '';
+  return `${donoDaRegra(perfil)}: ${bloqueadasPorExtenso(resultado, nomeDaTag, ondeDaTag)}. Sem o bloqueio, a nota seria ${resultado.nota}.`;
+}
+
+// O que mudou de uma pintura para a outra. Recebe e devolve só rótulos ("62", "fora do perfil").
+export const rotuloDaNota = (resultado) => (resultado.bloqueado ? 'fora do perfil' : String(resultado.nota));
+const ROTULO_VALIDO = /^(100|\d{1,2}|fora do perfil)$/;
+export function mudancas(antes, agora) {
+  const lista = {};
+  if (!antes || typeof antes !== 'object') return lista;
+  for (const [id, atual] of Object.entries(agora)) {
+    const anterior = Object.hasOwn(antes, id) ? antes[id] : null;
+    if (typeof anterior === 'string' && ROTULO_VALIDO.test(anterior) && anterior !== atual) lista[id] = anterior;
+  }
+  return lista;
 }
 
 // Linhas do "recibo" da nota na página do título.

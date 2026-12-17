@@ -124,6 +124,23 @@ test('resumo da conta: o que mais tirou pontos, ou o motivo do bloqueio', async 
   const limpo = calcular(titulo(['honestidade', 2]), perfil({ bonus: { honestidade: 1 } }));
   assert.equal(resumoDaConta(limpo, nome), 'Nada nesta ficha tira pontos neste perfil.');
   const fora = calcular(titulo(['nudez', 1], ['drogas', 1]), perfil({ bloqueios: ['nudez', 'drogas'] }));
-  assert.equal(resumoDaConta(fora, nome), 'Fora do perfil porque a régua escolhida bloqueia: nudez e drogas.');
-  assert.equal(motivoDoBloqueio(fora, nome), 'Bloqueado pela régua: nudez e drogas.');
+  // A frase diz de quem é a regra: do padrão do site para a idade, ou da régua da pessoa.
+  const crianca = { id: 'crianca', nome: 'Criança' };
+  const minha = { id: 'minha', nome: 'Minha régua' };
+  assert.equal(resumoDaConta(fora, nome, crianca), 'Fora do perfil. O padrão do perfil Criança bloqueia: nudez e drogas.');
+  assert.equal(motivoDoBloqueio(fora, nome, crianca), 'O padrão do perfil Criança bloqueia: nudez e drogas. Sem o bloqueio, a nota seria 100.');
+  assert.equal(
+    motivoDoBloqueio(fora, nome, minha, (tag) => (tag === 'nudez' ? 'T5 · E22' : '')),
+    'Sua régua bloqueia: nudez (T5 · E22) e drogas. Sem o bloqueio, a nota seria 100.',
+  );
+});
+
+test('mudanças entre duas pinturas: só o que mudou, e só rótulo válido', async () => {
+  const { mudancas, motivoDaNota } = await import('../src/lib/nota.js');
+  assert.deepEqual(mudancas({ a: '62', b: '74', c: 'fora do perfil' }, { a: '56', b: '74', c: '42', d: '10' }), { a: '62', c: 'fora do perfil' });
+  assert.deepEqual(mudancas(null, { a: '56' }), {});
+  // O que vem do sessionStorage é dado não confiável: texto fora do formato é ignorado.
+  assert.deepEqual(mudancas({ a: '<b>62</b>', b: 62, c: '1000' }, { a: '56', b: '56', c: '56' }), {});
+  const fora = calcular(titulo(['nudez', 1]), perfil({ bloqueios: ['nudez'] }));
+  assert.equal(motivoDaNota(fora, (id) => id), '');
 });

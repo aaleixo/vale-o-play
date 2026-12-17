@@ -23,6 +23,11 @@ const perguntas = AJUSTES.length + 2;
       <span class="seletor__publico">Seus pesos</span>
     </button>
   </div>
+  {/* O navegador diz aqui o que a troca de perfil mudou: quem toca num perfil está olhando para este ponto. */}
+  <p class="seletor__efeito" data-efeito role="status" hidden>
+    <span data-efeito-texto></span>
+    <a href="#lista" data-efeito-link hidden>Ver na lista</a>
+  </p>
   {/* Convite para o quiz. Começa oculto: o navegador mostra só para quem ainda não respondeu nem dispensou. */}
   <div class="convite" data-convite-quiz hidden>
     <p class="convite__texto">

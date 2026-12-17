@@ -4,8 +4,8 @@ import Poster from '../../components/Poster.astro';
 import Mostrador from '../../components/Mostrador.astro';
 import SeletorPerfil from '../../components/SeletorPerfil.astro';
 import { lerTaxonomia, lerPerfis, lerTitulosDoSite } from '../../lib/dados.js';
-import { STATUS, ehCompilada, classindCurta, classindLonga, nomeDaFonte, linkSeguro } from '../../lib/ficha.js';
-import { calcular, veredicto, linhasDaConta, resumoDaConta, motivoDoBloqueio, PERFIL_PADRAO } from '../../lib/nota.js';
+import { STATUS, INTENSIDADE, ehCompilada, classindCurta, classindLonga, nomeDaFonte, sobreAFonte, seloDaFicha, linkSeguro } from '../../lib/ficha.js';
+import { calcular, veredicto, linhasDaConta, resumoDaConta, motivoDaNota, motivoDoBloqueio, PERFIL_PADRAO } from '../../lib/nota.js';
 import { url } from '../../lib/url.js';
 
 export function getStaticPaths() {
@@ -54,6 +54,8 @@ const [ano, mes, dia] = titulo.avaliado_em.split('-');
 const dataBr = `${dia}/${mes}/${ano}`;
 const estrelas = [1, 2, 3, 4, 5];
 const compilada = ehCompilada(titulo);
+// Trecho que a evidência aponta ("T5 · E22"), para dizer onde está o que causou um bloqueio.
+const ondeDaTag = (tag) => [...new Set((titulo.tags.find((t) => t.tag === tag)?.evidencias ?? []).map((e) => e.onde).filter((o) => o && o !== 'Geral'))].join('; ');
 const pendente = Boolean(titulo.nota_pendente);
 const fontes = (titulo.fontes ?? []).map(linkSeguro).filter(Boolean);
 const descricaoDaPagina = compilada
@@ -76,7 +78,7 @@ const descricaoDaPagina = compilada
           <span>{titulo.tipo === 'serie' ? 'Série' : 'Filme'}</span>
           <span>{titulo.ano}</span>
           {classindCurta(titulo.classind) && <span>{classindCurta(titulo.classind)}</span>}
-          {compilada && <span class="selo">{STATUS.compilado.curto}</span>}
+          {seloDaFicha(titulo) && <span class="selo">{seloDaFicha(titulo)}</span>}
           {titulo.exemplo && <span class="ficha__exemplo">Exemplo fictício</span>}
         </p>
         <h1 class="ficha__titulo">{titulo.titulo_br}</h1>
@@ -109,9 +111,13 @@ const descricaoDaPagina = compilada
           ) : (
             <>
               <span class={`carimbo carimbo--g v-${ver.id}`} data-veredicto={titulo.id}>{ver.nome}</span>
-              <p class="ficha__perfil">para o perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
+              <p class="ficha__perfil">
+                para o perfil <strong data-perfil-nome>{padrao.nome}</strong>
+                {compilada && <span class="provisoria">nota provisória</span>}
+              </p>
+              <p class="ficha__motivo" data-motivo={titulo.id} hidden={resultado.bloqueado}>{motivoDaNota(resultado, nomeDaTag)}</p>
               <p class="ficha__bloqueio" data-bloqueio={titulo.id} hidden={!resultado.bloqueado}>
-                <span data-bloqueio-texto>{motivoDoBloqueio(resultado, nomeDaTag)}</span>{' '}
+                <span data-bloqueio-texto>{motivoDoBloqueio(resultado, nomeDaTag, padrao, ondeDaTag)}</span>{' '}
                 <a href={url('/minha-regua/')}>Mudar os bloqueios</a>
               </p>
             </>
@@ -138,22 +144,6 @@ const descricaoDaPagina = compilada
             )
           }
         </aside>
-      )
-    }
-
-    {
-      fichaTecnica.length > 0 && (
-        <section class="tecnica" aria-labelledby="tecnica-titulo">
-          <h2 id="tecnica-titulo" class="so-leitor">Ficha técnica</h2>
-          <dl class="tecnica__lista">
-            {fichaTecnica.map(([rotulo, valor]) => (
-              <div>
-                <dt>{rotulo}</dt>
-                <dd>{valor}</dd>
-              </div>
-            ))}
-          </dl>
-        </section>
       )
     }
 
@@ -187,9 +177,10 @@ const descricaoDaPagina = compilada
                     <li class={`tag tag--${meta.polaridade}`}>
                       <div class="tag__cabeca">
                         <h4 class="tag__nome">{meta.nome}</h4>
-                        <span class="pontos" role="img" aria-label={`Intensidade ${item.intensidade} de 3`}>
+                        <span class="pontos" aria-hidden="true">
                           {[1, 2, 3].map((n) => <i class:list={{ on: n <= item.intensidade }} />)}
                         </span>
+                        <span class="pontos__texto">{INTENSIDADE[item.intensidade]}</span>
                         <span class={`etiqueta etiqueta--${etiqueta.tipo}`} data-etiqueta={item.tag}>
                           {etiqueta.texto}
                         </span>
@@ -204,8 +195,9 @@ const descricaoDaPagina = compilada
                               {linkSeguro(e.fonte) && (
                                 <>
                                   {' '}
-                                  <a class="evidencias__fonte" href={e.fonte} rel="noopener noreferrer">
+                                  <a class="evidencias__fonte" href={e.fonte} target="_blank" rel="noopener noreferrer">
                                     Fonte: {nomeDaFonte(e.fonte)}
+                                    <span class="so-leitor"> (abre em outra aba)</span>
                                   </a>
                                 </>
                               )}
@@ -227,7 +219,7 @@ const descricaoDaPagina = compilada
           <h2 id="conta-titulo">A conta</h2>
           <p class="conta__perfil">Perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
           {pendente && <p class="conta__obs">Sem tags não há conta. A nota aparece quando a ficha tiver evidências.</p>}
-          {!pendente && <p class="conta__resumo" data-conta-resumo={titulo.id}>{resumoDaConta(resultado, nomeDaTag)}</p>}
+          {!pendente && <p class="conta__resumo" data-conta-resumo={titulo.id}>{resumoDaConta(resultado, nomeDaTag, padrao)}</p>}
           <div data-conta={pendente ? undefined : titulo.id} hidden={pendente}>
             <ol class="conta__linhas">
               {
@@ -286,7 +278,11 @@ const descricaoDaPagina = compilada
                     <ul class="origem__fontes">
                       {fontes.map((f) => (
                         <li>
-                          <a href={f} rel="noopener noreferrer">{nomeDaFonte(f)}</a>
+                          <a href={f} target="_blank" rel="noopener noreferrer">
+                            {nomeDaFonte(f)}
+                            <span class="so-leitor"> (abre em outra aba)</span>
+                          </a>
+                          {sobreAFonte(f) && <span class="origem__sobre">{sobreAFonte(f)}</span>}
                         </li>
                       ))}
                     </ul>
@@ -299,5 +295,20 @@ const descricaoDaPagina = compilada
         </section>
       </aside>
     </div>
+    {
+      fichaTecnica.length > 0 && (
+        <section class="tecnica" aria-labelledby="tecnica-titulo">
+          <h2 id="tecnica-titulo" class="so-leitor">Ficha técnica</h2>
+          <dl class="tecnica__lista">
+            {fichaTecnica.map(([rotulo, valor]) => (
+              <div>
+                <dt>{rotulo}</dt>
+                <dd>{valor}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )
+    }
   </article>
 </Base>

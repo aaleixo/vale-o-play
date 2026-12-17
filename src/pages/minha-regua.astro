@@ -33,7 +33,7 @@ const perfis = lerPerfis();
       </label>
       <p class="regua-barra__estado" data-regua-estado role="status">Usando um perfil de partida.</p>
       <a class="botao" href={url('/')}>Ver as notas</a>
-      <button type="button" class="botao botao--claro" data-abrir-quiz>Refazer o quiz</button>
+      <button type="button" class="botao botao--claro" data-abrir-quiz data-rotulo-quiz>Refazer o quiz</button>
       <button type="button" class="botao botao--claro" data-regua-limpar>Apagar minha régua</button>
     </div>
 
@@ -60,8 +60,9 @@ const perfis = lerPerfis();
                   </button>
                 ))}
                 {tag.polaridade === 'preocupacao' && (
-                  <button type="button" class="niveis__stop" data-nivel="bloqueio" aria-pressed="false" aria-label="Bloquear">
-                    <i class="stop" />
+                  <button type="button" class="niveis__stop" data-nivel="bloqueio" aria-pressed="false">
+                    <i class="stop" aria-hidden="true" />
+                    Bloquear
                   </button>
                 )}
               </div>
@@ -74,5 +75,11 @@ const perfis = lerPerfis();
     <p class="regua-fim">
       <a class="botao" href={url('/')}>Ver as fichas com a minha régua</a>
     </p>
+
+    {/* Fica preso ao pé da tela: quem está no meio dos 38 itens vê que salvou e tem como voltar. */}
+    <div class="regua-pe">
+      <p data-regua-pe>Nada mudou ainda.</p>
+      <a class="botao" href={url('/')}>Ver as notas</a>
+    </div>
   </article>
 </Base>

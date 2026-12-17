@@ -94,7 +94,16 @@ export function dadosParaCliente() {
     titulos: Object.fromEntries(
       lerTitulosDoSite()
         .filter((t) => !t.nota_pendente) // ficha sem nota não entra na conta do navegador
-        .map((t) => [t.id, { tags: t.tags.map((x) => ({ tag: x.tag, intensidade: x.intensidade })) }]),
+        .map((t) => [
+          t.id,
+          {
+            tags: t.tags.map((x) => {
+              // "T5 · E22" ou o minuto: só o que for mais específico que "Geral".
+              const onde = [...new Set(x.evidencias.map((e) => e.onde).filter((o) => o && o !== 'Geral'))].join('; ');
+              return onde ? { tag: x.tag, intensidade: x.intensidade, onde } : { tag: x.tag, intensidade: x.intensidade };
+            }),
+          },
+        ]),
     ),
   };
 }

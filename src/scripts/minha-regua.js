@@ -15,6 +15,7 @@ export function iniciarMinhaRegua(pagina) {
   const controleK = pagina.querySelector('[data-regua-k]');
   const valorK = pagina.querySelector('[data-regua-k-valor]');
   const estadoTexto = pagina.querySelector('[data-regua-estado]');
+  const pe = pagina.querySelector('[data-regua-pe]');
 
   const salva = minhaRegua();
   // Sem régua salva, parte do perfil que a pessoa já estava usando.
@@ -42,6 +43,7 @@ export function iniciarMinhaRegua(pagina) {
       ? 'Minha régua está ativa e salva neste navegador.'
       : 'Usando um perfil de partida. Mude qualquer peso para criar a sua régua.';
     estadoTexto.classList.toggle('ativa', ativa);
+    pe.textContent = ativa ? 'Salvo neste navegador.' : 'Nada mudou ainda.';
   }
 
   function salvar() {

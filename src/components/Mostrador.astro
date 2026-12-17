@@ -5,7 +5,7 @@ import { CIRCUNFERENCIA, deslocamento } from '../lib/nota.js';
 
 const { id, resultado, veredicto, grande = false, pendente = false } = Astro.props;
 const leitura = resultado.bloqueado
-  ? 'Fora do perfil escolhido'
+  ? 'Fora do perfil'
   : `Nota ${resultado.nota} de 100: ${veredicto.nome}`;
 ---
 

@@ -52,6 +52,9 @@ export const perfilAtual = () => resolverPerfil(idDoPerfilSalvo(), D.perfis, min
 /** Verdadeiro se a pessoa já respondeu ou pulou o quiz neste navegador. */
 export const quizRespondido = () => ['feito', 'pulou'].includes(guarda.ler(CHAVE_QUIZ));
 
+/** Verdadeiro só se a pessoa respondeu o quiz até o fim. */
+export const quizFeito = () => guarda.ler(CHAVE_QUIZ) === 'feito';
+
 export function marcarQuiz(situacao) {
   guarda.gravar(CHAVE_QUIZ, situacao);
 }

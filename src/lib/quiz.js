@@ -15,9 +15,9 @@ export const AJUSTES = [
 ];
 
 export const NIVEIS = [
-  { valor: -1, rotulo: 'Mais tranquilo', ajuda: 'Pesa menos que o padrão da idade.' },
-  { valor: 0, rotulo: 'Equilibrado', ajuda: 'Fica no padrão da idade.' },
-  { valor: 1, rotulo: 'Mais rigoroso', ajuda: 'Pesa mais que o padrão da idade.' },
+  { valor: -1, rotulo: 'Mais tranquilo', ajuda: 'Isso me preocupa pouco: tira menos pontos.' },
+  { valor: 0, rotulo: 'Equilibrado', ajuda: 'Fico com o padrão do site para a idade.' },
+  { valor: 1, rotulo: 'Mais rigoroso', ajuda: 'Prefiro evitar: tira mais pontos.' },
 ];
 
 /** Tags que o quiz oferece para bloqueio. As demais podem ser bloqueadas em Minha régua. */

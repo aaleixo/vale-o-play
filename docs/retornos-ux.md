@@ -19,7 +19,46 @@ Feito por uma IA navegando no site em largura de computador (1280 px). Ela não 
 | Aviso de quais notas mudaram ao voltar de Minha régua | Suposição | Nada mudou. Fica para depois dos próximos retornos. |
 | Galinha Pintadinha e Bento e Totó sem nota | Confirmado | Sem mudança de tela. As duas são as primeiras da fila para serem assistidas. |
 
+## Retorno 2, em 17/12/2026
+
+Feito por uma IA navegando no site publicado em tela de celular emulada (390 × 844), não em aparelho. O prompt enviado ainda descrevia o quiz abrindo sozinho; ela avaliou o que estava no ar. As reações de pais continuam sendo suposição dela.
+
+| Nº | Ponto levantado | Situação | O que foi feito |
+| --- | --- | --- | --- |
+| 1 | Motivo da nota longe da nota | Confirmado | A frase "O que mais tirou pontos" fica logo abaixo do carimbo. A ficha técnica foi para o fim da página. |
+| 2 | Não dá para ver o que mudou | Confirmado | Junto ao seletor de perfil aparece "5 notas mudaram com o perfil …" e o atalho "Ver na lista". Cada cartão que mudou mostra "era 62". Na ficha: "Com o perfil Criança: 62, vale, com ressalvas (era 56)". Vale para troca de perfil, quiz e volta de Minha régua. |
+| 3 | Quiz todo em "Equilibrado" não avisa que nada mudou | Confirmado | O resumo final abre com "Ficou igual ao padrão de Criança: nenhuma nota mudou" ou "6 de 8 notas mudaram". "Ver as notas" leva até a lista. |
+| 4 | Respostas do quiz comparam com um padrão que ninguém mostrou | Parcial | As três respostas agora dizem o efeito ("Prefiro evitar: tira mais pontos"). Trocar cada pergunta por uma situação concreta é reescrita editorial e ficou para decisão. |
+| 5 | Nota provisória com cara de definitiva | Parcial | "nota provisória" aparece embaixo do carimbo, no cartão e na ficha. O selo "Compilada" segue igual: depende de decisão. |
+| 6 | Extremos da escala (Guerreiras do K-Pop com 0) | Confirmado, depende de decisão | Sem mudança. A simulação abaixo compara três formas de calibrar. |
+| 7 | Bloqueio que o visitante não escolheu | Decisão editorial, mantida | O texto agora diz de quem é a regra: "O padrão do perfil Criança bloqueia: …" ou "Sua régua bloqueia: …". |
+| 8 | O bloqueio esconde informação útil | Confirmado | A ficha diz o trecho e a nota sem o bloqueio: "(T5 · E22; T6 · E6-7). Sem o bloqueio, a nota seria 42". O cartão mostra "sem o bloqueio: 42". |
+| 9 | Primeira tela sem filme | Confirmado, depende de decisão | Sem mudança. Encolher a abertura no celular muda o desenho da página inicial. |
+| 10 | Cartaz é desenho abstrato | Confirmado, depende de terceiros | Sem mudança. O campo de pôster existe; falta confirmar os termos do TMDB. |
+| 11 | Palavras que assustam ou não se entendem | Parcial | As bolinhas ganharam legenda ("aparece pouco", "aparece", "é central"). Nomes de tags como "Insinuação sexual" e "Humor escatológico" são da taxonomia e ficaram para decisão. |
+| 12 | Fontes que o pai não conhece | Confirmado | "Sobre esta ficha" diz quem é cada fonte e que está em inglês. Os links abrem em outra aba. |
+| 13 | Mudar um peso não dá sinal | Confirmado | Minha régua ganhou uma barra fixa no pé da tela: "Salvo neste navegador" e "Ver as notas". |
+| 14 | Botão de bloqueio sem palavra | Confirmado | O botão agora diz "Bloquear". |
+| 15 | Fichas sem nota com selo "Compilada" | Confirmado | O selo dessas fichas virou "Na fila para assistir". |
+| 16 | Três caminhos com "régua" e idade perguntada de novo | Confirmado | Com o convite na tela, o link "Ajustar minha régua" some. O quiz já abre com a idade escolhida na página. O rodapé diz "Fazer o quiz" para quem nunca fez. |
+
+### Simulação para o ponto 6
+
+Notas das fichas reais em três formas de calibrar. **A**: baixar `k` de 3 para 2. **B**: intensidade 1 vale meio ponto e intensidade 2 vale um e meio. **C**: curva que achata o fim da escala, `100 × e^(−3 × pontos ÷ 100)`.
+
+| Título, perfil Criança | Hoje | A | B | C |
+| --- | --- | --- | --- | --- |
+| Patrulha Canina | 98 | 100 | 100 | 98 |
+| Bluey | 74 | 86 | 88 | 80 |
+| Peppa Pig | 72 | 84 | 83 | 78 |
+| Toy Story 5 | 62 | 78 | 79 | 72 |
+| Masha e o Urso | 61 | 74 | 64 | 68 |
+| Gêmeos Tuttle | 57 | 74 | 72 | 68 |
+| Guerreiras do K-Pop | 0 | 22 | 0 | 33 |
+
+No perfil Adolescente, Guerreiras do K-Pop vai de 32 para 56 em A, 41 em B e 53 em C.
+
 ## O que ainda falta validar
 
-- Tela de celular de verdade, em aparelho ou por capturas em 390 px.
+- Aparelho de verdade. O retorno 2 cobriu o celular emulado.
 - As cinco perguntas para pais sugeridas no retorno 1. A primeira muda de foco: os pais notam o convite para o quiz e querem responder?
