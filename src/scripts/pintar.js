@@ -1,6 +1,7 @@
 // Atualiza na página tudo o que depende do perfil escolhido.
 // Só usa textContent e createElement: nenhum texto vira HTML.
 import {
+  PERFIL_PADRAO,
   calcular,
   veredicto,
   compararParaVitrine,
@@ -14,7 +15,8 @@ import {
   deslocamento,
 } from '../lib/nota.js';
 import { ID_MINHA_REGUA } from '../lib/regua.js';
-import { D, nomeDaTag, minhaRegua, perfilAtual } from './estado.js';
+import { reguasPorIdade } from '../lib/quiz.js';
+import { D, nomeDaTag, familia, minhaRegua, perfilAtual } from './estado.js';
 
 const el = (tag, classe, texto) => {
   const no = document.createElement(tag);
@@ -201,6 +203,33 @@ function pintarEtiquetas(perfil) {
   }
 }
 
+// Quem marcou mais de uma idade no quiz vê, na ficha, a nota de cada uma.
+function pintarPorIdade(perfil) {
+  const caixas = document.querySelectorAll('[data-por-idade]');
+  if (caixas.length === 0) return;
+  const fam = perfil.id === ID_MINHA_REGUA ? familia() : null;
+  const reguas = fam && fam.idades.length > 1 && fam.idades.includes(perfil.base) ? reguasPorIdade(fam, D.perfis, D.tags, PERFIL_PADRAO, perfil) : [];
+  for (const no of caixas) {
+    const titulo = D.titulos[no.dataset.porIdade];
+    no.hidden = !titulo || reguas.length === 0;
+    if (no.hidden) continue;
+    no.querySelector('[data-por-idade-lista]').replaceChildren(
+      ...reguas.map(({ id, nome, regua }) => {
+        const r = calcular(titulo, regua);
+        const v = veredicto(r, D.veredictos);
+        const item = el('li', `por-idade__item v-${v.id}`);
+        const texto = el('span', 'por-idade__texto');
+        texto.append(el('strong', 'por-idade__nome', nome));
+        texto.append(el('span', 'por-idade__veredicto', r.bloqueado ? `${v.nome} (sem o bloqueio: ${r.nota})` : v.nome));
+        if (id === perfil.base) texto.append(el('span', 'por-idade__marca', 'é a nota desta página'));
+        item.append(el('span', 'por-idade__nota', r.bloqueado ? '×' : String(r.nota)), texto);
+        if (r.bloqueado) item.firstChild.setAttribute('aria-hidden', 'true');
+        return item;
+      }),
+    );
+  }
+}
+
 function ordenarVitrine(resultados) {
   const vitrine = document.querySelector('[data-vitrine]');
   if (!vitrine) return;
@@ -219,6 +248,7 @@ export function pintar() {
   pintarConta(resultados);
   pintarResumos(resultados, perfil);
   pintarEtiquetas(perfil);
+  pintarPorIdade(perfil);
   ordenarVitrine(resultados);
   pintarMudancas(resultados, perfil);
 }

@@ -151,6 +151,14 @@ const descricaoDaPagina = compilada
       !pendente && (
         <div class="ficha__seletor">
           <SeletorPerfil perfis={perfis} />
+          {/* O navegador preenche quando o quiz foi respondido com mais de uma idade. */}
+          <section class="por-idade" data-por-idade={titulo.id} aria-labelledby="por-idade-titulo" hidden>
+            <h2 class="por-idade__titulo" id="por-idade-titulo">Nota por idade</h2>
+            <ul class="por-idade__lista" data-por-idade-lista></ul>
+            <p class="por-idade__nota-de-rodape">
+              Pelas respostas do quiz. A lista de fichas usa a régua da idade mais nova.
+            </p>
+          </section>
         </div>
       )
     }

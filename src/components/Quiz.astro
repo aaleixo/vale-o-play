@@ -31,11 +31,12 @@ const total = AJUSTES.length + 2;
     <section class="quiz__passo" data-passo="base" hidden>
       <fieldset>
         <legend class="quiz__pergunta">Quem vai assistir?</legend>
+        <p class="quiz__texto">Marque todas as idades de quem assiste junto.</p>
         <div class="quiz__opcoes">
           {
             perfis.map((p) => (
               <label class="opcao">
-                <input type="radio" name="base" value={p.id} />
+                <input type="checkbox" name="base" value={p.id} />
                 <span class="opcao__nome">{p.nome}</span>
                 <span class="opcao__ajuda">{p.publico}</span>
               </label>

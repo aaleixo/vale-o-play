@@ -1,6 +1,7 @@
 // Ponto de entrada do navegador: liga os eventos e pinta a página com o perfil salvo.
 import { escolherPerfil } from './estado.js';
-import { atualizar, comTransicao, pintar } from './pintar.js';
+import { atualizar, pintar } from './pintar.js';
+import { iniciarBusca } from './busca.js';
 import { iniciarMinhaRegua } from './minha-regua.js';
 import { iniciarQuiz } from './quiz.js';
 
@@ -24,18 +25,6 @@ document.addEventListener('click', (evento) => {
   if (botao) {
     escolherPerfil(botao.dataset.perfil);
     atualizar();
-    return;
-  }
-
-  const filtro = evento.target.closest('[data-filtro-tipo] [data-tipo]');
-  if (filtro) {
-    const tipo = filtro.dataset.tipo;
-    for (const b of filtro.parentElement.children) b.setAttribute('aria-pressed', String(b === filtro));
-    comTransicao(() => {
-      for (const cartao of document.querySelectorAll('[data-vitrine] > [data-titulo]')) {
-        cartao.hidden = tipo !== 'todos' && cartao.dataset.tipo !== tipo;
-      }
-    });
   }
 });
 
@@ -43,6 +32,9 @@ const paginaDaRegua = document.querySelector('[data-minha-regua]');
 if (paginaDaRegua) iniciarMinhaRegua(paginaDaRegua);
 
 pintar();
+
+const vitrine = document.querySelector('[data-vitrine]');
+if (vitrine) iniciarBusca(vitrine);
 
 const quiz = document.querySelector('[data-quiz]');
 if (quiz) iniciarQuiz(quiz);

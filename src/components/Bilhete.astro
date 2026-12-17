@@ -4,6 +4,7 @@ import Poster from './Poster.astro';
 import Mostrador from './Mostrador.astro';
 import { destaques } from '../lib/nota.js';
 import { ehCompilada, classindCurta, seloDaFicha } from '../lib/ficha.js';
+import { textoDeBusca } from '../lib/busca.js';
 import { url } from '../lib/url.js';
 
 const { titulo, resultado, veredicto, nomeDaTag } = Astro.props;
@@ -13,7 +14,13 @@ const chips = pendente ? [] : destaques(resultado, nomeDaTag);
 const resumo = titulo.qualidade?.resumo ?? titulo.sinopse;
 ---
 
-<article class="bilhete" data-titulo={titulo.id} data-tipo={titulo.tipo}>
+<article
+  class="bilhete"
+  data-titulo={titulo.id}
+  data-tipo={titulo.tipo}
+  data-busca={textoDeBusca(titulo)}
+  data-generos={(titulo.generos ?? []).join('|')}
+>
   <a class="bilhete__canhoto" href={link} tabindex="-1" aria-hidden="true">
     <Poster id={titulo.id} poster={titulo.tmdb_poster} />
   </a>

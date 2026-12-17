@@ -1,7 +1,8 @@
 // Testes do quiz: poucas respostas viram uma régua completa e válida.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AJUSTES, BLOQUEAVEIS, montarRegua, resumir } from '../src/lib/quiz.js';
+import { AJUSTES, BLOQUEAVEIS, idadesValidas, listar, montarRegua, reguasPorIdade, resumir, sanitizarFamilia } from '../src/lib/quiz.js';
+import { calcular } from '../src/lib/nota.js';
 import { sanitizarRegua } from '../src/lib/regua.js';
 import { dadosParaCliente } from '../src/lib/dados.js';
 import { PERFIL_PADRAO } from '../src/lib/nota.js';
@@ -70,4 +71,55 @@ test('o resumo diz a base, os ajustes e os bloqueios', () => {
   const respostas = { base: 'crianca', ajustes: { linguagem: 1, substancias: -1 }, bloqueios: ['nudez'] };
   const linhas = resumir(respostas, montar(respostas), 'Criança', (t) => D.tags[t].nome);
   assert.deepEqual(linhas, ['Ponto de partida: Criança.', 'Mais rigoroso em: Palavrões e xingamentos.', 'Mais tranquilo em: Álcool, fumo e drogas.', 'Bloqueios: Nudez.']);
+});
+
+test('idades marcadas: sem repetição, só perfis que existem, da mais nova para a mais velha', () => {
+  assert.deepEqual(idadesValidas(['adolescente', 'crianca-pequena', 'adolescente', 'inventado', 7], D.perfis), ['crianca-pequena', 'adolescente']);
+  assert.deepEqual(idadesValidas('crianca', D.perfis), []);
+  assert.deepEqual(idadesValidas(['__proto__', 'constructor'], D.perfis), []);
+});
+
+test('com várias idades, a régua parte da mais nova', () => {
+  const r = montar({ bases: ['adolescente', 'crianca-pequena'], ajustes: {}, bloqueios: D.perfis['crianca-pequena'].bloqueios });
+  assert.equal(r.base, 'crianca-pequena');
+  assert.deepEqual(r.pesos, D.perfis['crianca-pequena'].pesos);
+  // Sem idade válida em `bases`, vale `base`; sem nenhuma das duas, o padrão.
+  assert.equal(montar({ bases: ['inventado'], base: 'adulto' }).base, 'adulto');
+  assert.equal(montar({ bases: [] }).base, PERFIL_PADRAO);
+});
+
+test('respostas salvas do quiz são limpas antes de usar', () => {
+  assert.equal(sanitizarFamilia(null, D.perfis, D.tags), null);
+  assert.equal(sanitizarFamilia({ idades: ['inventado'] }, D.perfis, D.tags), null);
+  const f = sanitizarFamilia(
+    { idades: ['crianca', 'crianca-pequena'], ajustes: { linguagem: 5, inventada: 1, substancias: '-1' }, bloqueios: ['nudez', 'coragem_e_sacrificio', 'x'] },
+    D.perfis,
+    D.tags,
+  );
+  assert.deepEqual(f.idades, ['crianca-pequena', 'crianca']);
+  assert.equal(f.ajustes.linguagem, 1);
+  assert.equal(f.ajustes.substancias, -1);
+  assert.equal(Object.hasOwn(f.ajustes, 'inventada'), false);
+  assert.deepEqual(f.bloqueios, ['nudez']);
+});
+
+test('nota por idade: uma régua para cada idade, com os mesmos ajustes e bloqueios', () => {
+  const familia = sanitizarFamilia({ idades: ['adolescente', 'crianca'], ajustes: { linguagem: 1 }, bloqueios: ['nudez'] }, D.perfis, D.tags);
+  const salva = { id: 'minha', nome: 'Minha régua', ...montar({ bases: familia.idades, ajustes: familia.ajustes, bloqueios: familia.bloqueios }) };
+  const reguas = reguasPorIdade(familia, D.perfis, D.tags, PERFIL_PADRAO, salva);
+  assert.deepEqual(reguas.map((r) => r.id), ['crianca', 'adolescente']);
+  assert.equal(reguas[0].regua, salva, 'a idade de base usa a régua salva');
+  assert.equal(reguas[1].regua.base, 'adolescente');
+  assert.deepEqual(reguas[1].regua.bloqueios, ['nudez'], 'o bloqueio da família vale para todas as idades');
+  assert.equal(reguas[1].regua.pesos.palavroes, Math.min(3, D.perfis.adolescente.pesos.palavroes + 1));
+  // A régua de cada idade serve para calcular a nota de um título.
+  for (const { regua } of reguas) assert.equal(typeof calcular(Object.values(D.titulos)[0], regua).nota, 'number');
+});
+
+test('o resumo com várias idades diz quais são e qual vale na lista', () => {
+  const respostas = { bases: ['crianca-pequena', 'crianca'], ajustes: {}, bloqueios: [] };
+  const linhas = resumir(respostas, montar(respostas), 'Criança pequena', (id) => id, ['Criança pequena', 'Criança']);
+  assert.match(linhas[0], /^Idades: Criança pequena e Criança\. A lista usa a régua de Criança pequena/);
+  assert.equal(listar(['A', 'B', 'C']), 'A, B e C');
+  assert.equal(listar(['A']), 'A');
 });

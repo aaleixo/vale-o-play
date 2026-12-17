@@ -1,8 +1,8 @@
 // Quiz que monta a régua. Não abre sozinho: a primeira visita mostra as fichas e um convite.
 // Ao concluir, grava a régua resultante e repinta as notas.
 import { PERFIL_PADRAO, calcular, rotuloDaNota } from '../lib/nota.js';
-import { AJUSTES, montarRegua, resumir } from '../lib/quiz.js';
-import { D, nomeDaTag, minhaRegua, perfilAtual, marcarQuiz, quizFeito, quizRespondido, salvarMinhaRegua } from './estado.js';
+import { AJUSTES, idadesValidas, montarRegua, resumir } from '../lib/quiz.js';
+import { D, nomeDaTag, familia, minhaRegua, perfilAtual, marcarQuiz, quizFeito, quizRespondido, salvarFamilia, salvarMinhaRegua } from './estado.js';
 import { pintar } from './pintar.js';
 
 const PASSOS = ['inicio', 'base', ...AJUSTES.map((a) => a.id), 'bloqueios', 'fim'];
@@ -40,24 +40,28 @@ export function iniciarQuiz(dialog) {
   const passo = () => PASSOS[atual];
   const marcado = (nome) => form.querySelector(`input[name="${nome}"]:checked`);
 
-  // Nas perguntas de uma escolha só, o botão de avançar fica desligado até haver resposta.
-  // Como o toque numa opção já avança, um segundo toque por reflexo não pula a pergunta seguinte.
+  // O botão de avançar fica desligado até haver resposta. Nas perguntas de uma escolha só,
+  // o toque numa opção já avança, e assim um segundo toque por reflexo não pula a pergunta seguinte.
+  // Na pergunta das idades cabe mais de uma resposta: ali só o botão avança.
   const campoDoPasso = () => (passo() === 'base' ? 'base' : AJUSTES.some((a) => a.id === passo()) ? `ajuste-${passo()}` : null);
   const ajustarBotao = () => {
     const campo = campoDoPasso();
     avancar.disabled = Boolean(campo) && !marcado(campo);
   };
 
-  const baseEscolhida = () => {
-    const valor = marcado('base')?.value;
-    return valor && Object.hasOwn(D.perfis, valor) ? valor : PERFIL_PADRAO;
+  // Idades marcadas, da mais nova para a mais velha. A régua parte da primeira.
+  const basesEscolhidas = () => {
+    const marcadas = [...form.querySelectorAll('input[name="base"]:checked')].map((c) => c.value);
+    const validas = idadesValidas(marcadas, D.perfis);
+    return validas.length ? validas : [PERFIL_PADRAO];
   };
+  const baseEscolhida = () => basesEscolhidas()[0];
 
   function respostas() {
     const ajustes = {};
     for (const a of AJUSTES) ajustes[a.id] = Number(marcado(`ajuste-${a.id}`)?.value ?? 0);
     const bloqueios = [...form.querySelectorAll('input[name="bloqueio"]:checked')].map((c) => c.value);
-    return { base: baseEscolhida(), ajustes, bloqueios };
+    return { bases: basesEscolhidas(), ajustes, bloqueios };
   }
 
   function mostrar() {
@@ -79,6 +83,10 @@ export function iniciarQuiz(dialog) {
     if (passo() === 'bloqueios') {
       const doPerfil = D.perfis[baseEscolhida()].bloqueios;
       premarcados.hidden = doPerfil.length === 0;
+      premarcados.textContent =
+        basesEscolhidas().length > 1
+          ? 'Os itens já marcados são o padrão para a idade mais nova. O que ficar marcado vale para todas as idades. Desmarque o que não vale para a sua casa.'
+          : 'Os itens já marcados são o padrão para a idade que você escolheu. Desmarque o que não vale para a sua casa.';
       if (!bloqueiosTocados) {
         for (const caixa of form.querySelectorAll('input[name="bloqueio"]')) caixa.checked = doPerfil.includes(caixa.value);
       }
@@ -97,6 +105,7 @@ export function iniciarQuiz(dialog) {
     const dadas = respostas();
     const regua = montarRegua(dadas, D.perfis, D.tags, PERFIL_PADRAO);
     salvarMinhaRegua(regua);
+    salvarFamilia({ idades: dadas.bases, ajustes: dadas.ajustes, bloqueios: regua.bloqueios });
     marcarQuiz('feito');
     ajustarConvite();
     pintar();
@@ -109,7 +118,8 @@ export function iniciarQuiz(dialog) {
       mudaram === 0
         ? `Ficou igual ao padrão de ${padrao.nome}: nenhuma nota mudou.`
         : `${mudaram} de ${titulos.length} notas mudaram em relação ao padrão de ${padrao.nome}.`;
-    const linhas = [efeito, ...resumir(dadas, regua, padrao.nome, nomeDaTag)];
+    const idades = dadas.bases.map((id) => D.perfis[id].nome);
+    const linhas = [efeito, ...resumir(dadas, regua, padrao.nome, nomeDaTag, idades)];
     resumo.replaceChildren(
       ...linhas.map((texto) => {
         const item = document.createElement('li');
@@ -137,10 +147,11 @@ export function iniciarQuiz(dialog) {
     atual = 0;
     bloqueiosTocados = false;
     // A idade já escolhida na página vem marcada: o quiz não pergunta do zero o que a pessoa acabou de dizer.
+    // Quem já respondeu com várias idades reencontra todas marcadas.
     const perfil = perfilAtual();
-    const idade = Object.hasOwn(D.perfis, perfil.id) ? perfil.id : perfil.base;
-    const jaEscolhida = form.querySelector(`input[name="base"][value="${CSS.escape(String(idade))}"]`);
-    if (jaEscolhida) jaEscolhida.checked = true;
+    const salvas = minhaRegua() ? (familia()?.idades ?? []) : [];
+    const idades = Object.hasOwn(D.perfis, perfil.id) ? [perfil.id] : salvas.includes(perfil.base) ? salvas : [perfil.base];
+    for (const caixa of form.querySelectorAll('input[name="base"]')) caixa.checked = idades.includes(caixa.value);
     // Abre antes de mostrar: só com o diálogo aberto o foco vai para "Começar".
     // Sem isso o navegador foca o primeiro botão, que é "Pular", e um Enter pularia o quiz.
     if (!dialog.open) dialog.showModal();

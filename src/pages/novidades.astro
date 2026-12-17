@@ -1,0 +1,71 @@
+---
+// Novidades: lançamentos que já têm ficha e as fichas publicadas por último.
+import Base from '../layouts/Base.astro';
+import Bilhete from '../components/Bilhete.astro';
+import SeletorPerfil from '../components/SeletorPerfil.astro';
+import { lerTaxonomia, lerPerfis, lerTitulosDoSite } from '../lib/dados.js';
+import { calcular, veredicto, PERFIL_PADRAO } from '../lib/nota.js';
+import { separarNovidades, dataCurta } from '../lib/novidades.js';
+import { url } from '../lib/url.js';
+
+const tax = lerTaxonomia();
+const perfis = lerPerfis();
+const padrao = perfis.find((p) => p.id === PERFIL_PADRAO);
+const nomeDaTag = (id) => tax.tags[id]?.nome ?? id;
+
+// O ano é o do dia em que o site foi gerado; cada publicação atualiza.
+const anoAtual = new Date().getFullYear();
+const { lancamentos, recentes } = separarNovidades(lerTitulosDoSite(), anoAtual);
+const comNota = (titulo) => {
+  const resultado = calcular(titulo, padrao);
+  return { titulo, resultado, veredicto: veredicto(resultado, tax.veredictos) };
+};
+const ultima = [...lancamentos, ...recentes].map((t) => String(t.avaliado_em)).sort().at(-1);
+---
+
+<Base
+  pagina="novidades"
+  titulo="Novidades"
+  descricao="Lançamentos que já têm ficha e as últimas fichas publicadas no Será que vale o play?."
+>
+  <div class="pagina novidades">
+    <header class="pagina__topo">
+      <p class="sobretitulo">Novidades</p>
+      <h1>O que chegou por último</h1>
+      <p class="pagina__linha">
+        Lançamentos de {anoAtual - 1} e {anoAtual} que já têm ficha, e as fichas que entraram por último.
+        {ultima && <span>Última ficha publicada em {dataCurta(ultima)}.</span>}
+      </p>
+      <div class="novidades__seletor">
+        <SeletorPerfil perfis={perfis} />
+      </div>
+    </header>
+
+    <section class="novidades__secao" aria-labelledby="novidades-lancamentos">
+      <h2 id="novidades-lancamentos">Lançamentos com ficha</h2>
+      {
+        lancamentos.length > 0 ? (
+          <div class="vitrine__grade">
+            {lancamentos.map((t) => <Bilhete {...comNota(t)} nomeDaTag={nomeDaTag} />)}
+          </div>
+        ) : (
+          <p class="novidades__vazio">Nenhum lançamento de {anoAtual - 1} ou {anoAtual} tem ficha ainda.</p>
+        )
+      }
+    </section>
+
+    {
+      recentes.length > 0 && (
+        <section class="novidades__secao" aria-labelledby="novidades-recentes">
+          <h2 id="novidades-recentes">Últimas fichas</h2>
+          <p class="novidades__sub">Títulos de outros anos que ganharam ficha há pouco.</p>
+          <div class="vitrine__grade">
+            {recentes.map((t) => <Bilhete {...comNota(t)} nomeDaTag={nomeDaTag} />)}
+          </div>
+        </section>
+      )
+    }
+
+    <p class="novidades__todas"><a class="botao" href={url('/') + '#lista'}>Ver todas as fichas</a></p>
+  </div>
+</Base>

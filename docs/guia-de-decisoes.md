@@ -125,7 +125,7 @@ Cada perfil guarda um peso de 0 a 3 por tag de preocupação, um bônus de 0 a 3
 
 ## Exemplo de ficha
 
-O título abaixo é fictício e serve só para mostrar o formato; com o perfil de exemplo, ele recebe nota 83.
+O título abaixo é fictício e serve só para mostrar o formato; com o perfil de exemplo, ele recebe nota 92.
 
 ```yaml
 # titulos/2024-a-aventura-de-lila.yaml  (título fictício)
@@ -229,8 +229,6 @@ Com a primeira leva de dez títulos reais, no mesmo dia, outras quatro decisões
 
 Cada resposta do quiz desloca em um ponto os pesos de um tema inteiro, a partir do perfil da idade. O ajuste item por item continua na página Minha régua.
 
-## Decisões em aberto
-
 Depois dos dois primeiros retornos de UX, ainda em 17/12/2026, mais quatro decisões.
 
 - **`k` = 2.** O rigor dos quatro perfis baixou de 3 para 2. Com 3, várias tags leves somadas derrubavam a nota: no perfil Criança, Toy Story 5 ficava com 62 e Guerreiras do K-Pop com 0. Agora ficam com 80 e 22.
@@ -238,9 +236,18 @@ Depois dos dois primeiros retornos de UX, ainda em 17/12/2026, mais quatro decis
 - **Nomes de tags em linguagem comum.** “Piadas de pum e cocô”, “Birra que dá certo”, “Mentira que dá certo”, “Pais feitos de bobos” e “Perigo fácil de imitar”. Os ids não mudaram.
 - **Duas tags novas.** `piadas_duplo_sentido` saiu de dentro de `insinuacao_sexual`, que passou a se chamar “Cenas sugestivas”: piada que passa despercebida e cena sensual pesam diferente. `apelo_comercial` cobre marcas em cena e obras feitas em torno de brinquedos.
 
-O nome é “Será que vale o play?”. A primeira escolha, “Vale o Play?”, já tinha domínio registrado e perfis de filmes e séries no Instagram com o mesmo nome; o novo está livre em `seraquevaleoplay.com.br`, no Instagram e no LinkedIn. “Vale o play” continua como o veredito de aprovação das fichas. Dez pontos seguem em aberto.
+No fim do mesmo dia, três recursos novos entraram no site.
 
-- [ ] Registrar `seraquevaleoplay.com.br`, criar o Instagram `seraquevaleoplay` e buscar “Será que vale o play” e “Vale o play” no INPI
+- **Várias idades no quiz.** A pergunta “Quem vai assistir?” aceita mais de uma idade. A lista usa a régua da idade mais nova, e a ficha mostra a nota de cada idade marcada. Os ajustes e os bloqueios respondidos no quiz valem para todas as idades. Conferido nos quatro perfis: a regra mais rigorosa entre as idades é sempre a da mais nova, por isso não existe uma régua “misturada”.
+- **Busca na lista.** Por nome, no título do Brasil ou no original e sem depender de acento, e por gênero. Vale junto com o filtro de filmes e séries.
+- **Página de Novidades.** Mostra os lançamentos deste ano e do anterior que já têm ficha e, em seguida, as últimas fichas publicadas de outros anos.
+
+## Decisões em aberto
+
+O nome é “Será que vale o play?”. A primeira escolha, “Vale o Play?”, já tinha domínio registrado e perfis de filmes e séries no Instagram com o mesmo nome; o novo está livre em `seraquevaleoplay.com.br`, no Instagram e no LinkedIn. “Vale o play” continua como o veredito de aprovação das fichas. Onze pontos seguem em aberto.
+
+- [ ] Registrar `seraquevaleoplay.com.br`, criar o Instagram `seraquevaleoplay` e decidir o pedido de marca no INPI. A busca exata de 17/12/2026 não achou “Será que vale o play” nem “Vale o play”; a base do INPI estava atualizada até 07/07/2026
+- [ ] Conta opcional: guardar mês e ano de nascimento de cada criança, para a idade se atualizar sozinha. Sem nome e sem dia. Pede consentimento do responsável, política de privacidade e exclusão a pedido
 - [ ] Fonte do catálogo: Wikidata e TVmaze desde o início, ou TMDB depois de confirmar com eles o uso com doações
 - [ ] Publicar ou não uma idade sugerida editorial, além da classificação oficial
 - [ ] Calibrar os pesos, os bloqueios e as faixas de cada perfil usando os 30 títulos avaliados

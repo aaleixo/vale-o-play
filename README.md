@@ -18,6 +18,10 @@ A conta está em [`src/lib/nota.js`](src/lib/nota.js) e roda igual no build e no
 
 Quem chega vê as fichas primeiro, com o perfil Criança. Um convite junto ao seletor de perfil leva a um quiz de oito perguntas que monta a régua da família: idade de quem vai assistir, seis ajustes por tema e os bloqueios. O quiz não abre sozinho, e o convite some com "Agora não". As respostas ficam só no navegador; as regras estão em [`src/lib/quiz.js`](src/lib/quiz.js).
 
+A pergunta da idade aceita mais de uma resposta. A lista usa a régua da idade mais nova, e a ficha mostra a nota de cada idade marcada.
+
+A lista tem busca por nome e por gênero ([`src/lib/busca.js`](src/lib/busca.js)). A página Novidades reúne os lançamentos deste ano e do anterior que já têm ficha e as últimas fichas publicadas ([`src/lib/novidades.js`](src/lib/novidades.js)).
+
 As decisões por trás da régua, a taxonomia completa e os pontos em aberto estão no [guia de decisões](docs/guia-de-decisoes.md). Na mesma pasta estão o [prompt para validar a UX](docs/prompt-validacao-ux.md) e as [instruções do projeto no Claude](docs/projeto-claude.md).
 
 ## Estrutura
@@ -52,7 +56,7 @@ npm run build      # valida, testa e gera o site em dist/
 
 ## Qualidade e segurança
 
-- **Testes:** `tests/` cobre a conta da nota, as faixas de veredicto e a limpeza da régua salva no navegador. Ficha inválida ou teste falhando interrompe a publicação.
+- **Testes:** `tests/` cobre a conta da nota, as faixas de veredicto, o quiz com várias idades, a busca, as novidades e a limpeza do que fica salvo no navegador. Ficha inválida ou teste falhando interrompe a publicação.
 - **Política de segurança de conteúdo (CSP):** o site publicado só executa scripts e estilos dos próprios arquivos, sem código embutido. Imagens externas só do TMDB.
 - **Dados do navegador:** a régua personalizada fica no `localStorage` e é validada antes de entrar na conta (`src/lib/regua.js`).
 - **Sem HTML montado por texto:** o navegador atualiza a página só com `textContent` e `createElement`.

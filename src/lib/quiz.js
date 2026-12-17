@@ -3,6 +3,9 @@
 //
 // Cada resposta desloca em um ponto os pesos de uma categoria inteira, a partir do
 // perfil da idade escolhida. O ajuste fino, tag por tag, fica na página Minha régua.
+//
+// A família pode marcar mais de uma idade. A régua da lista parte da idade mais nova;
+// a ficha mostra também a nota de cada idade marcada (reguasPorIdade).
 
 /** Perguntas de ajuste, uma por categoria da taxonomia. */
 export const AJUSTES = [
@@ -39,15 +42,37 @@ const PESO_AO_DESBLOQUEAR = 3;
 const limitar = (n) => Math.max(0, Math.min(3, n));
 
 /**
+ * Idades marcadas, sem repetição, só perfis que existem, da mais nova para a mais velha.
+ *
+ * @param {unknown} marcadas
+ * @param {Record<string, {ordem?: number}>} perfis
+ * @returns {string[]}
+ */
+export function idadesValidas(marcadas, perfis) {
+  if (!Array.isArray(marcadas)) return [];
+  const validas = [...new Set(marcadas.filter((id) => typeof id === 'string' && Object.hasOwn(perfis, id)))];
+  return validas.sort((a, b) => (perfis[a].ordem ?? 0) - (perfis[b].ordem ?? 0));
+}
+
+/** "A", "A e B", "A, B e C". */
+export function listar(nomes) {
+  if (nomes.length <= 1) return nomes.join('');
+  return `${nomes.slice(0, -1).join(', ')} e ${nomes.at(-1)}`;
+}
+
+/**
  * Monta a régua a partir das respostas.
  *
- * @param {{base?: string, ajustes?: Record<string, number>, bloqueios?: string[]}} respostas
+ * Com várias idades em `bases`, a régua parte da mais nova.
+ *
+ * @param {{base?: string, bases?: string[], ajustes?: Record<string, number>, bloqueios?: string[]}} respostas
  * @param {Record<string, {k: number, pesos: object, bonus: object, bloqueios: string[]}>} perfis
  * @param {Record<string, {pol: string, cat: string}>} tags
  * @param {string} perfilPadrao
  */
 export function montarRegua(respostas, perfis, tags, perfilPadrao) {
-  const base = typeof respostas.base === 'string' && Object.hasOwn(perfis, respostas.base) ? respostas.base : perfilPadrao;
+  const maisNova = idadesValidas(respostas.bases, perfis)[0];
+  const base = maisNova ?? (typeof respostas.base === 'string' && Object.hasOwn(perfis, respostas.base) ? respostas.base : perfilPadrao);
   const perfil = perfis[base];
   const ajustes = respostas.ajustes ?? {};
   const pesos = { ...perfil.pesos };
@@ -69,11 +94,48 @@ export function montarRegua(respostas, perfis, tags, perfilPadrao) {
   return { base, k: perfil.k, pesos, bonus: { ...perfil.bonus }, bloqueios };
 }
 
+/**
+ * Respostas do quiz guardadas no navegador, já limpas, ou null.
+ * Servem para calcular a nota de cada idade marcada.
+ */
+export function sanitizarFamilia(bruto, perfis, tags) {
+  if (bruto === null || typeof bruto !== 'object' || Array.isArray(bruto)) return null;
+  const idades = idadesValidas(bruto.idades, perfis);
+  if (idades.length === 0) return null;
+  const dados = bruto.ajustes !== null && typeof bruto.ajustes === 'object' && !Array.isArray(bruto.ajustes) ? bruto.ajustes : {};
+  const ajustes = {};
+  for (const a of AJUSTES) ajustes[a.id] = Object.hasOwn(dados, a.id) ? Math.sign(Number(dados[a.id]) || 0) : 0;
+  const marcados = Array.isArray(bruto.bloqueios) ? bruto.bloqueios : [];
+  const bloqueios = BLOQUEAVEIS.filter((tag) => marcados.includes(tag) && Object.hasOwn(tags, tag));
+  return { idades, ajustes, bloqueios };
+}
+
+/**
+ * Uma régua para cada idade marcada, da mais nova para a mais velha.
+ * Os ajustes e os bloqueios do quiz valem para todas. A idade que serve de base à régua
+ * salva usa a própria régua salva, que pode ter sido mexida item por item.
+ *
+ * @returns {{id: string, nome: string, regua: object}[]}
+ */
+export function reguasPorIdade(familia, perfis, tags, perfilPadrao, reguaSalva = null) {
+  return familia.idades.map((id) => ({
+    id,
+    nome: perfis[id].nome,
+    regua:
+      reguaSalva && reguaSalva.base === id
+        ? reguaSalva
+        : montarRegua({ base: id, ajustes: familia.ajustes, bloqueios: familia.bloqueios }, perfis, tags, perfilPadrao),
+  }));
+}
+
 /** Frases do resumo mostrado no fim do quiz. */
-export function resumir(respostas, regua, nomeDoPerfil, nomeDaTag) {
+export function resumir(respostas, regua, nomeDoPerfil, nomeDaTag, nomesDasIdades = []) {
   const ajustes = respostas.ajustes ?? {};
   const titulos = (valor) => AJUSTES.filter((a) => Math.sign(Number(ajustes[a.id]) || 0) === valor).map((a) => a.titulo);
-  const linhas = [`Ponto de partida: ${nomeDoPerfil}.`];
+  const linhas =
+    nomesDasIdades.length > 1
+      ? [`Idades: ${listar(nomesDasIdades)}. A lista usa a régua de ${nomeDoPerfil}, a idade mais nova. A ficha mostra a nota de cada idade.`]
+      : [`Ponto de partida: ${nomeDoPerfil}.`];
   if (titulos(1).length) linhas.push(`Mais rigoroso em: ${titulos(1).join(', ')}.`);
   if (titulos(-1).length) linhas.push(`Mais tranquilo em: ${titulos(-1).join(', ')}.`);
   linhas.push(regua.bloqueios.length ? `Bloqueios: ${regua.bloqueios.map(nomeDaTag).join(', ')}.` : 'Nenhum bloqueio.');

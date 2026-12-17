@@ -88,7 +88,7 @@ export function dadosParaCliente() {
     perfis: Object.fromEntries(
       lerPerfis().map((p) => [
         p.id,
-        { id: p.id, nome: p.nome, k: p.k, pesos: p.pesos ?? {}, bonus: p.bonus ?? {}, bloqueios: p.bloqueios ?? [] },
+        { id: p.id, nome: p.nome, ordem: p.ordem, k: p.k, pesos: p.pesos ?? {}, bonus: p.bonus ?? {}, bloqueios: p.bloqueios ?? [] },
       ]),
     ),
     titulos: Object.fromEntries(

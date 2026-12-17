@@ -4,6 +4,7 @@ import Bilhete from '../components/Bilhete.astro';
 import SeletorPerfil from '../components/SeletorPerfil.astro';
 import { lerTaxonomia, lerPerfis, lerTitulosDoSite, situacaoDoSite } from '../lib/dados.js';
 import { calcular, veredicto, compararParaVitrine, PERFIL_PADRAO } from '../lib/nota.js';
+import { generosDaLista } from '../lib/busca.js';
 import { url } from '../lib/url.js';
 
 const tax = lerTaxonomia();
@@ -12,6 +13,7 @@ const padrao = perfis.find((p) => p.id === PERFIL_PADRAO);
 const nomeDaTag = (id) => tax.tags[id]?.nome ?? id;
 
 const situacao = situacaoDoSite();
+const generos = generosDaLista(lerTitulosDoSite());
 // Maior nota primeiro, fora do perfil depois, fichas sem nota por último.
 const vitrine = lerTitulosDoSite()
   .map((titulo) => {
@@ -60,6 +62,24 @@ const vitrine = lerTitulosDoSite()
         <button type="button" data-tipo="serie" aria-pressed="false">Séries</button>
       </div>
     </header>
+
+    <form class="busca" role="search" aria-label="Buscar fichas" data-busca>
+      <label class="busca__campo busca__campo--texto">
+        <span class="busca__rotulo">Buscar pelo nome</span>
+        <input type="search" name="q" data-busca-texto placeholder="Ex.: Bluey" autocomplete="off" enterkeyhint="search" />
+      </label>
+      <label class="busca__campo">
+        <span class="busca__rotulo">Gênero</span>
+        <select name="genero" data-busca-genero>
+          <option value="">Todos</option>
+          {generos.map((g) => <option value={g.nome}>{g.nome}</option>)}
+        </select>
+      </label>
+    </form>
+    <p class="busca__resultado" data-busca-resultado role="status" hidden>
+      <span data-busca-frase></span>
+      <button type="button" class="como-link" data-busca-limpar>Limpar a busca</button>
+    </p>
 
     <div class="vitrine__grade" data-vitrine>
       {vitrine.map((v) => <Bilhete titulo={v.titulo} resultado={v.resultado} veredicto={v.veredicto} nomeDaTag={nomeDaTag} />)}

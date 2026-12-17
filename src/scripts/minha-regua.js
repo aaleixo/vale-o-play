@@ -1,6 +1,6 @@
 // Página "Minha régua": edita pesos, bônus, bloqueios e k, e salva no navegador.
 import { PERFIL_PADRAO } from '../lib/nota.js';
-import { D, apagarMinhaRegua, escolherPerfil, idDoPerfilSalvo, minhaRegua, salvarMinhaRegua } from './estado.js';
+import { D, apagarFamilia, apagarMinhaRegua, escolherPerfil, idDoPerfilSalvo, minhaRegua, salvarMinhaRegua } from './estado.js';
 
 const copiar = (perfil, base) => ({
   base,
@@ -75,6 +75,7 @@ export function iniciarMinhaRegua(pagina) {
   seletorBase.addEventListener('change', () => {
     if (!Object.hasOwn(D.perfis, seletorBase.value)) return;
     estado = copiar(D.perfis[seletorBase.value], seletorBase.value);
+    apagarFamilia(); // o ponto de partida mudou à mão: as idades do quiz não descrevem mais esta régua
     if (ativa) salvar();
     else {
       escolherPerfil(seletorBase.value);
