@@ -3,7 +3,7 @@ id: adolescente
 nome: Adolescente
 publico: 12 a 17 anos
 ordem: 3
-k: 3
+k: 2
 pesos:
   violencia_fisica: 1
   armas: 1
@@ -20,6 +20,7 @@ pesos:
   identidade_genero: 1
   romance_entre_criancas: 1
   nudez: 3
+  piadas_duplo_sentido: 1
   insinuacao_sexual: 2
   desobediencia_sem_consequencia: 2
   desrespeito_a_adultos: 2
@@ -36,6 +37,7 @@ pesos:
   mensagem_politica_explicita: 1
   temas_dificeis: 0
   ritmo_frenetico: 0
+  apelo_comercial: 0
 bonus:
   obediencia_e_respeito: 1
   familia_unida: 1

@@ -109,9 +109,9 @@ Antes de publicar a primeira ficha com pôster, leia `guia/FONTES.md`: faltam o 
 
 ## O que ainda é rascunho
 
-- Pesos, bloqueios, `k` e as faixas de nota são uma proposta inicial. As dez primeiras fichas reais mostram que várias tags de intensidade 1 somadas derrubam a nota: no perfil Criança, Toy Story 5 fica com 62 e Guerreiras do K-Pop com 0.
+- Pesos, bloqueios e as faixas de nota são uma proposta inicial. O `k` baixou de 3 para 2 depois das dez primeiras fichas reais, porque várias tags leves somadas derrubavam a nota; a calibração fina fica para quando houver 30 fichas.
 - Sete das dez fichas estão com a classificação indicativa a confirmar na consulta do Ministério da Justiça.
-- A taxonomia não tem tag para apelo comercial (brinquedos e produtos), que os guias apontam em Bluey, Peppa Pig e Patrulha Canina.
+- A tag de apelo comercial entrou só na ficha de Patrulha Canina. O guia consultado dá nota mínima a esse item em Bluey, Peppa Pig e na própria Patrulha Canina: os produtos existem fora da tela, não dentro do desenho.
 - O perfil Adulto ainda não tem tags próprias de conteúdo adulto.
 - Não há comentários de pais nem cadastro. O cadastro será opcional, só para guardar a régua entre aparelhos.
 - "Minha régua" fica salva só no navegador de quem a criou.

@@ -4,7 +4,7 @@ id: adulto
 nome: Adulto
 publico: 18 anos ou mais
 ordem: 4
-k: 3
+k: 2
 pesos:
   violencia_fisica: 1
   sangue_ferimentos: 1

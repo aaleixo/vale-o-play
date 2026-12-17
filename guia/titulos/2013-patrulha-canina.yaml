@@ -25,6 +25,12 @@ tags:
   - onde: Geral
     descricao: Todo episódio começa com alguém em apuros, como um gatinho num barco à deriva. O resgate sempre dá certo e ninguém se machuca.
     fonte: https://www.commonsensemedia.org/tv-reviews/paw-patrol/
+- tag: apelo_comercial
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: A série não mostra produtos em cena e o guia dá nota mínima a esse item, mas a franquia tem uma linha grande de brinquedos, livros e jogos para pré-escolares, e pais que avaliam no guia a chamam de feita para vender.
+    fonte: https://www.commonsensemedia.org/tv-reviews/paw-patrol/
 - tag: coragem_e_sacrificio
   intensidade: 2
   evidencias:

@@ -3,7 +3,7 @@
 
 export const K_MIN = 1;
 export const K_MAX = 6;
-export const K_PADRAO = 3;
+export const K_PADRAO = 2;
 export const ID_MINHA_REGUA = 'minha';
 
 const ehObjeto = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);

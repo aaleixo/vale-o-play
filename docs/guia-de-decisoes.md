@@ -15,7 +15,7 @@ A ficha registra o que aparece na tela; cada família decide o que isso pesa. Es
 
 ## Taxonomia de tags
 
-São 38 tags em 8 categorias, todas medidas na mesma escala de intensidade.
+São 40 tags em 8 categorias, todas medidas na mesma escala de intensidade.
 
 | Intensidade | Significado |
 | --- | --- |
@@ -41,7 +41,8 @@ São 38 tags em 8 categorias, todas medidas na mesma escala de intensidade.
 | Sexualidade e romance | `identidade_genero` | Personagem apresentado como trans ou não binário, ou o tema é abordado |
 | Sexualidade e romance | `romance_entre_criancas` | Namoro ou paquera entre personagens crianças |
 | Sexualidade e romance | `nudez` | Nudez parcial ou total |
-| Sexualidade e romance | `insinuacao_sexual` | Piadas ou cenas de duplo sentido |
+| Sexualidade e romance | `piadas_duplo_sentido` | Piada com segundo sentido sexual, que costuma passar despercebida pela criança |
+| Sexualidade e romance | `insinuacao_sexual` | Dança, roupa, olhar ou cena com apelo sensual, sem sexo em cena |
 | Comportamento e exemplo | `desobediencia_sem_consequencia` | Criança desobedece os pais e a história não mostra consequência |
 | Comportamento e exemplo | `desrespeito_a_adultos` | Criança responde, zomba ou grita com adultos |
 | Comportamento e exemplo | `mentira_sem_consequencia` | Personagem mente e sai ganhando |
@@ -58,6 +59,7 @@ São 38 tags em 8 categorias, todas medidas na mesma escala de intensidade.
 | Temas e ritmo | `mensagem_politica_explicita` | A obra defende abertamente uma posição política ou ideológica |
 | Temas e ritmo | `temas_dificeis` | Luto, divórcio, doença grave ou abandono |
 | Temas e ritmo | `ritmo_frenetico` | Cortes rápidos, barulho e estímulo constante |
+| Temas e ritmo | `apelo_comercial` | Marcas ou produtos aparecem em cena, ou a obra é construída em torno de uma linha de brinquedos |
 | Pontos positivos | `obediencia_e_respeito` | Personagens respeitam os pais e isso é valorizado |
 | Pontos positivos | `familia_unida` | Família presente, afetuosa e que resolve problemas junta |
 | Pontos positivos | `honestidade` | Dizer a verdade é mostrado como o certo, mesmo custando caro |
@@ -119,7 +121,7 @@ Os pesos ficam em quatro perfis, um por público. Cada família parte do perfil 
 | Adolescente | 12 a 17 anos | `perfis/adolescente.yaml` |
 | Adulto | 18 anos ou mais | `perfis/adulto.yaml` |
 
-Cada perfil guarda um peso de 0 a 3 por tag de preocupação, um bônus de 0 a 3 por tag positiva e uma lista de bloqueios. Como ponto de partida, a nota sai de `100 - k × soma(peso × intensidade) + soma(bônus × intensidade)`, limitada entre 0 e 100, com `k = 3`. Uma tag bloqueada com intensidade acima de 0 marca o título como “fora do perfil”, qualquer que seja a nota.
+Cada perfil guarda um peso de 0 a 3 por tag de preocupação, um bônus de 0 a 3 por tag positiva e uma lista de bloqueios. Como ponto de partida, a nota sai de `100 - k × soma(peso × intensidade) + soma(bônus × intensidade)`, limitada entre 0 e 100, com `k = 2`. Uma tag bloqueada com intensidade acima de 0 marca o título como “fora do perfil”, qualquer que seja a nota.
 
 ## Exemplo de ficha
 
@@ -174,7 +176,7 @@ fontes: []
 
 ```yaml
 # perfis/crianca.yaml  (trecho)
-k: 3
+k: 2
 pesos:
   desobediencia_sem_consequencia: 3
   cenas_assustadoras: 2
@@ -187,7 +189,7 @@ bloqueios:
   - nudez
 ```
 
-Conta da nota: preocupações somam 2×2 + 3×1 + 1×2 = 9 pontos, que viram 27 com `k = 3`. Os bônus somam 2×3 + 2×2 = 10. Resultado: 100 − 27 + 10 = 83, sem bloqueio acionado.
+Conta da nota: preocupações somam 2×2 + 3×1 + 1×2 = 9 pontos, que viram 18 com `k = 2`. Os bônus somam 2×3 + 2×2 = 10. Resultado: 100 − 18 + 10 = 92, sem bloqueio acionado.
 
 ## Os 30 primeiros títulos
 
@@ -229,16 +231,22 @@ Cada resposta do quiz desloca em um ponto os pesos de um tema inteiro, a partir 
 
 ## Decisões em aberto
 
-O nome escolhido é “Vale o Play?”. Onze pontos seguem em aberto.
+Depois dos dois primeiros retornos de UX, ainda em 17/12/2026, mais quatro decisões.
+
+- **`k` = 2.** O rigor dos quatro perfis baixou de 3 para 2. Com 3, várias tags leves somadas derrubavam a nota: no perfil Criança, Toy Story 5 ficava com 62 e Guerreiras do K-Pop com 0. Agora ficam com 80 e 22.
+- **Selo “Ainda não assistimos”.** Substitui “Compilada” na tela, porque a palavra não dizia que ninguém assistiu. No arquivo, o status continua `compilado`.
+- **Nomes de tags em linguagem comum.** “Piadas de pum e cocô”, “Birra que dá certo”, “Mentira que dá certo”, “Pais feitos de bobos” e “Perigo fácil de imitar”. Os ids não mudaram.
+- **Duas tags novas.** `piadas_duplo_sentido` saiu de dentro de `insinuacao_sexual`, que passou a se chamar “Cenas sugestivas”: piada que passa despercebida e cena sensual pesam diferente. `apelo_comercial` cobre marcas em cena e obras feitas em torno de brinquedos.
+
+O nome escolhido é “Vale o Play?”. Dez pontos seguem em aberto.
 
 - [ ] Registrar o domínio de “Vale o Play?” e checar a marca no INPI
 - [ ] Fonte do catálogo: Wikidata e TVmaze desde o início, ou TMDB depois de confirmar com eles o uso com doações
 - [ ] Publicar ou não uma idade sugerida editorial, além da classificação oficial
-- [ ] Calibrar `k`, os pesos e os bloqueios de cada perfil usando os 30 títulos avaliados
+- [ ] Calibrar os pesos, os bloqueios e as faixas de cada perfil usando os 30 títulos avaliados
 - [ ] Quantos episódios bastam para avaliar uma série longa
 - [ ] Quem pode mudar uma ficha de `rascunho` para `verificado`
 - [ ] Tags para conteúdo adulto (sexo explícito, violência gráfica), antes de ativar o perfil adulto
-- [ ] Soma de tags leves: nas fichas reais, várias tags de intensidade 1 derrubam a nota (Toy Story 5 fica com 62 e Guerreiras do K-Pop com 0 no perfil Criança). Decidir se intensidade 1 pesa menos ou se `k` baixa
-- [ ] Tag de apelo comercial (brinquedos e produtos), apontada pelos guias em Bluey, Peppa Pig e Patrulha Canina
+- [ ] Abertura da página inicial no celular: a primeira ficha só aparece na segunda tela
 - [ ] Mensagem política sem direção: a tag tira pontos de Gêmeos Tuttle mesmo para a família que concorda com a mensagem. Manter assim e deixar o ajuste para a Minha régua, ou mudar
 - [ ] Confirmar a classificação indicativa de sete das dez fichas na consulta do Ministério da Justiça

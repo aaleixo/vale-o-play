@@ -28,8 +28,8 @@ const perfis = lerPerfis();
       </label>
       <label class="regua-barra__k">
         <span>Rigor geral (k)</span>
-        <input type="range" min="1" max="6" step="1" value="3" data-regua-k />
-        <output data-regua-k-valor>3</output>
+        <input type="range" min="1" max="6" step="1" value="2" data-regua-k />
+        <output data-regua-k-valor>2</output>
       </label>
       <p class="regua-barra__estado" data-regua-estado role="status">Usando um perfil de partida.</p>
       <a class="botao" href={url('/')}>Ver as notas</a>
@@ -76,7 +76,7 @@ const perfis = lerPerfis();
       <a class="botao" href={url('/')}>Ver as fichas com a minha régua</a>
     </p>
 
-    {/* Fica preso ao pé da tela: quem está no meio dos 38 itens vê que salvou e tem como voltar. */}
+    {/* Fica preso ao pé da tela: quem está no meio da lista de tags vê que salvou e tem como voltar. */}
     <div class="regua-pe">
       <p data-regua-pe>Nada mudou ainda.</p>
       <a class="botao" href={url('/')}>Ver as notas</a>

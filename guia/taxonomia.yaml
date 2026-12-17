@@ -72,7 +72,7 @@ categorias:
         polaridade: preocupacao
         definicao: Xingamentos e apelidos ofensivos.
       - id: humor_escatologico
-        nome: Humor escatológico
+        nome: Piadas de pum e cocô
         polaridade: preocupacao
         definicao: Piadas com pum, arroto, vômito e semelhantes.
 
@@ -103,10 +103,14 @@ categorias:
         nome: Nudez
         polaridade: preocupacao
         definicao: Nudez parcial ou total.
-      - id: insinuacao_sexual
-        nome: Insinuação sexual
+      - id: piadas_duplo_sentido
+        nome: Piadas de duplo sentido
         polaridade: preocupacao
-        definicao: Piadas ou cenas de duplo sentido.
+        definicao: Piada com segundo sentido sexual, que costuma passar despercebida pela criança.
+      - id: insinuacao_sexual
+        nome: Cenas sugestivas
+        polaridade: preocupacao
+        definicao: Dança, roupa, olhar ou cena com apelo sensual, sem sexo em cena.
 
   - id: comportamento_exemplo
     nome: Comportamento e exemplo
@@ -120,19 +124,19 @@ categorias:
         polaridade: preocupacao
         definicao: Criança responde, zomba ou grita com adultos.
       - id: mentira_sem_consequencia
-        nome: Mentira sem consequência
+        nome: Mentira que dá certo
         polaridade: preocupacao
         definicao: Personagem mente e sai ganhando.
       - id: pais_retratados_como_tolos
-        nome: Pais retratados como tolos
+        nome: Pais feitos de bobos
         polaridade: preocupacao
         definicao: Pai ou mãe é motivo de piada recorrente.
       - id: birra_recompensada
-        nome: Birra recompensada
+        nome: Birra que dá certo
         polaridade: preocupacao
         definicao: Birra ou chantagem consegue o que queria.
       - id: comportamento_perigoso_imitavel
-        nome: Comportamento perigoso imitável
+        nome: Perigo fácil de imitar
         polaridade: preocupacao
         definicao: Ação arriscada que uma criança conseguiria copiar em casa.
 
@@ -187,6 +191,10 @@ categorias:
         nome: Ritmo frenético
         polaridade: preocupacao
         definicao: Cortes rápidos, barulho e estímulo constante.
+      - id: apelo_comercial
+        nome: Apelo a brinquedos e produtos
+        polaridade: preocupacao
+        definicao: Marcas ou produtos aparecem em cena, ou a obra é construída em torno de uma linha de brinquedos.
 
   - id: pontos_positivos
     nome: Pontos positivos

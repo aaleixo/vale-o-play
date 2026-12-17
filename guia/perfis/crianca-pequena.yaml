@@ -3,7 +3,7 @@ id: crianca-pequena
 nome: Criança pequena
 publico: Até 6 anos
 ordem: 1
-k: 3
+k: 2
 pesos:
   violencia_fisica: 3
   armas: 3
@@ -18,6 +18,7 @@ pesos:
   casal_mesmo_sexo: 2
   identidade_genero: 2
   romance_entre_criancas: 2
+  piadas_duplo_sentido: 2
   insinuacao_sexual: 3
   desobediencia_sem_consequencia: 3
   desrespeito_a_adultos: 3
@@ -34,6 +35,7 @@ pesos:
   mensagem_politica_explicita: 2
   temas_dificeis: 2
   ritmo_frenetico: 3
+  apelo_comercial: 2
 bonus:
   obediencia_e_respeito: 2
   familia_unida: 2

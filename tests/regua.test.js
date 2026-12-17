@@ -34,7 +34,7 @@ test('descarta tags desconhecidas, valores fora de 0 a 3 e polaridade trocada', 
 });
 
 test('k e base inválidos voltam ao padrão', () => {
-  for (const k of [0, 7, 2.5, 'abc', null, Infinity]) assert.equal(limpar({ pesos: {}, k }).k, 3);
+  for (const k of [0, 7, 2.5, 'abc', null, Infinity]) assert.equal(limpar({ pesos: {}, k }).k, 2);
   assert.equal(limpar({ pesos: {}, k: '4' }).k, 4);
   assert.equal(limpar({ pesos: {}, base: 'nao-existe' }).base, 'crianca');
 });

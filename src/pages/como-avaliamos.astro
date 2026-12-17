@@ -18,7 +18,7 @@ function celula(perfil, tag) {
 
 const principios = [
   ['Tag descreve, não opina.', 'A ficha diz "beijo entre personagens do mesmo sexo" ou "criança desobedece sem consequência". O julgamento fica com cada família.'],
-  ['Toda tag tem evidência.', 'Na ficha assistida, o minuto ou o episódio e uma frase do que acontece. Na ficha compilada, a frase e o link da fonte que relata.'],
+  ['Toda tag tem evidência.', 'Na ficha assistida, o minuto ou o episódio e uma frase do que acontece. Na ficha que ainda não assistimos, a frase e o link da fonte que relata.'],
   ['Uma escala só.', 'Toda tag é medida de 0 a 3, inclusive as positivas.'],
   ['A nota não fica gravada.', 'Ela é calculada a partir das tags da ficha e dos pesos do perfil escolhido.'],
   ['Qualidade é outra conversa.', 'As estrelas dizem se a obra é bem feita. Não entram na nota.'],
@@ -56,8 +56,8 @@ const principios = [
       <h2 id="estados">Os três estados de uma ficha</h2>
       <ul class="lista">
         <li>
-          <strong>Compilada.</strong> Reunida de guias públicos para pais, com link para cada fonte e texto nosso. Ninguém
-          do Vale o Play? assistiu. A nota é provisória.
+          <strong>Ainda não assistimos.</strong> Reunida de guias públicos para pais, com link para cada fonte e texto
+          nosso. A nota é provisória.
         </li>
         <li><strong>Rascunho.</strong> Uma pessoa assistiu e registrou cena e minuto.</li>
         <li><strong>Verificada.</strong> Uma segunda pessoa conferiu a ficha.</li>
@@ -90,7 +90,7 @@ const principios = [
       <p class="formula">nota = 100 − k × soma(peso × intensidade) + soma(bônus × intensidade)</p>
       <ul class="lista">
         <li>O resultado fica entre 0 e 100.</li>
-        <li><strong>k</strong> é o rigor do perfil: quanto maior, mais cada ocorrência tira. Nos quatro perfis de partida, k = 3.</li>
+        <li><strong>k</strong> é o rigor do perfil: quanto maior, mais cada ocorrência tira. Nos quatro perfis de partida, k = 2.</li>
         <li>Tag bloqueada com intensidade acima de 0 deixa o título fora do perfil, qualquer que seja a nota.</li>
       </ul>
       <div class="faixas">

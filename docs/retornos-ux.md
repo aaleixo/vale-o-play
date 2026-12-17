@@ -58,6 +58,16 @@ Notas das fichas reais em três formas de calibrar. **A**: baixar `k` de 3 para 
 
 No perfil Adolescente, Guerreiras do K-Pop vai de 32 para 56 em A, 41 em B e 53 em C.
 
+### Decisões tomadas depois do retorno 2
+
+- **Ponto 6:** opção A, `k` = 2. No perfil Criança, Toy Story 5 passa a 80 e Guerreiras do K-Pop a 22.
+- **Ponto 5:** o selo "Compilada" virou "Ainda não assistimos".
+- **Ponto 11:** nomes de tags em linguagem comum, e `insinuacao_sexual` dividida em "Piadas de duplo sentido" e "Cenas sugestivas". Toy Story 5 e Gêmeos Tuttle ficaram com a primeira; Guerreiras do K-Pop, com a segunda.
+- **Ponto 7:** bloqueios pré-marcados mantidos.
+- **Ponto 9:** abertura no celular fica para depois.
+
+Uma correção ao que estava registrado: a tag de apelo comercial foi criada, mas o guia consultado dá nota mínima a esse item em Bluey, Peppa Pig e Patrulha Canina. Ela entrou só em Patrulha Canina, com intensidade 1.
+
 ## O que ainda falta validar
 
 - Aparelho de verdade. O retorno 2 cobriu o celular emulado.

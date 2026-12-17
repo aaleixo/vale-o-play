@@ -129,17 +129,17 @@ const descricaoDaPagina = compilada
     {
       compilada && (
         <aside class="ficha__aviso" aria-label="Sobre a origem desta ficha">
-          <strong>Ficha compilada.</strong>
+          <strong>{pendente ? 'Na fila para assistir.' : 'Ainda não assistimos.'}</strong>
           {
             pendente ? (
               <span>
                 Reunimos os dados da obra, mas não achamos guia público que descreva o conteúdo. Por isso ela ainda não tem
-                nota: ninguém do Vale o Play? assistiu.
+                nota.
               </span>
             ) : (
               <span>
-                As tags abaixo vêm de guias públicos para pais, com link para cada fonte. Ninguém do Vale o Play? assistiu
-                ainda, então trate a nota como provisória.
+                As tags abaixo vêm de guias públicos para pais, com link para cada fonte. Trate a nota como provisória até
+                alguém do Vale o Play? assistir.
               </span>
             )
           }
@@ -264,7 +264,7 @@ const descricaoDaPagina = compilada
           <h2 id="origem-titulo">Sobre esta ficha</h2>
           <dl>
             <div><dt>{compilada ? 'Cobertura' : 'Assistido'}</dt><dd>{titulo.escopo}</dd></div>
-            <div><dt>{compilada ? 'Compilação' : 'Avaliação'}</dt><dd>{titulo.avaliado_por}, em {dataBr}</dd></div>
+            <div><dt>{compilada ? 'Reunida por' : 'Avaliação'}</dt><dd>{titulo.avaliado_por}, em {dataBr}</dd></div>
             <div>
               <dt>Status</dt>
               <dd>{STATUS[titulo.status].longo}</dd>

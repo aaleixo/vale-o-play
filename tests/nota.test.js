@@ -17,7 +17,7 @@ test('título sem tags começa em 100', () => {
   assert.equal(calcular(titulo(), perfil()).nota, 100);
 });
 
-test('exemplo do guia de decisões: A Aventura de Lila no perfil Criança dá 83', () => {
+test('exemplo do guia de decisões: A Aventura de Lila no perfil Criança dá 92', () => {
   const lila = titulo(
     ['cenas_assustadoras', 2],
     ['desobediencia_sem_consequencia', 1],
@@ -26,6 +26,7 @@ test('exemplo do guia de decisões: A Aventura de Lila no perfil Criança dá 83
     ['perdao_e_reconciliacao', 2],
   );
   const crianca = perfil({
+    k: 2,
     pesos: { desobediencia_sem_consequencia: 3, cenas_assustadoras: 2, humor_escatologico: 1 },
     bonus: { familia_unida: 2, perdao_e_reconciliacao: 2 },
     bloqueios: ['beijo_mesmo_sexo', 'nudez'],
@@ -33,7 +34,7 @@ test('exemplo do guia de decisões: A Aventura de Lila no perfil Criança dá 83
   const r = calcular(lila, crianca);
   assert.equal(r.pontos, 9); // 2×2 + 3×1 + 1×2
   assert.equal(r.bonusTotal, 10); // 2×3 + 2×2
-  assert.equal(r.nota, 83); // 100 − 3×9 + 10
+  assert.equal(r.nota, 92); // 100 − 2×9 + 10
   assert.equal(r.bloqueado, false);
 });
 
