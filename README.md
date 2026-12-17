@@ -119,3 +119,7 @@ Antes de publicar a primeira ficha com pôster, leia `guia/FONTES.md`: faltam o 
 - O perfil Adulto ainda não tem tags próprias de conteúdo adulto.
 - Não há comentários de pais nem cadastro. O cadastro será opcional, só para guardar a régua entre aparelhos.
 - "Minha régua" fica salva só no navegador de quem a criou.
+
+## Direitos
+
+Todos os direitos reservados. O repositório é público para leitura, e isso não é uma licença de uso: copiar, republicar ou usar comercialmente as fichas, a taxonomia, os textos ou o código depende de autorização por escrito. Os detalhes estão em [`LICENSE`](LICENSE).

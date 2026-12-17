@@ -21,6 +21,7 @@ const notaDoRodape = situacao.soExemplos
 const tituloDaAba = titulo ? `${titulo} · Será que vale o play?` : 'Será que vale o play? Guia de filmes e séries para famílias';
 const dados = JSON.stringify(dadosParaCliente()).replace(/</g, '\\u003c');
 const temTmdb = usaTmdb();
+const anoDosDireitos = new Date().getFullYear();
 // Endereços completos: WhatsApp e redes sociais não aceitam caminho relativo na prévia.
 const enderecoDaPagina = new URL(Astro.url.pathname, Astro.site).href;
 const imagemDePrevia = new URL(url('/og.jpg'), Astro.site).href;
@@ -109,6 +110,7 @@ const nav = [
           <li><a href="https://github.com/aaleixo/vale-o-play">Fichas abertas no GitHub</a></li>
         </ul>
         <p class="rodape__nota">{notaDoRodape}</p>
+        <p class="rodape__nota rodape__direitos">© {anoDosDireitos} Será que vale o play? Todos os direitos reservados.</p>
         {
           temTmdb && (
             <p class="rodape__nota">
