@@ -1,0 +1,101 @@
+# Ficha compilada de fontes públicas. Texto próprio; cada evidência aponta a fonte.
+id: 2026-toy-story-5
+titulo_br: Toy Story 5
+titulo_original: Toy Story 5
+tipo: filme
+ano: 2026
+sinopse: Bonnie, agora com oito anos, ganha um tablet e deixa os brinquedos de lado. Jessie, Woody e Buzz precisam descobrir qual é o lugar deles numa casa tomada por telas.
+direcao:
+- Andrew Stanton
+- McKenna Harris
+elenco:
+- Tom Hanks
+- Tim Allen
+- Joan Cusack
+- Greta Lee
+- Conan O'Brien
+generos:
+- Animação
+- Aventura
+- Comédia
+pais:
+- Estados Unidos
+duracao_min: 102
+classind: '6'
+escopo: Filme inteiro, segundo guias públicos. Ainda não assistido por nós.
+avaliado_por: Compilação Vale o Play?
+avaliado_em: '2026-12-17'
+status: compilado
+tags:
+- tag: humor_escatologico
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Piadas de banheiro são frequentes, puxadas por um brinquedo de desfralde, com emojis de cocô e referências a gases.
+    fonte: https://www.pluggedin.com/movie-reviews/toy-story-5/
+- tag: insinuacao_sexual
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: O brinquedo de desfralde rende algumas piadas de duplo sentido.
+    fonte: https://www.pluggedin.com/movie-reviews/toy-story-5/
+- tag: insultos
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Xingamentos leves, como chamar alguém de estúpido; palavrões são cortados antes de sair.
+    fonte: https://raisingchildren.net.au/guides/movie-reviews/toy-story-5
+- tag: beijo_romantico
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Jessie beija Buzz depois de um pedido de casamento. Nos casamentos de brincadeira da Bonnie, brinquedos se beijam; a resenha menciona brincadeiras com papéis de gênero nessas cenas, como um noivo de kilt levado ao altar, sem descrever casal do mesmo sexo.
+    fonte: https://www.pluggedin.com/movie-reviews/toy-story-5/
+- tag: bullying
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Aparelhos se passam por pessoas na internet e isso vira cyberbullying; crianças aparecem chorando por causa de amizades.
+    fonte: https://www.pluggedin.com/movie-reviews/toy-story-5/
+- tag: cenas_assustadoras
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Algum perigo em sequências de ação. O guia considera o filme menos assustador que os anteriores.
+    fonte: https://commonsensemedia.org/movie-reviews/toy-story-5
+  - onde: Geral
+    descricao: Um brinquedo finge ser devorado por um esquilo antes de ser resgatado.
+    fonte: https://www.pluggedin.com/movie-reviews/toy-story-5/
+- tag: temas_dificeis
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Morte de bichos de estimação é mencionada, e o arco de Jessie é aceitar que a criança cresce.
+    fonte: https://www.pluggedin.com/movie-reviews/toy-story-5/
+- tag: familia_unida
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Os pais de Bonnie são carinhosos e a mãe dá bons conselhos, embora não façam valer o limite de tela que combinaram.
+    fonte: https://www.pluggedin.com/movie-reviews/toy-story-5/
+- tag: coragem_e_sacrificio
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Brinquedos e aparelhos abrem mão do que querem pelo bem da Bonnie.
+    fonte: https://www.pluggedin.com/movie-reviews/toy-story-5/
+- tag: perdao_e_reconciliacao
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Arrependimento e reparação fazem parte do desfecho.
+    fonte: https://www.movieguide.org/reviews/toy-story-5.html
+conversa:
+- Por que a Bonnie parou de brincar com os brinquedos?
+- Na nossa casa, qual é o combinado de tela? Ele está valendo?
+fontes:
+- https://www.pluggedin.com/movie-reviews/toy-story-5/
+- https://www.movieguide.org/reviews/toy-story-5.html
+- https://raisingchildren.net.au/guides/movie-reviews/toy-story-5
+- https://commonsensemedia.org/movie-reviews/toy-story-5
+- https://www.omelete.com.br/filmes/toy-story-5-classificacao-indicativa

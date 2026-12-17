@@ -54,6 +54,19 @@ for (const t of titulos) {
   if (`${ficha.id}.yaml` !== _arquivo) erro(onde, `id "${ficha.id}" diferente do nome do arquivo`);
   if (!ficha.id.startsWith(`${ficha.ano}-`)) erro(onde, 'id precisa começar com o ano de estreia');
   if (ficha.exemplo && ficha.tmdb_poster) erro(onde, 'ficha de exemplo (título fictício) não pode ter pôster de obra real');
+  if (ficha.nota_pendente && ficha.status !== 'compilado') erro(onde, 'nota_pendente só vale para ficha compilada');
+  if (ficha.nota_pendente && ficha.tags.length > 0) erro(onde, 'ficha com nota_pendente não pode ter tags: ou tem evidência, ou fica sem nota');
+  if (!ficha.nota_pendente && ficha.tags.length === 0) erro(onde, 'ficha sem tags precisa de nota_pendente: true, para o site não dar 100 a quem ninguém avaliou');
+  if (ficha.status === 'compilado') {
+    if (ficha.exemplo) erro(onde, 'ficha de exemplo não pode ser compilada: compilação é de título real');
+    if (ficha.qualidade) erro(onde, 'ficha compilada não leva estrelas de qualidade: ninguém assistiu');
+    const fontes = new Set(ficha.fontes);
+    for (const item of ficha.tags) {
+      for (const ev of item.evidencias) {
+        if (!fontes.has(ev.fonte)) erro(onde, `evidência de "${item.tag}" aponta fonte que não está em fontes: ${ev.fonte}`);
+      }
+    }
+  }
   const usadas = new Set();
   for (const item of ficha.tags) {
     if (!tax.tags[item.tag]) erro(onde, `tag desconhecida "${item.tag}"`);

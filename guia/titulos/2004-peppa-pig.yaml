@@ -1,0 +1,65 @@
+# Ficha compilada de fontes públicas. Texto próprio; cada evidência aponta a fonte.
+id: 2004-peppa-pig
+titulo_br: Peppa Pig
+titulo_original: Peppa Pig
+tipo: serie
+ano: 2004
+sinopse: 'O dia a dia de Peppa, uma porquinha pequena, com o irmão George, os pais e os amigos: escola, passeios, visitas aos avós e muitas poças de lama.'
+criacao:
+- Neville Astley
+- Mark Baker
+elenco:
+- Lily Snowden-Fine
+- Harley Bird
+generos:
+- Animação
+- Pré-escolar
+pais:
+- Reino Unido
+duracao_min: 5
+classind: a confirmar
+escopo: Série como um todo, segundo guias públicos. Nenhum episódio assistido por nós.
+avaliado_por: Compilação Vale o Play?
+avaliado_em: '2026-12-17'
+status: compilado
+tags:
+- tag: desrespeito_a_adultos
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Peppa é descrita como mandona e respondona, e faz piada com o corpo do pai.
+    fonte: https://www.commonsensemedia.org/tv-reviews/peppa-pig
+  - onde: Geral
+    descricao: Especialistas ouvidos pela universidade apontam que ninguém em cena corrige essas falas.
+    fonte: https://news.northeastern.edu/2024/03/07/is-peppa-pig-a-good-show
+- tag: pais_retratados_como_tolos
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: A barriga do Papai Pig é piada recorrente.
+    fonte: https://www.commonsensemedia.org/tv-reviews/peppa-pig
+- tag: insultos
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Provocações leves, como chamar alguém de bobo ou comentar o tamanho da barriga.
+    fonte: https://www.commonsensemedia.org/tv-reviews/peppa-pig
+- tag: familia_unida
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Os pais são pacientes e incentivam os filhos a resolver os problemas.
+    fonte: https://www.commonsensemedia.org/tv-reviews/peppa-pig
+- tag: perdao_e_reconciliacao
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Pedir desculpas e aprender com o erro são temas que se repetem.
+    fonte: https://www.commonsensemedia.org/tv-reviews/peppa-pig
+conversa:
+- Quando a Peppa ri da barriga do pai, como você acha que ele se sente?
+- O que a Peppa poderia ter dito de outro jeito?
+fontes:
+- https://www.commonsensemedia.org/tv-reviews/peppa-pig
+- https://news.northeastern.edu/2024/03/07/is-peppa-pig-a-good-show
+- https://en.wikipedia.org/wiki/Peppa_Pig

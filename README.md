@@ -1,8 +1,10 @@
 # Vale o Play?
 
-Guia em português para famílias decidirem se um filme ou série vale o play. Cada ficha lista o que aparece na tela, com cena e minuto, e a nota muda conforme o perfil de quem vai assistir.
+Guia em português para famílias decidirem se um filme ou série vale o play. Cada ficha lista o que aparece na tela, com evidência e fonte, e a nota muda conforme o perfil de quem vai assistir.
 
-> **Protótipo.** As oito fichas em `guia/titulos/` são exemplos com títulos fictícios, marcadas com `exemplo: true`. Elas servem para mostrar o formato e não descrevem obras reais.
+> **Protótipo.** As dez fichas publicadas são **compiladas**: reúnem o que guias públicos para pais relatam, com link para cada fonte, e ninguém do projeto assistiu ainda. A nota delas é provisória. Duas não têm nota, porque as fontes não descrevem o conteúdo.
+>
+> As oito fichas com `exemplo: true` são títulos fictícios. Continuam em `guia/titulos/` como modelo de ficha assistida e para os testes, mas saem do site enquanto houver ficha de título real.
 
 Site: https://aaleixo.github.io/vale-o-play/
 
@@ -16,7 +18,7 @@ A conta está em [`src/lib/nota.js`](src/lib/nota.js) e roda igual no build e no
 
 Na primeira visita, um quiz de oito perguntas monta a régua da família: idade de quem vai assistir, seis ajustes por tema e os bloqueios. Dá para pular e ficar com a configuração padrão. As respostas ficam só no navegador; as regras estão em [`src/lib/quiz.js`](src/lib/quiz.js).
 
-As decisões por trás da régua, a taxonomia completa e os pontos em aberto estão no [guia de decisões](docs/guia-de-decisoes.md).
+As decisões por trás da régua, a taxonomia completa e os pontos em aberto estão no [guia de decisões](docs/guia-de-decisoes.md). Na mesma pasta estão o [prompt para validar a UX](docs/prompt-validacao-ux.md) e as [instruções do projeto no Claude](docs/projeto-claude.md).
 
 ## Estrutura
 
@@ -76,6 +78,19 @@ Pendências conhecidas:
 
 Ao enviar para a branch `main`, o GitHub valida as fichas e publica o site. Ficha inválida interrompe a publicação.
 
+### Ficha compilada
+
+Serve para um título real que ninguém do projeto assistiu ainda.
+
+1. Use `status: compilado` e não preencha `qualidade`: estrelas só depois de assistir.
+2. Liste em `fontes` os endereços consultados. Toda evidência leva o campo `fonte`, com um endereço dessa lista.
+3. Em `onde`, escreva o trecho que a fonte aponta (`T5 · E22`) ou `Geral`.
+4. Escreva com as suas palavras. Resenha de outro site pode ser resumida e linkada, nunca copiada.
+5. Só registre o que a fonte afirma. Se nenhuma fonte descreve o conteúdo, use `nota_pendente: true` e `tags: []`: o site mostra "Sem nota ainda".
+6. Sem fonte para a classificação indicativa, use `classind: a confirmar`.
+
+Quando alguém assistir, troque o status para `rascunho`, substitua `fonte` pelo minuto em `onde` e preencha `qualidade`.
+
 ## Pôsteres
 
 Sem `tmdb_poster`, a ficha mostra um cartaz abstrato gerado pelo site. Para mostrar o pôster real:
@@ -94,7 +109,9 @@ Antes de publicar a primeira ficha com pôster, leia `guia/FONTES.md`: faltam o 
 
 ## O que ainda é rascunho
 
-- Pesos, bloqueios, `k` e as faixas de nota são uma proposta inicial, a calibrar com fichas de títulos reais.
+- Pesos, bloqueios, `k` e as faixas de nota são uma proposta inicial. As dez primeiras fichas reais mostram que várias tags de intensidade 1 somadas derrubam a nota: no perfil Criança, Toy Story 5 fica com 62 e Guerreiras do K-Pop com 0.
+- Sete das dez fichas estão com a classificação indicativa a confirmar na consulta do Ministério da Justiça.
+- A taxonomia não tem tag para apelo comercial (brinquedos e produtos), que os guias apontam em Bluey, Peppa Pig e Patrulha Canina.
 - O perfil Adulto ainda não tem tags próprias de conteúdo adulto.
 - Não há comentários de pais nem cadastro. O cadastro será opcional, só para guardar a régua entre aparelhos.
 - "Minha régua" fica salva só no navegador de quem a criou.

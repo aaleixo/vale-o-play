@@ -1,0 +1,94 @@
+# Ficha compilada de fontes públicas. Texto próprio; cada evidência aponta a fonte.
+id: 2015-miraculous-as-aventuras-de-ladybug
+titulo_br: 'Miraculous: As Aventuras de Ladybug'
+titulo_original: Miraculous, les aventures de Ladybug et Chat Noir
+tipo: serie
+ano: 2015
+sinopse: Em Paris, os adolescentes Marinette e Adrien viram os heróis Ladybug e Cat Noir para deter um vilão que transforma pessoas magoadas em supervilões. Um não sabe quem o outro é fora da máscara.
+criacao:
+- Thomas Astruc
+elenco:
+- Anouck Hautbois
+- Benjamin Bollen
+generos:
+- Animação
+- Super-herói
+pais:
+- França
+temporadas: 6
+classind: a confirmar
+escopo: Série, temporadas 1 a 6, segundo guias públicos. O conteúdo muda a partir da 5ª temporada. Nenhum episódio assistido por nós.
+avaliado_por: Compilação Vale o Play?
+avaliado_em: '2026-12-17'
+status: compilado
+tags:
+- tag: violencia_fisica
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Todo episódio tem luta dos heróis contra um vilão, às vezes com socos turbinados por magia. O guia classifica a violência como leve.
+    fonte: https://www.commonsensemedia.org/tv-reviews/miraculous-tales-of-ladybug-cat-noir
+- tag: cenas_assustadoras
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: O vilão principal tem olhos escuros e fundos, que podem assustar os menores.
+    fonte: https://www.commonsensemedia.org/tv-reviews/miraculous-tales-of-ladybug-cat-noir
+- tag: romance_entre_criancas
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Paixões e paquera entre os protagonistas, de uns 14 anos, movem boa parte da trama. A protagonista insiste em alguém que não corresponde.
+    fonte: https://www.commonsensemedia.org/tv-reviews/miraculous-tales-of-ladybug-cat-noir
+- tag: beijo_romantico
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Personagens se abraçam, andam de mãos dadas e trocam beijos breves.
+    fonte: https://www.pluggedin.com/tv-reviews/miraculous-tales-of-ladybug-cat-noir/
+- tag: beijo_mesmo_sexo
+  intensidade: 2
+  evidencias:
+  - onde: T5 · E22
+    descricao: A professora Caline beija a companheira, Gisele, ao reencontrá-la.
+    fonte: https://lezwatchtv.com/?p=79340
+  - onde: T6 · E6-7
+    descricao: As colegas Rose e Juleka se beijam.
+    fonte: https://lezwatchtv.com/?p=79340
+- tag: casal_mesmo_sexo
+  intensidade: 2
+  evidencias:
+  - onde: T5 e T6
+    descricao: Dois casais do mesmo sexo passam a aparecer como casais. Na resenha das primeiras temporadas, a Plugged In ainda não registrava personagem assumido.
+    fonte: https://lezwatchtv.com/?p=79340
+- tag: magia_bruxaria
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Os poderes vêm de joias mágicas e de pequenas criaturas, os kwamis, que a resenha descreve como seres de natureza divina.
+    fonte: https://www.pluggedin.com/tv-reviews/miraculous-tales-of-ladybug-cat-noir/
+- tag: temas_dificeis
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: A motivação do vilão é trazer a esposa de volta.
+    fonte: https://www.pluggedin.com/tv-reviews/miraculous-tales-of-ladybug-cat-noir/
+- tag: coragem_e_sacrificio
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Coragem e trabalho em equipe são o centro da série; os conflitos se resolvem mais com esperteza do que com força.
+    fonte: https://www.commonsensemedia.org/tv-reviews/miraculous-tales-of-ladybug-cat-noir
+- tag: esforco_e_responsabilidade
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Fora da máscara, os personagens são mostrados como esforçados e gentis.
+    fonte: https://www.commonsensemedia.org/tv-reviews/miraculous-tales-of-ladybug-cat-noir
+conversa:
+- Marinette insiste em quem não demonstra interesse. Onde termina gostar e começa passar do limite?
+- Por que o vilão escolhe pessoas que estão magoadas?
+fontes:
+- https://www.commonsensemedia.org/tv-reviews/miraculous-tales-of-ladybug-cat-noir
+- https://www.pluggedin.com/tv-reviews/miraculous-tales-of-ladybug-cat-noir/
+- https://lezwatchtv.com/?p=79340

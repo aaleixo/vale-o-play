@@ -1,0 +1,43 @@
+# Ficha compilada de fontes públicas. Texto próprio; cada evidência aponta a fonte.
+id: 2009-masha-e-o-urso
+titulo_br: Masha e o Urso
+titulo_original: Маша и Медведь
+tipo: serie
+ano: 2009
+sinopse: Masha, uma menina pequena e incansável, aparece todo dia na casa de um urso aposentado do circo e vira a rotina dele de cabeça para baixo.
+criacao:
+- Oleg Kuzovkov
+elenco:
+- Alina Kukushkina
+- Boris Kutnevich
+generos:
+- Animação
+- Comédia
+pais:
+- Rússia
+duracao_min: 7
+temporadas: 7
+classind: a confirmar
+escopo: Série como um todo, segundo um guia público. Nenhum episódio assistido por nós.
+avaliado_por: Compilação Vale o Play?
+avaliado_em: '2026-12-17'
+status: compilado
+tags:
+- tag: desobediencia_sem_consequencia
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Masha testa limites o tempo todo, quase nunca é repreendida e nada de sério resulta das travessuras. O guia chama isso de mensagem confusa para as crianças.
+    fonte: https://www.commonsensemedia.org/tv-reviews/masha-and-the-bear
+- tag: comportamento_perigoso_imitavel
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Masha cai de árvores e foge de abelhas, sem ferimento à vista.
+    fonte: https://www.commonsensemedia.org/tv-reviews/masha-and-the-bear
+conversa:
+- O Urso quase nunca fica bravo. O que aconteceria se a Masha fizesse isso na nossa casa?
+- Qual travessura da Masha seria perigosa de verdade?
+fontes:
+- https://www.commonsensemedia.org/tv-reviews/masha-and-the-bear
+- https://en.wikipedia.org/wiki/Masha_and_the_Bear

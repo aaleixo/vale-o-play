@@ -3,12 +3,13 @@ import Base from '../../layouts/Base.astro';
 import Poster from '../../components/Poster.astro';
 import Mostrador from '../../components/Mostrador.astro';
 import SeletorPerfil from '../../components/SeletorPerfil.astro';
-import { lerTaxonomia, lerPerfis, lerTitulos } from '../../lib/dados.js';
+import { lerTaxonomia, lerPerfis, lerTitulosDoSite } from '../../lib/dados.js';
+import { STATUS, ehCompilada, classindCurta, classindLonga, nomeDaFonte, linkSeguro } from '../../lib/ficha.js';
 import { calcular, veredicto, linhasDaConta, PERFIL_PADRAO } from '../../lib/nota.js';
 import { url } from '../../lib/url.js';
 
 export function getStaticPaths() {
-  return lerTitulos().map((titulo) => ({ params: { id: titulo.id }, props: { titulo } }));
+  return lerTitulosDoSite().map((titulo) => ({ params: { id: titulo.id }, props: { titulo } }));
 }
 
 const { titulo } = Astro.props;
@@ -52,9 +53,15 @@ const fichaTecnica = [
 const [ano, mes, dia] = titulo.avaliado_em.split('-');
 const dataBr = `${dia}/${mes}/${ano}`;
 const estrelas = [1, 2, 3, 4, 5];
+const compilada = ehCompilada(titulo);
+const pendente = Boolean(titulo.nota_pendente);
+const fontes = (titulo.fontes ?? []).map(linkSeguro).filter(Boolean);
+const descricaoDaPagina = compilada
+  ? `${titulo.titulo_br}: o que guias públicos relatam sobre o conteúdo, com link para cada fonte, e a nota para cada perfil de família.`
+  : `${titulo.titulo_br}: o que aparece na tela, com cena e minuto, e a nota para cada perfil de família.`;
 ---
 
-<Base titulo={titulo.titulo_br} descricao={`${titulo.titulo_br}: o que aparece na tela, com cena e minuto, e a nota para cada perfil de família.`}>
+<Base titulo={titulo.titulo_br} descricao={descricaoDaPagina}>
   <article class="ficha" data-ficha={titulo.id}>
     <header class="ficha__topo">
       <a class="voltar" href={url('/')}>Todas as fichas</a>
@@ -68,7 +75,8 @@ const estrelas = [1, 2, 3, 4, 5];
         <p class="ficha__meta">
           <span>{titulo.tipo === 'serie' ? 'Série' : 'Filme'}</span>
           <span>{titulo.ano}</span>
-          <span>ClassInd {titulo.classind}</span>
+          <span>{classindCurta(titulo.classind)}</span>
+          {compilada && <span class="selo">{STATUS.compilado.curto}</span>}
           {titulo.exemplo && <span class="ficha__exemplo">Exemplo fictício</span>}
         </p>
         <h1 class="ficha__titulo">{titulo.titulo_br}</h1>
@@ -77,21 +85,57 @@ const estrelas = [1, 2, 3, 4, 5];
         <div class="ficha__sobre">
         {titulo.sinopse && <p class="ficha__sinopse">{titulo.sinopse}</p>}
 
-        <div class="qualidade">
-          <p class="qualidade__estrelas" role="img" aria-label={`Qualidade: ${titulo.qualidade.nota} de 5`}>
-            {estrelas.map((n) => <span class:list={{ on: n <= titulo.qualidade.nota }} aria-hidden="true">★</span>)}
-          </p>
-          <p class="qualidade__resumo">{titulo.qualidade.resumo}</p>
-        </div>
+        {
+          titulo.qualidade && (
+            <div class="qualidade">
+              <p class="qualidade__estrelas" role="img" aria-label={`Qualidade: ${titulo.qualidade.nota} de 5`}>
+                {estrelas.map((n) => <span class:list={{ on: n <= titulo.qualidade.nota }} aria-hidden="true">★</span>)}
+              </p>
+              <p class="qualidade__resumo">{titulo.qualidade.resumo}</p>
+            </div>
+          )
+        }
         </div>
       </div>
 
       <div class="ficha__veredicto">
-        <Mostrador id={titulo.id} resultado={resultado} veredicto={ver} grande />
-        <span class={`carimbo carimbo--g v-${ver.id}`} data-veredicto={titulo.id}>{ver.nome}</span>
-        <p class="ficha__perfil">para o perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
+        <Mostrador id={titulo.id} resultado={resultado} veredicto={ver} grande pendente={pendente} />
+        {
+          pendente ? (
+            <>
+              <span class="carimbo carimbo--g v-pendente">Sem nota ainda</span>
+              <p class="ficha__perfil">falta alguém assistir</p>
+            </>
+          ) : (
+            <>
+              <span class={`carimbo carimbo--g v-${ver.id}`} data-veredicto={titulo.id}>{ver.nome}</span>
+              <p class="ficha__perfil">para o perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
+            </>
+          )
+        }
       </div>
     </header>
+
+    {
+      compilada && (
+        <aside class="ficha__aviso" aria-label="Sobre a origem desta ficha">
+          <strong>Ficha compilada.</strong>
+          {
+            pendente ? (
+              <span>
+                Reunimos os dados da obra, mas não achamos guia público que descreva o conteúdo. Por isso ela ainda não tem
+                nota: ninguém do Vale o Play? assistiu.
+              </span>
+            ) : (
+              <span>
+                As tags abaixo vêm de guias públicos para pais, com link para cada fonte. Ninguém do Vale o Play? assistiu
+                ainda, então trate a nota como provisória.
+              </span>
+            )
+          }
+        </aside>
+      )
+    }
 
     {
       fichaTecnica.length > 0 && (
@@ -109,13 +153,24 @@ const estrelas = [1, 2, 3, 4, 5];
       )
     }
 
-    <div class="ficha__seletor">
-      <SeletorPerfil perfis={perfis} />
-    </div>
+    {
+      !pendente && (
+        <div class="ficha__seletor">
+          <SeletorPerfil perfis={perfis} />
+        </div>
+      )
+    }
 
     <div class="ficha__colunas">
       <section class="ficha__tags" aria-labelledby="tags-titulo">
-        <h2 id="tags-titulo">O que aparece na tela</h2>
+        <h2 id="tags-titulo">{compilada ? 'O que as fontes relatam' : 'O que aparece na tela'}</h2>
+        {
+          grupos.length === 0 && (
+            <p class="ficha__vazio">
+              Nenhuma tag registrada. As fontes que encontramos falam do sucesso e do formato da obra, não do conteúdo.
+            </p>
+          )
+        }
         {
           grupos.map((g) => (
             <div class="grupo">
@@ -136,11 +191,21 @@ const estrelas = [1, 2, 3, 4, 5];
                         </span>
                       </div>
                       <p class="tag__definicao">{meta.definicao}</p>
-                      <ul class="evidencias">
+                      <ul class:list={['evidencias', { 'evidencias--fonte': compilada }]}>
                         {item.evidencias.map((e) => (
                           <li>
                             <span class="evidencias__onde">{e.onde}</span>
-                            <span>{e.descricao}</span>
+                            <span>
+                              {e.descricao}
+                              {linkSeguro(e.fonte) && (
+                                <>
+                                  {' '}
+                                  <a class="evidencias__fonte" href={e.fonte} rel="noopener noreferrer">
+                                    Fonte: {nomeDaFonte(e.fonte)}
+                                  </a>
+                                </>
+                              )}
+                            </span>
                           </li>
                         ))}
                       </ul>
@@ -157,7 +222,8 @@ const estrelas = [1, 2, 3, 4, 5];
         <section class="conta" aria-labelledby="conta-titulo">
           <h2 id="conta-titulo">A conta</h2>
           <p class="conta__perfil">Perfil <strong data-perfil-nome>{padrao.nome}</strong></p>
-          <div data-conta={titulo.id}>
+          {pendente && <p class="conta__obs">Sem tags não há conta. A nota aparece quando a ficha tiver evidências.</p>}
+          <div data-conta={pendente ? undefined : titulo.id} hidden={pendente}>
             <ol class="conta__linhas">
               {
                 conta.linhas.map((l) => (
@@ -193,13 +259,29 @@ const estrelas = [1, 2, 3, 4, 5];
         <section class="origem" aria-labelledby="origem-titulo">
           <h2 id="origem-titulo">Sobre esta ficha</h2>
           <dl>
-            <div><dt>Assistido</dt><dd>{titulo.escopo}</dd></div>
-            <div><dt>Avaliação</dt><dd>{titulo.avaliado_por}, em {dataBr}</dd></div>
+            <div><dt>{compilada ? 'Cobertura' : 'Assistido'}</dt><dd>{titulo.escopo}</dd></div>
+            <div><dt>{compilada ? 'Compilação' : 'Avaliação'}</dt><dd>{titulo.avaliado_por}, em {dataBr}</dd></div>
             <div>
               <dt>Status</dt>
-              <dd>{titulo.status === 'verificado' ? 'Verificado por uma segunda pessoa' : 'Rascunho, ainda sem segunda conferência'}</dd>
+              <dd>{STATUS[titulo.status].longo}</dd>
             </div>
-            <div><dt>Classificação oficial</dt><dd>{titulo.classind === 'L' ? 'Livre' : `${titulo.classind} anos`}</dd></div>
+            <div><dt>Classificação oficial</dt><dd>{classindLonga(titulo.classind)}</dd></div>
+            {
+              fontes.length > 0 && (
+                <div>
+                  <dt>Fontes</dt>
+                  <dd>
+                    <ul class="origem__fontes">
+                      {fontes.map((f) => (
+                        <li>
+                          <a href={f} rel="noopener noreferrer">{nomeDaFonte(f)}</a>
+                        </li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+              )
+            }
             {titulo.tmdb_poster && <div><dt>Pôster</dt><dd>Imagem fornecida pelo TMDB</dd></div>}
           </dl>
         </section>

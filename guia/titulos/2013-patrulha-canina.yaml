@@ -1,0 +1,46 @@
+# Ficha compilada de fontes públicas. Texto próprio; cada evidência aponta a fonte.
+id: 2013-patrulha-canina
+titulo_br: Patrulha Canina
+titulo_original: PAW Patrol
+tipo: serie
+ano: 2013
+sinopse: O menino Ryder comanda uma equipe de filhotes, cada um com uma profissão e um veículo, que resolve os apuros dos moradores da Baía da Aventura.
+criacao:
+- Keith Chapman
+generos:
+- Animação
+- Pré-escolar
+- Aventura
+pais:
+- Canadá
+classind: a confirmar
+escopo: Série como um todo, segundo guias públicos. Nenhum episódio assistido por nós.
+avaliado_por: Compilação Vale o Play?
+avaliado_em: '2026-12-17'
+status: compilado
+tags:
+- tag: cenas_assustadoras
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Todo episódio começa com alguém em apuros, como um gatinho num barco à deriva. O resgate sempre dá certo e ninguém se machuca.
+    fonte: https://www.commonsensemedia.org/tv-reviews/paw-patrol/
+- tag: coragem_e_sacrificio
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Os filhotes são elogiados pela coragem e por se arriscarem para ajudar os vizinhos.
+    fonte: https://www.commonsensemedia.org/tv-reviews/paw-patrol/
+- tag: esforco_e_responsabilidade
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Cuidar da comunidade, trabalhar em equipe e resolver problemas são as mensagens da série.
+    fonte: https://www.commonsensemedia.org/tv-reviews/paw-patrol/
+conversa:
+- Cada filhote tem um talento. Qual é o seu em casa?
+- Você quer o brinquedo porque gosta dele ou porque apareceu no desenho?
+fontes:
+- https://www.commonsensemedia.org/tv-reviews/paw-patrol/
+- https://screenwiseapp.com/guides/paw-patrol
+- https://en.wikipedia.org/wiki/Paw_Patrol

@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Bilhete from '../components/Bilhete.astro';
 import SeletorPerfil from '../components/SeletorPerfil.astro';
-import { lerTaxonomia, lerPerfis, lerTitulos } from '../lib/dados.js';
+import { lerTaxonomia, lerPerfis, lerTitulosDoSite, situacaoDoSite } from '../lib/dados.js';
 import { calcular, veredicto, compararParaVitrine, PERFIL_PADRAO } from '../lib/nota.js';
 import { url } from '../lib/url.js';
 
@@ -11,12 +11,18 @@ const perfis = lerPerfis();
 const padrao = perfis.find((p) => p.id === PERFIL_PADRAO);
 const nomeDaTag = (id) => tax.tags[id]?.nome ?? id;
 
-const vitrine = lerTitulos()
+const situacao = situacaoDoSite();
+// Maior nota primeiro, fora do perfil depois, fichas sem nota por último.
+const vitrine = lerTitulosDoSite()
   .map((titulo) => {
     const resultado = calcular(titulo, padrao);
     return { titulo, resultado, veredicto: veredicto(resultado, tax.veredictos) };
   })
-  .sort((a, b) => compararParaVitrine(a.resultado, b.resultado));
+  .sort(
+    (a, b) =>
+      Number(Boolean(a.titulo.nota_pendente)) - Number(Boolean(b.titulo.nota_pendente)) ||
+      compararParaVitrine(a.resultado, b.resultado),
+  );
 ---
 
 <Base pagina="fichas">
@@ -25,7 +31,7 @@ const vitrine = lerTitulos()
       <p class="sobretitulo">Guia de filmes e séries para famílias</p>
       <h1 class="abertura__titulo">Antes do <em>play</em>, veja o que tem dentro.</h1>
       <p class="abertura__linha">
-        Cada ficha lista o que aparece na tela, com cena e minuto. A nota muda conforme quem vai assistir.
+        Cada ficha lista o que aparece na tela e de onde veio a informação. A nota muda conforme quem vai assistir.
       </p>
       <SeletorPerfil perfis={perfis} />
     </div>
@@ -66,7 +72,7 @@ const vitrine = lerTitulos()
       <li>
         <span class="passos__n">1</span>
         <h3>Alguém assiste</h3>
-        <p>O filme inteiro, ou cinco episódios espalhados pela série. Nenhuma tag entra por ouvir dizer.</p>
+        <p>O filme inteiro, ou cinco episódios espalhados pela série. É isso que tira a ficha do estado de compilada.</p>
       </li>
       <li>
         <span class="passos__n">2</span>
@@ -79,6 +85,14 @@ const vitrine = lerTitulos()
         <p>O perfil diz quanto cada tag conta. Mude os pesos e a nota de todos os títulos muda junto.</p>
       </li>
     </ol>
+    {
+      situacao.compiladas > 0 && (
+        <p class="passos__nota">
+          <strong>Onde estamos:</strong> as fichas marcadas como Compilada foram reunidas de guias públicos para pais, com
+          link para cada fonte. Ninguém do Vale o Play? assistiu ainda, então a nota delas é provisória.
+        </p>
+      )
+    }
     <a class="botao" href={url('/como-avaliamos/')}>Ver a régua completa</a>
   </section>
 </Base>

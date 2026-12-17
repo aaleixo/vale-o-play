@@ -49,9 +49,28 @@ export function lerTitulos() {
   return listarYaml(path.join(RAIZ, 'titulos')).map((t) => ({ ...t.dados, _arquivo: t.arquivo }));
 }
 
+// Fichas que o site publica. As de exemplo (títulos fictícios) saem de cena
+// assim que existe ao menos uma ficha de título real; continuam na pasta como modelo e para os testes.
+export function lerTitulosDoSite() {
+  const todas = lerTitulos();
+  const reais = todas.filter((t) => !t.exemplo);
+  return reais.length > 0 ? reais : todas;
+}
+
 // Verdadeiro quando alguma ficha mostra pôster do TMDB: liga o crédito obrigatório no site.
 export function usaTmdb() {
-  return lerTitulos().some((t) => Boolean(t.tmdb_poster));
+  return lerTitulosDoSite().some((t) => Boolean(t.tmdb_poster));
+}
+
+// Resumo do que está publicado, para os avisos do site.
+export function situacaoDoSite() {
+  const fichas = lerTitulosDoSite();
+  return {
+    total: fichas.length,
+    soExemplos: fichas.every((t) => t.exemplo),
+    compiladas: fichas.filter((t) => t.status === 'compilado').length,
+    pendentes: fichas.filter((t) => t.nota_pendente).length,
+  };
 }
 
 export function lerSchema() {
@@ -73,7 +92,9 @@ export function dadosParaCliente() {
       ]),
     ),
     titulos: Object.fromEntries(
-      lerTitulos().map((t) => [t.id, { tags: t.tags.map((x) => ({ tag: x.tag, intensidade: x.intensidade })) }]),
+      lerTitulosDoSite()
+        .filter((t) => !t.nota_pendente) // ficha sem nota não entra na conta do navegador
+        .map((t) => [t.id, { tags: t.tags.map((x) => ({ tag: x.tag, intensidade: x.intensidade })) }]),
     ),
   };
 }

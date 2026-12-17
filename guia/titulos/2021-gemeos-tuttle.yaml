@@ -1,0 +1,85 @@
+# Ficha compilada de fontes públicas. Texto próprio; cada evidência aponta a fonte.
+id: 2021-gemeos-tuttle
+titulo_br: Gêmeos Tuttle
+titulo_original: Tuttle Twins
+tipo: serie
+ano: 2021
+sinopse: Os gêmeos Emily e Ethan viajam no tempo com a avó e um guaxinim encrenqueiro e encontram figuras históricas que explicam ideias de economia, governo e liberdade.
+criacao:
+- Daniel Harmon
+elenco:
+- Natalie Madsen
+- Jonny Vance
+- Alex Hall
+- William Lucas
+generos:
+- Animação
+- Educativo
+pais:
+- Estados Unidos
+classind: a confirmar
+escopo: Série como um todo, segundo guias públicos. Nenhum episódio assistido por nós.
+avaliado_por: Compilação Vale o Play?
+avaliado_em: '2026-12-17'
+status: compilado
+tags:
+- tag: mensagem_politica_explicita
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: A série defende abertamente livre mercado, propriedade privada e governo limitado, e coloca as ideias contrárias no papel de vilãs.
+    fonte: https://www.pluggedin.com/tv-reviews/tuttle-twins/
+- tag: humor_escatologico
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Piadas de pum, mau cheiro e banheiro são frequentes.
+    fonte: https://www.pluggedin.com/tv-reviews/tuttle-twins/
+- tag: violencia_fisica
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: 'Perigo em tom de comédia: batidas, explosões e pegadinhas, sem sangue.'
+    fonte: https://www.movieguide.org/news-articles/tuttle-twins-has-strong-biblical-overtones-but-references-other-major-world-religions.html
+- tag: morte_personagem
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Uma guerra entre minhocas tem feridos e mortos; há outras mortes sugeridas fora de cena.
+    fonte: https://www.pluggedin.com/tv-reviews/tuttle-twins/
+- tag: insinuacao_sexual
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Piadas leves de duplo sentido e cantadas dirigidas à avó.
+    fonte: https://www.movieguide.org/news-articles/tuttle-twins-has-strong-biblical-overtones-but-references-other-major-world-religions.html
+- tag: alcool
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Referências leves a bebida e cenas em bar.
+    fonte: https://www.movieguide.org/news-articles/tuttle-twins-has-strong-biblical-overtones-but-references-other-major-world-religions.html
+- tag: fe_retratada_positivamente
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Não é uma série religiosa, mas ensinamentos de Jesus e temas como perdão e generosidade aparecem com respeito, ao lado de menções a outras religiões.
+    fonte: https://www.movieguide.org/news-articles/tuttle-twins-has-strong-biblical-overtones-but-references-other-major-world-religions.html
+- tag: familia_unida
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Os pais são presentes e sensatos, e a parceria entre os irmãos é central.
+    fonte: https://www.movieguide.org/news-articles/tuttle-twins-has-strong-biblical-overtones-but-references-other-major-world-religions.html
+- tag: esforco_e_responsabilidade
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Empreender, assumir responsabilidade e arcar com as próprias escolhas são o assunto dos episódios.
+    fonte: https://www.pluggedin.com/tv-reviews/tuttle-twins/
+conversa:
+- A série defende um lado. Como alguém que pensa diferente contaria a mesma história?
+- O guaxinim Derek faz muita coisa errada. Ele paga por isso?
+fontes:
+- https://www.pluggedin.com/tv-reviews/tuttle-twins/
+- https://www.movieguide.org/news-articles/tuttle-twins-has-strong-biblical-overtones-but-references-other-major-world-religions.html

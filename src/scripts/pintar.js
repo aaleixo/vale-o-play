@@ -107,8 +107,9 @@ function ordenarVitrine(resultados) {
   const vitrine = document.querySelector('[data-vitrine]');
   if (!vitrine) return;
   const cartoes = [...vitrine.children].filter((c) => resultados[c.dataset.titulo]);
+  const semNota = [...vitrine.children].filter((c) => !resultados[c.dataset.titulo]);
   cartoes.sort((a, b) => compararParaVitrine(resultados[a.dataset.titulo].r, resultados[b.dataset.titulo].r));
-  vitrine.append(...cartoes);
+  vitrine.append(...cartoes, ...semNota);
 }
 
 export function pintar() {

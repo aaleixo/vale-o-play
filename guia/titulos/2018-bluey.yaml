@@ -1,0 +1,73 @@
+# Ficha compilada de fontes públicas. Texto próprio; cada evidência aponta a fonte.
+id: 2018-bluey
+titulo_br: Bluey
+titulo_original: Bluey
+tipo: serie
+ano: 2018
+sinopse: Bluey, uma cachorrinha de seis anos, transforma a rotina da casa em brincadeira com a irmã Bingo e com os pais, que quase sempre entram no jogo.
+criacao:
+- Joe Brumm
+elenco:
+- David McCormack
+- Melanie Zanetti
+generos:
+- Animação
+- Pré-escolar
+pais:
+- Austrália
+duracao_min: 7
+temporadas: 3
+classind: a confirmar
+escopo: Série como um todo, segundo um guia público. Nenhum episódio assistido por nós.
+avaliado_por: Compilação Vale o Play?
+avaliado_em: '2026-12-17'
+status: compilado
+tags:
+- tag: humor_escatologico
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Palavras de banheiro leves aparecem de vez em quando, e há um episódio quase todo sobre soltar pum.
+    fonte: https://www.commonsensemedia.org/tv-reviews/bluey
+- tag: insultos
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Apelidos bobos entre os personagens, sem palavrão.
+    fonte: https://www.commonsensemedia.org/tv-reviews/bluey
+- tag: beijo_romantico
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: O pai e a mãe se beijam na boca, e há um episódio com beijo no título.
+    fonte: https://www.commonsensemedia.org/tv-reviews/bluey
+- tag: birra_recompensada
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: As crianças às vezes insistem ou choramingam até conseguir o que querem, e o pai costuma ceder.
+    fonte: https://www.commonsensemedia.org/tv-reviews/bluey
+- tag: desrespeito_a_adultos
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: As filhas respondem aos pais em alguns momentos.
+    fonte: https://www.commonsensemedia.org/tv-reviews/bluey
+- tag: familia_unida
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Pai e mãe presentes, carinhosos e dentro das brincadeiras em praticamente todo episódio.
+    fonte: https://www.commonsensemedia.org/tv-reviews/bluey
+- tag: perdao_e_reconciliacao
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Brigas entre as crianças costumam terminar em pedido de desculpas.
+    fonte: https://www.commonsensemedia.org/tv-reviews/bluey
+conversa:
+- Quando a Bluey insiste até o pai ceder, isso é combinado ou é birra?
+- O que os pais da Bluey fazem quando as irmãs brigam?
+fontes:
+- https://www.commonsensemedia.org/tv-reviews/bluey
+- https://en.wikipedia.org/wiki/Bluey_(TV_series)

@@ -2331,3 +2331,118 @@ button {
     margin-left: 0;
   }
 }
+
+/* ---------- Fichas compiladas e fichas sem nota ---------- */
+.v-pendente {
+  --v: var(--tinta-3);
+}
+
+.selo {
+  margin-left: 0.7em;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: var(--marquise);
+  color: var(--tinta);
+  font-weight: 500;
+}
+
+.bilhete__meta .selo::before,
+.ficha__meta .selo::before {
+  content: none;
+}
+
+.bilhete__resumo {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
+
+.chip--neutro::before {
+  content: '?';
+}
+
+.mostrador--pendente .mostrador__trilho {
+  stroke: var(--tinta-3);
+  stroke-dasharray: 3 6;
+  stroke-width: 3;
+}
+
+.mostrador--pendente .mostrador__numero {
+  color: var(--tinta-3);
+}
+
+.ficha__aviso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-top: 32px;
+  padding: 14px 18px;
+  background: var(--marquise);
+  border: 1.5px solid var(--tinta);
+  border-radius: 14px;
+  line-height: 1.45;
+}
+
+.ficha__aviso strong {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ficha__aviso span {
+  flex: 1 1 26em;
+}
+
+.tecnica + .ficha__colunas {
+  margin-top: 40px;
+}
+
+.ficha__vazio {
+  margin-top: 16px;
+  max-width: 34em;
+  color: var(--tinta-2);
+}
+
+.evidencias--fonte li {
+  grid-template-columns: 74px minmax(0, 1fr);
+}
+
+.evidencias__fonte {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  min-height: 44px;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  color: var(--tinta-3);
+}
+
+.origem__fontes {
+  display: grid;
+  margin-top: 2px;
+}
+
+.origem__fontes a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.passos__nota {
+  max-width: 46em;
+  margin-bottom: 28px;
+  padding: 14px 18px;
+  border-left: 5px solid var(--marquise);
+  background: var(--papel-claro);
+  color: var(--tinta-2);
+}
+
+.passos__nota strong {
+  color: var(--tinta);
+}

@@ -18,7 +18,7 @@ function celula(perfil, tag) {
 
 const principios = [
   ['Tag descreve, não opina.', 'A ficha diz "beijo entre personagens do mesmo sexo" ou "criança desobedece sem consequência". O julgamento fica com cada família.'],
-  ['Toda tag tem evidência.', 'Minuto do filme ou episódio da série, mais uma frase do que acontece. Nenhuma tag entra por ouvir dizer.'],
+  ['Toda tag tem evidência.', 'Na ficha assistida, o minuto ou o episódio e uma frase do que acontece. Na ficha compilada, a frase e o link da fonte que relata.'],
   ['Uma escala só.', 'Toda tag é medida de 0 a 3, inclusive as positivas.'],
   ['A nota não fica gravada.', 'Ela é calculada a partir das tags da ficha e dos pesos do perfil escolhido.'],
   ['Qualidade é outra conversa.', 'As estrelas dizem se a obra é bem feita. Não entram na nota.'],
@@ -50,6 +50,22 @@ const principios = [
           ))
         }
       </ol>
+    </section>
+
+    <section class="bloco" aria-labelledby="estados">
+      <h2 id="estados">Os três estados de uma ficha</h2>
+      <ul class="lista">
+        <li>
+          <strong>Compilada.</strong> Reunida de guias públicos para pais, com link para cada fonte e texto nosso. Ninguém
+          do Vale o Play? assistiu. A nota é provisória.
+        </li>
+        <li><strong>Rascunho.</strong> Uma pessoa assistiu e registrou cena e minuto.</li>
+        <li><strong>Verificada.</strong> Uma segunda pessoa conferiu a ficha.</li>
+      </ul>
+      <p class="pagina__linha">
+        Quando as fontes públicas não descrevem o conteúdo de um título, a ficha fica sem nota. Preferimos o ponto de
+        interrogação a dar 100 para algo que ninguém avaliou.
+      </p>
     </section>
 
     <section class="bloco" aria-labelledby="escala">

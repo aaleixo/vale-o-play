@@ -5,12 +5,19 @@ import '@fontsource-variable/instrument-sans/index.css';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '../styles/global.css';
-import { dadosParaCliente, usaTmdb } from '../lib/dados.js';
+import { dadosParaCliente, usaTmdb, situacaoDoSite } from '../lib/dados.js';
 import { AVISO_TMDB } from '../lib/tmdb.js';
 import { url } from '../lib/url.js';
 import Quiz from '../components/Quiz.astro';
 
-const { titulo, descricao = 'Veja o que aparece na tela antes de apertar o play. Fichas com cena e minuto, e uma nota que muda conforme quem vai assistir.', pagina = '' } = Astro.props;
+const { titulo, descricao = 'Veja o que aparece na tela antes de apertar o play. Fichas com evidência e fonte, e uma nota que muda conforme quem vai assistir.', pagina = '' } = Astro.props;
+const situacao = situacaoDoSite();
+const avisoDoTopo = situacao.soExemplos
+  ? 'As fichas são exemplos e os títulos são fictícios.'
+  : 'Fichas compiladas de fontes públicas. Ainda não assistimos aos títulos.';
+const notaDoRodape = situacao.soExemplos
+  ? 'Protótipo. Fichas de exemplo com títulos fictícios, sem relação com obras reais.'
+  : 'Protótipo. As fichas marcadas como Compilada reúnem o que guias públicos relatam, com link para cada fonte. A nota delas é provisória até alguém do Vale o Play? assistir.';
 const tituloDaAba = titulo ? `${titulo} · Vale o Play?` : 'Vale o Play? Guia de filmes e séries para famílias';
 const dados = JSON.stringify(dadosParaCliente()).replace(/</g, '\\u003c');
 const temTmdb = usaTmdb();
@@ -70,7 +77,7 @@ const nav = [
 
     <aside class="aviso" aria-label="Aviso">
       <strong>Protótipo</strong>
-      <span>As fichas são exemplos e os títulos são fictícios.</span>
+      <span>{avisoDoTopo}</span>
     </aside>
 
     <header class="topo">
@@ -100,7 +107,7 @@ const nav = [
           <li><button type="button" class="como-link" data-abrir-quiz>Refazer o quiz</button></li>
           <li><a href="https://github.com/aaleixo/vale-o-play">Fichas abertas no GitHub</a></li>
         </ul>
-        <p class="rodape__nota">Protótipo. Fichas de exemplo com títulos fictícios, sem relação com obras reais.</p>
+        <p class="rodape__nota">{notaDoRodape}</p>
         {
           temTmdb && (
             <p class="rodape__nota">

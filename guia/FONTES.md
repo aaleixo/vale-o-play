@@ -4,9 +4,9 @@
 
 | Dado | Origem | Observação |
 | --- | --- | --- |
-| Tags, intensidade e evidências | Quem assistiu ao título | Texto próprio. Nada é copiado de outros sites. |
+| Tags, intensidade e evidências | Quem assistiu ao título. Em ficha compilada, guias públicos para pais | Texto próprio. Nada é copiado de outros sites. Em ficha compilada, cada evidência leva o link da fonte. |
 | Classificação etária (`classind`) | Consulta de Classificação Indicativa do Ministério da Justiça | Dado público. Copiar o valor exato da consulta. |
-| Título, ano e tipo | Digitados na ficha | No protótipo, todos os títulos são fictícios. |
+| Título, ano e tipo | Digitados na ficha a partir de fonte pública | As fichas com `exemplo: true` são fictícias e não aparecem no site. |
 | Sinopse | Escrita por quem avaliou | Texto próprio, de uma a três frases. Sinopse de outro site é texto protegido e não pode ser copiada. |
 | Direção, elenco, gênero, país e duração | Digitados na ficha a partir de fonte pública | São fatos, sem restrição de uso. Wikidata é a fonte preferida. |
 | Cartazes | Gerados pelo site a partir do `id` | Usados nas fichas sem `tmdb_poster` e como reserva quando a imagem falha. |
@@ -38,5 +38,23 @@ Os pôsteres pertencem aos estúdios. O TMDB não é dono das imagens que distri
 
 ## Regras
 
-1. Avaliações de outros sites podem ser linkadas no campo `fontes`, nunca copiadas.
+1. Avaliações de outros sites podem ser resumidas com palavras nossas e linkadas no campo `fontes`, nunca copiadas.
 2. Toda fonte de catálogo adotada entra nesta página com a atribuição que ela exige.
+3. Ficha compilada só registra o que a fonte afirma. Sem fonte que descreva o conteúdo, a ficha fica sem nota.
+
+## Fontes das fichas compiladas
+
+Usadas na primeira leva, em 17/12/2026. Todas são páginas públicas; as fichas resumem o que elas relatam e apontam o endereço.
+
+| Fonte | O que oferece | Observação |
+| --- | --- | --- |
+| Common Sense Media | Guia por tema e idade sugerida | Referência mais completa para séries. |
+| Plugged In | Resenha por tema, com olhar cristão | Detalha romance, espiritualidade e linguagem. |
+| Kids-In-Mind | Lista de ocorrências por categoria | Útil para filmes. |
+| Movieguide | Resenha com olhar cristão | Usada como segunda fonte. |
+| Raising Children (Austrália) | Guia de filmes do governo australiano | Linguagem e temas. |
+| LezWatch.TV | Banco de dados mantido por fãs | Aponta episódios com casais do mesmo sexo. Conferir assistindo. |
+| Wikipedia | Criação, país, ano, temporadas | Só dados da obra. |
+| Imprensa brasileira (Omelete, Game Overdrive, Ei Nerd) | Classificação indicativa e dados de obras nacionais | Só dados da obra. |
+
+Não existe guia público em português para as obras infantis brasileiras da primeira leva (Galinha Pintadinha, Bento e Totó). Elas ficaram sem nota e são as primeiras candidatas a serem assistidas.

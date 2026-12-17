@@ -31,3 +31,44 @@ test('o pacote enviado ao navegador não leva dados de quem avaliou', () => {
   assert.ok(!texto.includes('avaliado_por'));
   assert.ok(!texto.includes('evidencias'));
 });
+
+// ---- Fichas compiladas e o que o site publica
+import { lerTitulosDoSite, situacaoDoSite } from '../src/lib/dados.js';
+import { nomeDaFonte, linkSeguro, classindCurta, classindLonga } from '../src/lib/ficha.js';
+
+test('ficha compilada tem fontes, e toda evidência aponta uma delas', () => {
+  for (const t of titulos.filter((x) => x.status === 'compilado')) {
+    assert.ok(t.fontes?.length > 0, `${t.id}: sem fontes`);
+    assert.equal(t.qualidade, undefined, `${t.id}: compilada não leva estrelas`);
+    for (const item of t.tags) {
+      for (const ev of item.evidencias) assert.ok(t.fontes.includes(ev.fonte), `${t.id} × ${item.tag}: fonte fora da lista`);
+    }
+  }
+});
+
+test('ficha sem tags fica sem nota, em vez de ganhar 100', () => {
+  for (const t of titulos) assert.equal(t.tags.length === 0, Boolean(t.nota_pendente), t.id);
+  const noNavegador = Object.keys(dadosParaCliente().titulos);
+  for (const t of titulos.filter((x) => x.nota_pendente)) assert.ok(!noNavegador.includes(t.id), `${t.id} foi para a conta`);
+});
+
+test('com fichas reais, as de exemplo saem do site', () => {
+  const publicadas = lerTitulosDoSite();
+  const s = situacaoDoSite();
+  if (titulos.some((t) => !t.exemplo)) {
+    assert.ok(publicadas.every((t) => !t.exemplo));
+    assert.equal(s.soExemplos, false);
+  }
+  assert.equal(s.total, publicadas.length);
+});
+
+test('rótulos de fonte e de classificação', () => {
+  assert.equal(nomeDaFonte('https://www.commonsensemedia.org/tv-reviews/bluey'), 'Common Sense Media');
+  assert.equal(nomeDaFonte('https://exemplo.org/x'), 'exemplo.org');
+  assert.equal(nomeDaFonte('nada'), '');
+  assert.equal(linkSeguro('javascript:alert(1)'), null);
+  assert.equal(linkSeguro('http://sem-https.org'), null);
+  assert.equal(classindCurta('a confirmar'), 'ClassInd a confirmar');
+  assert.equal(classindLonga('L'), 'Livre');
+  assert.equal(classindLonga('10'), 'Não recomendado para menores de 10 anos');
+});

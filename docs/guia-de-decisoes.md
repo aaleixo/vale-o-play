@@ -218,11 +218,18 @@ Quatro decisões de produto foram fechadas em 17/12/2026.
 - **Cadastro opcional.** A conta serve só para guardar a régua entre aparelhos; o site funciona inteiro sem ela.
 - **Fichas compiladas.** Títulos reais podem entrar a partir de fontes públicas, com status próprio e as fontes linkadas, até alguém assistir e conferir.
 
+Com a primeira leva de dez títulos reais, no mesmo dia, outras quatro decisões entraram em vigor.
+
+- **Status `compilado`.** A ficha compilada não tem estrelas de qualidade, cada evidência aponta a fonte, e o site avisa que a nota é provisória.
+- **Sem fonte, sem nota.** Quando nenhuma fonte descreve o conteúdo, a ficha aparece com "Sem nota ainda". É o caso de Galinha Pintadinha e Bento e Totó.
+- **Exemplos fora do site.** As oito fichas fictícias continuam no repositório como modelo e para os testes, mas não são publicadas enquanto houver ficha de título real.
+- **Classificação só com fonte.** Sem fonte, o campo fica como "a confirmar".
+
 Cada resposta do quiz desloca em um ponto os pesos de um tema inteiro, a partir do perfil da idade. O ajuste item por item continua na página Minha régua.
 
 ## Decisões em aberto
 
-O nome escolhido é “Vale o Play?”. Sete pontos seguem em aberto antes de publicar a primeira ficha.
+O nome escolhido é “Vale o Play?”. Onze pontos seguem em aberto.
 
 - [ ] Registrar o domínio de “Vale o Play?” e checar a marca no INPI
 - [ ] Fonte do catálogo: Wikidata e TVmaze desde o início, ou TMDB depois de confirmar com eles o uso com doações
@@ -231,3 +238,7 @@ O nome escolhido é “Vale o Play?”. Sete pontos seguem em aberto antes de pu
 - [ ] Quantos episódios bastam para avaliar uma série longa
 - [ ] Quem pode mudar uma ficha de `rascunho` para `verificado`
 - [ ] Tags para conteúdo adulto (sexo explícito, violência gráfica), antes de ativar o perfil adulto
+- [ ] Soma de tags leves: nas fichas reais, várias tags de intensidade 1 derrubam a nota (Toy Story 5 fica com 62 e Guerreiras do K-Pop com 0 no perfil Criança). Decidir se intensidade 1 pesa menos ou se `k` baixa
+- [ ] Tag de apelo comercial (brinquedos e produtos), apontada pelos guias em Bluey, Peppa Pig e Patrulha Canina
+- [ ] Mensagem política sem direção: a tag tira pontos de Gêmeos Tuttle mesmo para a família que concorda com a mensagem. Manter assim e deixar o ajuste para a Minha régua, ou mudar
+- [ ] Confirmar a classificação indicativa de sete das dez fichas na consulta do Ministério da Justiça

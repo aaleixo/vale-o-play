@@ -1,0 +1,95 @@
+# Ficha compilada de fontes públicas. Texto próprio; cada evidência aponta a fonte.
+id: 2025-guerreiras-do-k-pop
+titulo_br: Guerreiras do K-Pop
+titulo_original: KPop Demon Hunters
+tipo: filme
+ano: 2025
+sinopse: 'As integrantes de um grupo famoso de K-pop levam uma vida dupla: fora do palco, caçam demônios que se alimentam de almas. Um grupo rival de rapazes, formado por demônios, põe tudo em risco.'
+direcao:
+- Maggie Kang
+- Chris Appelhans
+elenco:
+- Ji-young Yoo
+- Lee Byung-hun
+- Daniel Dae Kim
+generos:
+- Animação
+- Musical
+- Ação
+pais:
+- Estados Unidos
+duracao_min: 95
+classind: '10'
+escopo: Filme inteiro, segundo guias públicos. Ainda não assistido por nós.
+avaliado_por: Compilação Vale o Play?
+avaliado_em: '2026-12-17'
+status: compilado
+tags:
+- tag: violencia_fisica
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Lutas contra demônios do começo ao fim; um avião se parte no meio de um combate.
+    fonte: https://kids-in-mind.com/k/kpop-demon-hunters-parents-guide-movie-review-rating.htm
+- tag: armas
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: As protagonistas lutam com espadas, adagas e flechas.
+    fonte: https://kids-in-mind.com/k/kpop-demon-hunters-parents-guide-movie-review-rating.htm
+- tag: sangue_ferimentos
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: 'Não há sangue: demônios atingidos estouram em respingos de líquido neon.'
+    fonte: https://kids-in-mind.com/k/kpop-demon-hunters-parents-guide-movie-review-rating.htm
+- tag: morte_personagem
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Um rapaz é consumido pelo fogo de um demônio gigante e se desfaz; demônios são mortos em cena.
+    fonte: https://kids-in-mind.com/k/kpop-demon-hunters-parents-guide-movie-review-rating.htm
+- tag: cenas_assustadoras
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Demônios de aparência sinistra, almas sugadas, multidões andando como zumbis. O guia destaca os sustos já no título da resenha.
+    fonte: https://www.commonsensemedia.org/movie-reviews/kpop-demon-hunters
+- tag: ocultismo_espiritos
+  intensidade: 3
+  evidencias:
+  - onde: Geral
+    descricao: Demônios e almas devoradas são a base da história, e personagens se transformam em demônios.
+    fonte: https://kids-in-mind.com/k/kpop-demon-hunters-parents-guide-movie-review-rating.htm
+- tag: insinuacao_sexual
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Letras e gestos de dança sugestivos, roupas curtas e a camisa de um rapaz que rasga e mostra o peito.
+    fonte: https://kids-in-mind.com/k/kpop-demon-hunters-parents-guide-movie-review-rating.htm
+- tag: insultos
+  intensidade: 1
+  evidencias:
+  - onde: Geral
+    descricao: Xingamentos leves, como idiota e babaca.
+    fonte: https://raisingchildren.net.au/guides/movie-reviews/kpop-demon-hunters
+- tag: temas_dificeis
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: Vergonha, culpa, segredos de família e sofrimento eterno estão entre os temas.
+    fonte: https://kids-in-mind.com/k/kpop-demon-hunters-parents-guide-movie-review-rating.htm
+- tag: honestidade
+  intensidade: 2
+  evidencias:
+  - onde: Geral
+    descricao: A mensagem central é encarar os problemas em vez de escondê-los; o guia destaca honestidade e aceitação de si.
+    fonte: https://raisingchildren.net.au/guides/movie-reviews/kpop-demon-hunters
+conversa:
+- Por que esconder um problema dos amigos costuma piorar as coisas?
+- O filme mistura música pop com demônios. O que a nossa família pensa sobre isso?
+fontes:
+- https://kids-in-mind.com/k/kpop-demon-hunters-parents-guide-movie-review-rating.htm
+- https://www.commonsensemedia.org/movie-reviews/kpop-demon-hunters
+- https://raisingchildren.net.au/guides/movie-reviews/kpop-demon-hunters
+- https://www.airdroid.com/pt/online-safety/is-kpop-demon-hunters-for-kids/
