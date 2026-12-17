@@ -13,6 +13,9 @@ const { titulo, descricao = 'Veja o que aparece na tela antes de apertar o play.
 const tituloDaAba = titulo ? `${titulo} · Vale o Play?` : 'Vale o Play? Guia de filmes e séries para famílias';
 const dados = JSON.stringify(dadosParaCliente()).replace(/</g, '\\u003c');
 const temTmdb = usaTmdb();
+// Endereços completos: WhatsApp e redes sociais não aceitam caminho relativo na prévia.
+const enderecoDaPagina = new URL(Astro.url.pathname, Astro.site).href;
+const imagemDePrevia = new URL(url('/og.jpg'), Astro.site).href;
 const nav = [
   { id: 'fichas', nome: 'Fichas', href: url('/') },
   { id: 'como', nome: 'Como avaliamos', href: url('/como-avaliamos/') },
@@ -29,9 +32,20 @@ const nav = [
     <meta name="description" content={descricao} />
     <meta name="theme-color" content="#1B1830" />
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+    <link rel="canonical" href={enderecoDaPagina} />
+    <meta property="og:site_name" content="Vale o Play?" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={enderecoDaPagina} />
     <meta property="og:title" content={tituloDaAba} />
     <meta property="og:description" content={descricao} />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content={imagemDePrevia} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Vale o Play? Antes do play, veja o que tem dentro. Guia de filmes e séries para famílias." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imagemDePrevia} />
   </head>
   <body data-pagina={pagina}>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
