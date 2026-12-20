@@ -8,8 +8,9 @@
     "dev": "astro dev",
     "validate": "node scripts/validar.mjs",
     "test": "node --test \"tests/**/*.test.js\"",
+    "baixar": "node scripts/baixar-do-supabase.mjs",
     "check": "npm run validate && npm test",
-    "build": "npm run check && astro build",
+    "build": "npm run baixar && npm run check && astro build",
     "preview": "astro preview"
   },
   "dependencies": {

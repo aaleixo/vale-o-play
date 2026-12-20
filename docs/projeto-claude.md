@@ -26,7 +26,7 @@ O QUE É O PROJETO
 REGRAS EDITORIAIS
 - Tag descreve, não opina. Escreva "beijo entre personagens do mesmo sexo", nunca um adjetivo sobre isso.
 - Toda tag tem evidência. Ficha assistida: minuto ou episódio. Ficha compilada: link da fonte que relata.
-- Três estados: compilado (fontes públicas, ninguém assistiu), rascunho (uma pessoa assistiu), verificado (segunda conferência). Nunca apresente ficha compilada como assistida.
+- Três estados: compilado (fontes públicas, ninguém assistiu), assistido (uma pessoa assistiu), verificado (segunda conferência). Nunca apresente ficha compilada como assistida.
 - Sem fonte que descreva o conteúdo, a ficha fica sem nota. Não invente tag para preencher.
 - Texto sempre próprio. Não copie sinopse nem trecho de resenha. Não use dados do IMDb.
 - Só use tags que existem em guia/taxonomia.yaml. Tag nova é decisão minha, com definição escrita.

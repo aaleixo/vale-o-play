@@ -93,7 +93,11 @@ Serve para um título real que ninguém do projeto assistiu ainda.
 5. Só registre o que a fonte afirma. Se nenhuma fonte descreve o conteúdo, use `nota_pendente: true` e `tags: []`: o site mostra "Sem nota ainda".
 6. Sem fonte para a classificação indicativa, use `classind: a confirmar`.
 
-Quando alguém assistir, troque o status para `rascunho`, substitua `fonte` pelo minuto em `onde` e preencha `qualidade`.
+Quando alguém assistir, troque o status para `assistido`, substitua `fonte` pelo minuto em `onde` e preencha `qualidade`.
+
+## Fichas no Supabase
+
+Desde 20/12/2026 as fichas reais, a taxonomia e os perfis vivem no Supabase. O `npm run build` roda antes `npm run baixar`, que lê o banco com a URL e a chave pública (variáveis `PUBLIC_SUPABASE_URL` e `PUBLIC_SUPABASE_PUBLISHABLE_KEY`) e grava os dados como YAML em `guia/`. Sem as variáveis, o build usa os arquivos que já estão no repositório. O esquema do banco está em `supabase/esquema.sql`. Os passos de "Adicionar uma ficha" acima seguem valendo para o conteúdo; o lugar de editar passa a ser o banco.
 
 ## Pôsteres
 

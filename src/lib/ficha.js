@@ -5,7 +5,7 @@ export const STATUS = {
     curto: 'Ainda não assistimos',
     longo: 'Reunida de fontes públicas, ainda não assistida por nós',
   },
-  rascunho: { curto: 'Rascunho', longo: 'Rascunho, ainda sem segunda conferência' },
+  assistido: { curto: 'Assistida', longo: 'Assistida por uma pessoa, ainda sem segunda conferência' },
   verificado: { curto: 'Verificada', longo: 'Verificada por uma segunda pessoa' },
 };
 
