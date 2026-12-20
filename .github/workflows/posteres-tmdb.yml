@@ -1,0 +1,68 @@
+name: Buscar pôsteres no TMDB
+
+# Roda só à mão, pela aba Actions: "Buscar pôsteres no TMDB" > "Run workflow".
+# Preenche tmdb_id e tmdb_poster nas fichas e abre um pull request para revisão.
+# Nada vai para o site sem o merge.
+#
+# Antes da primeira vez:
+# 1. Em Settings > Secrets and variables > Actions, crie o secret TMDB_TOKEN com o
+#    "API Read Access Token" da conta no TMDB.
+# 2. Em Settings > Actions > General, marque "Allow GitHub Actions to create and
+#    approve pull requests".
+on:
+  workflow_dispatch:
+    inputs:
+      refazer:
+        description: 'Trocar também os pôsteres que já existem'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  posteres:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v7
+
+      - name: Preparar o Node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar
+        run: npm ci
+
+      - name: Buscar no TMDB
+        env:
+          TMDB_TOKEN: ${{ secrets.TMDB_TOKEN }}
+        run: node scripts/posteres-tmdb.mjs ${{ inputs.refazer && '--refazer' || '' }}
+
+      - name: Validar as fichas
+        run: npm run check
+
+      - name: Abrir o pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- guia/titulos; then
+            echo "Nenhuma ficha mudou. Nada a propor."
+            exit 0
+          fi
+          ramo="posteres-tmdb-${GITHUB_RUN_ID}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$ramo"
+          git add guia/titulos
+          git commit -m "Pôsteres do TMDB nas fichas"
+          git push origin "$ramo"
+          {
+            echo "Gerado pelo workflow \"Buscar pôsteres no TMDB\". Confira se cada pôster é da obra certa antes do merge."
+            echo
+            cat .posteres-tmdb.md
+          } > corpo.md
+          gh pr create --base "${GITHUB_REF_NAME}" --head "$ramo" --title "Pôsteres do TMDB nas fichas" --body-file corpo.md

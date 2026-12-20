@@ -22,17 +22,21 @@ Para pré-carregar títulos reais, as opções são:
 
 O IMDb não é opção: os termos proíbem republicar os dados para montar uma base de filmes.
 
-## Pôsteres do TMDB: o que falta antes da primeira ficha real
+## Pôsteres do TMDB
 
-O site já mostra o pôster quando a ficha tem `tmdb_poster` e exibe o aviso obrigatório no rodapé e em "Como avaliamos":
+Decidido em 20/12/2026: as fichas de títulos reais usam o pôster do TMDB, buscado pela API, enquanto o projeto não tiver receita. O FAQ do TMDB considera comercial o projeto cujo objetivo principal é gerar receita para o dono; sem receita, vale o uso gratuito com atribuição (https://developer.themoviedb.org/docs/faq).
+
+O site mostra o pôster quando a ficha tem `tmdb_poster` e exibe o aviso obrigatório no rodapé e em "Como avaliamos":
 
 > This product uses the TMDB API but is not endorsed or certified by TMDB.
 
-Pendências:
+Situação:
 
-- [ ] Confirmar com o TMDB se o uso continua "não comercial" com doações e canal monetizado.
-- [ ] Incluir um dos logos aprovados do TMDB junto ao aviso, menor que a marca do site e sem alterar cor ou proporção.
-- [ ] Definir um contato para pedidos de remoção de imagem.
+- [x] Busca pela API, com a chave só nos secrets do GitHub (workflow "Buscar pôsteres no TMDB").
+- [x] `tmdb_id` guardado em cada ficha, com link para a página da obra no TMDB.
+- [ ] Logo aprovado do TMDB em `public/tmdb-logo.svg`, menor que a marca do site e sem alterar cor ou proporção. O site só mostra o logo quando o arquivo existe.
+- [ ] Contato para pedidos de remoção de imagem em `CONTATO_REMOCAO` (`src/lib/tmdb.js`). Enquanto estiver vazio, o site pede que o titular abra um pedido no GitHub.
+- [ ] Rever o enquadramento antes de qualquer receita (doações, canal monetizado, anúncio): licença comercial do TMDB ou volta ao cartaz gerado.
 
 Os pôsteres pertencem aos estúdios. O TMDB não é dono das imagens que distribui, então o crédito a ele não substitui a autorização do titular. Se um titular pedir a retirada, apague o campo `tmdb_poster` da ficha: o cartaz gerado volta a aparecer.
 

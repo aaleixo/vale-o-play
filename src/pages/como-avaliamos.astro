@@ -1,12 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
-import { lerTaxonomia, lerPerfis, usaTmdb } from '../lib/dados.js';
-import { AVISO_TMDB } from '../lib/tmdb.js';
+import { lerTaxonomia, lerPerfis, usaTmdb, temLogoTmdb, LOGO_TMDB } from '../lib/dados.js';
+import { AVISO_TMDB, CONTATO_REMOCAO } from '../lib/tmdb.js';
 import { url } from '../lib/url.js';
 
 const tax = lerTaxonomia();
 const perfis = lerPerfis();
 const temTmdb = usaTmdb();
+const logoTmdb = temLogoTmdb() ? url(`/${LOGO_TMDB}`) : null;
 const totalTags = Object.keys(tax.tags).length;
 const faixas = [...tax.veredictos].sort((a, b) => b.minimo - a.minimo);
 
@@ -160,7 +161,10 @@ const principios = [
           temTmdb && (
             <li>
               Os pôsteres servem só para identificar a obra e são carregados do TMDB (The Movie Database). Eles pertencem
-              aos respectivos estúdios. <span lang="en">{AVISO_TMDB}</span>
+              aos respectivos estúdios. Se você é titular de uma imagem e quer que ela saia do site,
+              {CONTATO_REMOCAO ? <> escreva para <a href={`mailto:${CONTATO_REMOCAO}`}>{CONTATO_REMOCAO}</a>.</> : ' abra um pedido no GitHub.'}
+              {logoTmdb && <img class="credito-tmdb" src={logoTmdb} alt="TMDB" />}
+              <span lang="en">{AVISO_TMDB}</span>
             </li>
           )
         }

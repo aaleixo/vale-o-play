@@ -241,6 +241,7 @@ No fim do mesmo dia, três recursos novos entraram no site.
 - **Várias idades no quiz.** A pergunta “Quem vai assistir?” aceita mais de uma idade. A lista usa a régua da idade mais nova, e a ficha mostra a nota de cada idade marcada. Os ajustes e os bloqueios respondidos no quiz valem para todas as idades. Conferido nos quatro perfis: a regra mais rigorosa entre as idades é sempre a da mais nova, por isso não existe uma régua “misturada”.
 - **Busca na lista.** Por nome, no título do Brasil ou no original e sem depender de acento, e por gênero. Vale junto com o filtro de filmes e séries.
 - **Página de Novidades.** Mostra os lançamentos deste ano e do anterior que já têm ficha e, em seguida, as últimas fichas publicadas de outros anos.
+- **Pôsteres do TMDB (20/12/2026).** As fichas de títulos reais mostram o pôster do TMDB, buscado pela API, enquanto o projeto não tiver receita (uso não comercial). A ficha guarda `tmdb_id` e `tmdb_poster`; a imagem carrega direto do TMDB, sem cópia no repositório. A chave fica só nos secrets do GitHub. Com receita, o uso precisa ser revisto: licença comercial do TMDB ou volta ao cartaz gerado. Isso não decide a fonte do catálogo, que segue em aberto.
 
 ## Decisões em aberto
 

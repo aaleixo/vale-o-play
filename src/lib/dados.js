@@ -57,6 +57,12 @@ export function lerTitulosDoSite() {
   return reais.length > 0 ? reais : todas;
 }
 
+// Logo aprovado do TMDB, exigido junto ao aviso. Só aparece se o arquivo estiver em public/.
+export const LOGO_TMDB = 'tmdb-logo.svg';
+export function temLogoTmdb() {
+  return fs.existsSync(path.join(process.cwd(), 'public', LOGO_TMDB));
+}
+
 // Verdadeiro quando alguma ficha mostra pôster do TMDB: liga o crédito obrigatório no site.
 export function usaTmdb() {
   return lerTitulosDoSite().some((t) => Boolean(t.tmdb_poster));
