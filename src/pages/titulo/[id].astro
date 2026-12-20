@@ -7,6 +7,7 @@ import { lerTaxonomia, lerPerfis, lerTitulosDoSite } from '../../lib/dados.js';
 import { STATUS, INTENSIDADE, ehCompilada, classindCurta, classindLonga, nomeDaFonte, sobreAFonte, seloDaFicha, linkSeguro } from '../../lib/ficha.js';
 import { calcular, veredicto, linhasDaConta, resumoDaConta, motivoDaNota, motivoDoBloqueio, PERFIL_PADRAO } from '../../lib/nota.js';
 import { url } from '../../lib/url.js';
+import { paginaNoTmdb } from '../../lib/tmdb.js';
 
 export function getStaticPaths() {
   return lerTitulosDoSite().map((titulo) => ({ params: { id: titulo.id }, props: { titulo } }));
@@ -298,7 +299,16 @@ const descricaoDaPagina = compilada
                 </div>
               )
             }
-            {titulo.tmdb_poster && <div><dt>Pôster</dt><dd>Imagem fornecida pelo TMDB</dd></div>}
+            {
+              titulo.tmdb_poster && (
+                <div>
+                  <dt>Pôster</dt>
+                  <dd>
+                    Imagem fornecida pelo <a href={paginaNoTmdb(titulo)} target="_blank" rel="noopener noreferrer">TMDB<span class="so-leitor"> (abre em outra aba)</span></a>
+                  </dd>
+                </div>
+              )
+            }
           </dl>
         </section>
       </aside>

@@ -54,6 +54,8 @@ for (const t of titulos) {
   if (`${ficha.id}.yaml` !== _arquivo) erro(onde, `id "${ficha.id}" diferente do nome do arquivo`);
   if (!ficha.id.startsWith(`${ficha.ano}-`)) erro(onde, 'id precisa começar com o ano de estreia');
   if (ficha.exemplo && ficha.tmdb_poster) erro(onde, 'ficha de exemplo (título fictício) não pode ter pôster de obra real');
+  if (ficha.exemplo && ficha.tmdb_id) erro(onde, 'ficha de exemplo (título fictício) não pode ter tmdb_id de obra real');
+  if (ficha.tmdb_poster && !ficha.tmdb_id) erro(onde, 'tmdb_poster pede tmdb_id, para dar para conferir de que obra é o pôster');
   if (ficha.nota_pendente && ficha.status !== 'compilado') erro(onde, 'nota_pendente só vale para ficha compilada');
   if (ficha.nota_pendente && ficha.tags.length > 0) erro(onde, 'ficha com nota_pendente não pode ter tags: ou tem evidência, ou fica sem nota');
   if (!ficha.nota_pendente && ficha.tags.length === 0) erro(onde, 'ficha sem tags precisa de nota_pendente: true, para o site não dar 100 a quem ninguém avaliou');

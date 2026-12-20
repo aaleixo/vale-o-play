@@ -97,7 +97,22 @@ Quando alguém assistir, troque o status para `rascunho`, substitua `fonte` pelo
 
 ## Pôsteres
 
-Sem `tmdb_poster`, a ficha mostra um cartaz abstrato gerado pelo site. Para mostrar o pôster real:
+Sem `tmdb_poster`, a ficha mostra um cartaz abstrato gerado pelo site. Fichas de exemplo (títulos fictícios) nunca levam pôster.
+
+### Pelo GitHub Actions (jeito normal)
+
+Uma vez só:
+
+1. Crie uma conta em https://www.themoviedb.org/ e peça a chave da API em Configurações > API (uso pessoal, não comercial).
+2. Copie o **API Read Access Token** (o token longo, não a "API Key" curta).
+3. No GitHub, em Settings > Secrets and variables > Actions, crie o secret `TMDB_TOKEN` com esse token. Não cole o token em nenhum arquivo.
+4. Em Settings > Actions > General, marque "Allow GitHub Actions to create and approve pull requests".
+
+Depois, sempre que entrar ficha nova: aba Actions > "Buscar pôsteres no TMDB" > Run workflow. O workflow preenche `tmdb_id` e `tmdb_poster` nas fichas que ainda não têm pôster e abre um pull request com a lista do que achou. Confira se cada pôster é da obra certa antes do merge.
+
+O script só grava quando acha exatamente uma obra com o mesmo nome e o mesmo ano. Se ficar em dúvida, ele lista os candidatos no PR e não mexe na ficha. Nesse caso, preencha `tmdb_id` à mão (o número na URL da página do título no TMDB) e rode de novo.
+
+### À mão
 
 1. Abra a página do título em https://www.themoviedb.org/ e copie o número da URL para `tmdb_id`.
 2. Abra o pôster em tamanho original. O fim do endereço da imagem, a partir da última barra, é o `tmdb_poster`.
@@ -107,9 +122,11 @@ tmdb_id: 123456
 tmdb_poster: /abc123XYZ.jpg
 ```
 
-A imagem é carregada direto dos servidores do TMDB. Não copie arquivos de pôster para o repositório. Se a imagem falhar, o cartaz gerado aparece no lugar. Quando alguma ficha tem pôster, o site passa a exibir sozinho o crédito exigido pelo TMDB.
+O validador exige `tmdb_id` sempre que houver `tmdb_poster`, para dar para conferir de que obra é a imagem.
 
-Antes de publicar a primeira ficha com pôster, leia `guia/FONTES.md`: faltam o logo do TMDB e a confirmação de uso não comercial.
+### Crédito
+
+A imagem é carregada direto dos servidores do TMDB. Não copie arquivos de pôster para o repositório. Se a imagem falhar, o cartaz gerado aparece no lugar. Quando alguma ficha tem pôster, o site passa a exibir sozinho o aviso exigido pelo TMDB no rodapé e em "Como avaliamos", com o logo `public/tmdb-logo.svg` e o contato para pedidos de remoção (`CONTATO_REMOCAO` em `src/lib/tmdb.js`). Veja `guia/FONTES.md`.
 
 ## O que ainda é rascunho
 

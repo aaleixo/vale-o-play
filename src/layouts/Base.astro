@@ -5,8 +5,8 @@ import '@fontsource-variable/instrument-sans/index.css';
 import '@fontsource/dm-mono/400.css';
 import '@fontsource/dm-mono/500.css';
 import '../styles/global.css';
-import { dadosParaCliente, usaTmdb, situacaoDoSite } from '../lib/dados.js';
-import { AVISO_TMDB } from '../lib/tmdb.js';
+import { dadosParaCliente, usaTmdb, temLogoTmdb, LOGO_TMDB, situacaoDoSite } from '../lib/dados.js';
+import { AVISO_TMDB, CONTATO_REMOCAO } from '../lib/tmdb.js';
 import { url } from '../lib/url.js';
 import Quiz from '../components/Quiz.astro';
 
@@ -21,6 +21,7 @@ const notaDoRodape = situacao.soExemplos
 const tituloDaAba = titulo ? `${titulo} · Será que vale o play?` : 'Será que vale o play? Guia de filmes e séries para famílias';
 const dados = JSON.stringify(dadosParaCliente()).replace(/</g, '\\u003c');
 const temTmdb = usaTmdb();
+const logoTmdb = temLogoTmdb() ? url(`/${LOGO_TMDB}`) : null;
 const anoDosDireitos = new Date().getFullYear();
 // Endereços completos: WhatsApp e redes sociais não aceitam caminho relativo na prévia.
 const enderecoDaPagina = new URL(Astro.url.pathname, Astro.site).href;
@@ -113,8 +114,12 @@ const nav = [
         <p class="rodape__nota rodape__direitos">© {anoDosDireitos} Será que vale o play? Todos os direitos reservados.</p>
         {
           temTmdb && (
-            <p class="rodape__nota">
-              Pôsteres: TMDB. <span lang="en">{AVISO_TMDB}</span>
+            <p class="rodape__nota rodape__tmdb">
+              {logoTmdb && <img class="rodape__logo-tmdb" src={logoTmdb} alt="TMDB" />}
+              <span>
+                Pôsteres: TMDB. <span lang="en">{AVISO_TMDB}</span>
+                {CONTATO_REMOCAO && <> Pedidos de remoção de imagem: <a href={`mailto:${CONTATO_REMOCAO}`}>{CONTATO_REMOCAO}</a>.</>}
+              </span>
             </p>
           )
         }

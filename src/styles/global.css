@@ -933,6 +933,26 @@ button {
   font-weight: 500;
 }
 
+.rodape__tmdb {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logo do TMDB: menor que a marca do site, sem mudar cor nem proporção. */
+.rodape__logo-tmdb,
+.credito-tmdb {
+  height: 10px;
+  width: auto;
+  flex: none;
+}
+
+.credito-tmdb {
+  display: block;
+  height: 12px;
+  margin: 8px 0 4px;
+}
+
 .rodape__nota {
   margin-top: 22px;
   font-family: var(--mono);
