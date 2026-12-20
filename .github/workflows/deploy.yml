@@ -5,6 +5,10 @@ on:
     branches: [main]
   # Permite rodar manualmente pela aba Actions.
   workflow_dispatch:
+  # Todo dia às 6h (Brasília): publica o que mudou no Supabase e mantém o
+  # projeto gratuito ativo (ele pausa depois de uma semana sem uso).
+  schedule:
+    - cron: '0 9 * * *'
 
 permissions:
   contents: read
@@ -21,9 +25,13 @@ jobs:
     steps:
       - name: Baixar o repositório
         uses: actions/checkout@v7
-      # Roda `npm run build`, que valida a pasta guia/ antes de gerar o site.
-      - name: Instalar, validar as fichas e gerar o site
+      # Roda `npm run build`: baixa as fichas do Supabase, valida e gera o site.
+      # Só a URL e a chave pública, cadastradas como Variables (não Secrets) do repositório.
+      - name: Baixar do Supabase, validar as fichas e gerar o site
         uses: withastro/action@v6
+        env:
+          PUBLIC_SUPABASE_URL: ${{ vars.PUBLIC_SUPABASE_URL }}
+          PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
 
   deploy:
     needs: build

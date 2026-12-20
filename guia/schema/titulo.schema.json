@@ -142,10 +142,10 @@
     "status": {
       "enum": [
         "compilado",
-        "rascunho",
+        "assistido",
         "verificado"
       ],
-      "description": "compilado: reunida de fontes públicas, ainda não assistida por nós. rascunho: assistida por uma pessoa. verificado: conferida por uma segunda pessoa."
+      "description": "compilado: reunida de fontes públicas, ainda não assistida por nós. assistido: assistida por uma pessoa (antes chamado rascunho). verificado: conferida por uma segunda pessoa."
     },
     "qualidade": {
       "type": "object",

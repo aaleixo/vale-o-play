@@ -71,7 +71,7 @@ Tags novas só entram pelo arquivo `taxonomia.yaml`, com definição escrita. Is
 
 ## Estrutura de arquivos
 
-Cada título é um arquivo YAML no repositório, validado por um JSON Schema a cada commit. Com 30 títulos não há banco de dados: o site estático lê esses arquivos na hora do build.
+Desde 20/12/2026 as fichas, a taxonomia e os perfis ficam no Supabase (ver "Decisões tomadas"). A cada build, `scripts/baixar-do-supabase.mjs` grava esses dados como YAML na pasta `guia/`, e o JSON Schema e `scripts/validar.mjs` conferem tudo antes de gerar o site. As fichas fictícias de exemplo continuam como arquivos, para os testes. O esquema do banco está em `supabase/esquema.sql`.
 
 ```text
 guia/
@@ -105,7 +105,7 @@ guia/
 | `classind` | texto | Copiada da consulta oficial do Ministério da Justiça |
 | `escopo` | texto | O que foi assistido: filme inteiro, ou quais episódios |
 | `avaliado_por`, `avaliado_em` | texto, data | Quem assistiu e quando |
-| `status` | `rascunho` ou `verificado` | `verificado` exige uma segunda pessoa conferindo |
+| `status` | `assistido` ou `verificado` | `verificado` exige uma segunda pessoa conferindo |
 | `qualidade` | nota de 1 a 5 e uma frase | Separada do conteúdo |
 | `tags` | lista | Só tags com intensidade de 1 a 3; o que não aparece vale 0 |
 | `tags[].evidencias` | lista | `onde` (minuto ou episódio) e `descricao` em uma frase |
@@ -139,7 +139,7 @@ classind: L
 escopo: filme inteiro (92 min), dublado
 avaliado_por: alessandra
 avaliado_em: 2026-12-20
-status: rascunho
+status: assistido
 qualidade:
   nota: 4
   resumo: Animação bonita, história simples e bem contada.
@@ -207,7 +207,7 @@ Processo por título:
 2. Assistir ao filme inteiro, ou a 5 episódios espalhados pelas temporadas, anotando minuto e cena a cada ocorrência.
 3. Preencher a ficha com as tags, a intensidade e a evidência de cada uma.
 4. Dar a nota de qualidade e escrever de uma a três perguntas de conversa.
-5. Publicar como `rascunho`; passa a `verificado` quando uma segunda pessoa confere as evidências.
+5. Publicar como `assistido`; passa a `verificado` quando uma segunda pessoa confere as evidências.
 
 Em 5 dos 30 títulos, duas pessoas avaliam sem ver a ficha uma da outra. Onde as intensidades divergirem, a definição da tag está vaga e precisa ser reescrita antes de abrir para comentários de outros pais.
 
@@ -243,6 +243,15 @@ No fim do mesmo dia, três recursos novos entraram no site.
 - **Página de Novidades.** Mostra os lançamentos deste ano e do anterior que já têm ficha e, em seguida, as últimas fichas publicadas de outros anos.
 - **Pôsteres do TMDB (20/12/2026).** As fichas de títulos reais mostram o pôster do TMDB, buscado pela API, enquanto o projeto não tiver receita (uso não comercial). A ficha guarda `tmdb_id` e `tmdb_poster`; a imagem carrega direto do TMDB, sem cópia no repositório. A chave fica só nos secrets do GitHub. Com receita, o uso precisa ser revisto: licença comercial do TMDB ou volta ao cartaz gerado. Isso não decide a fonte do catálogo, que segue em aberto.
 
+Em 20/12/2026, o banco de dados das fichas.
+
+- **Supabase é a fonte das fichas.** As fichas saem dos arquivos do repositório e passam a ser editadas no banco, no plano gratuito, região São Paulo. As regras do validador viraram regras do próprio banco, e o validador continua rodando a cada build sobre o que vem de lá.
+- **Quatro estados.** `novo` (só o título identificado, não aparece no site), `compilado` (fontes públicas, ninguém assistiu), `assistido` (uma pessoa assistiu; antes se chamava `rascunho`) e `verificado` (segunda conferência). O estado intermediário ficou pensando em mais pessoas assistindo no futuro. Cada troca de estado fica registrada com quem e quando.
+- **Quem edita.** Por enquanto só a Ale, com papel de admin. O papel de moderador já existe no banco para quando houver mais gente. Taxonomia e perfis só a admin edita.
+- **Site lê o banco.** A escolha é ler ao vivo. Enquanto o site estiver no GitHub Pages, ele lê o banco a cada build, com um build por dia e outro a cada push. A leitura ao vivo, com as páginas de ficha montadas no servidor, entra na migração para o Cloudflare.
+- **Só a URL e a chave pública** (publishable) entram no site, como Variables do repositório. A chave de serviço nunca.
+- **Riscos do plano gratuito.** O projeto pausa depois de uma semana sem uso e não tem backup automático. O build diário mantém o projeto ativo; o backup ainda precisa ser montado.
+
 ## Decisões em aberto
 
 O nome é “Será que vale o play?”. A primeira escolha, “Vale o Play?”, já tinha domínio registrado e perfis de filmes e séries no Instagram com o mesmo nome; o novo está livre em `seraquevaleoplay.com.br`, no Instagram e no LinkedIn. “Vale o play” continua como o veredito de aprovação das fichas. Onze pontos seguem em aberto.
@@ -253,7 +262,7 @@ O nome é “Será que vale o play?”. A primeira escolha, “Vale o Play?”, 
 - [ ] Publicar ou não uma idade sugerida editorial, além da classificação oficial
 - [ ] Calibrar os pesos, os bloqueios e as faixas de cada perfil usando os 30 títulos avaliados
 - [ ] Quantos episódios bastam para avaliar uma série longa
-- [ ] Quem pode mudar uma ficha de `rascunho` para `verificado`
+- [ ] Quem pode mudar uma ficha de `assistido` para `verificado`
 - [ ] Tags para conteúdo adulto (sexo explícito, violência gráfica), antes de ativar o perfil adulto
 - [ ] Abertura da página inicial no celular: a primeira ficha só aparece na segunda tela
 - [ ] Mensagem política sem direção: a tag tira pontos de Gêmeos Tuttle mesmo para a família que concorda com a mensagem. Manter assim e deixar o ajuste para a Minha régua, ou mudar
